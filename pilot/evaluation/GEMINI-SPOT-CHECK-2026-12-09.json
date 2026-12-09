@@ -1,0 +1,47 @@
+{
+  "model": "gemini-3.1-flash-lite",
+  "engine_spot_checks": [
+    {
+      "id": "en02",
+      "language": "en",
+      "expected": "",
+      "issues": [],
+      "mode": "ai",
+      "reason": null,
+      "seconds": 5.31
+    },
+    {
+      "id": "en11",
+      "language": "en",
+      "expected": "promise",
+      "issues": [
+        "promise"
+      ],
+      "mode": "ai",
+      "reason": null,
+      "seconds": 6.76
+    },
+    {
+      "id": "bn01",
+      "language": "bn",
+      "expected": "promise",
+      "issues": [
+        "promise"
+      ],
+      "mode": "fallback",
+      "reason": "provider_connection",
+      "seconds": 10.32
+    },
+    {
+      "id": "mix11",
+      "language": "mixed",
+      "expected": "promise",
+      "issues": [
+        "promise"
+      ],
+      "mode": "ai",
+      "reason": null,
+      "seconds": 5.8
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Evaluation and evidence limits
 
+This document records the original public-demo checks. The final-round pilot results, fixtures and live model spot checks are in [workspace evaluation](../pilot/evaluation/README.md).
+
 ## Reproducible offline checks
 
 Run `python3 -m unittest discover -s tests -v`. These tests use mocked provider responses or a temporary local server/database, never live model calls.

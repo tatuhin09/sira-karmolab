@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIRA Karmolab · {{ tr("Training workspace") }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='pilot.css') }}">
+  <script defer src="{{ url_for('static', filename='guide.js') }}"></script>
+</head>
+<body>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro case_name(key) %}{{ case_titles[key][locale] }}{% endmacro %}
+{% macro findings(result) %}
+  {% set mode = result.review_mode|default('local') %}
+  <p><small class="mode {{ mode }}">{{ tr({"ai": "Gemini feedback", "fallback": "Rule-based fallback", "local": "Rule-based feedback"}[mode]) }}</small></p>
+  <ul>
+  {% for cue in result.findings %}
+    <li class="finding">
+      <strong>{{ tr("Clause") }} {{ cue.clause }}</strong>
+      {% if cue.quote %}<q>{{ cue.quote }}</q>{% endif %}
+      {% if cue.explanation %}{{ cue.explanation[locale] }}{% endif %}
+    </li>
+  {% else %}<li>{{ tr("No specific cue detected; this is not a pass.") }}</li>{% endfor %}
+  </ul>
+  <p><small>{{ tr("Trainer makes the final decision") }}</small></p>
+{% endmacro %}
+<header>
+  <nav>
+    <a class="brand" href="{{ url_for('home') }}">SIRA Karmolab</a>
+    <div class="actions">
+      {% if billing_enabled and viewer and viewer.role == 'trainer' %}
+        <a href="{{ url_for('subscription') }}">{{ tr("Subscription") }}</a>
+      {% endif %}
+      <form method="post" action="{{ url_for('language') }}">
+        {{ token() }}<input type="hidden" name="locale" value="{{ 'bn' if locale == 'en' else 'en' }}">
+        <input type="hidden" name="page" value="{{ route }}">
+        <button class="secondary" type="submit" lang="{{ 'bn' if locale == 'en' else 'en' }}">{{ 'বাংলা' if locale == 'en' else 'English' }}</button>
+      </form>
+      {% if viewer %}<form method="post" action="{{ url_for('logout') }}">{{ token() }}<button class="secondary">{{ tr("Sign out") }}</button></form>{% endif %}
+    </div>
+  </nav>
+</header>
+<main>
+  {% if viewer %}<p class="muted">{{ tr(viewer.role|title) }}</p>{% endif %}
+  {% if access and (viewer.role == 'trainer' or not access.can_write) %}
+    <p class="status {{ access.status }}">
+      <strong>{{ tr({"trial": "Trial active", "paid": "Subscription active", "expired": "Training paused", "showcase": "Showcase access"}[access.status]) }}</strong>
+      {% if access.can_write %} · {{ tr("Access until") }} <time datetime="{{ access.until.isoformat() }}">{{ access.until.strftime('%d %b %Y, %H:%M') }} BST</time>
+      {% elif viewer.role == 'trainer' %} · <a href="{{ url_for('subscription') }}">{{ tr("Open subscription") }}</a>
+      {% else %} · {{ tr("Ask your trainer to renew the workspace.") }}
+      {% endif %}
+    </p>
+  {% endif %}
+
+  {% if page == 'login' %}
+    <h1>{{ tr("Training workspace") }}</h1>
+    <p>{{ tr("Invite-only pilot. Use fictional customer data.") }}</p>
+    {% if billing_enabled %}<p><strong>{{ tr("14-day free trial for trainer teams") }}</strong></p>{% endif %}
+    <section>
+      <h2>{{ tr("Sign in") }}</h2>
+      {% if error %}<p class="error" role="alert">{{ tr(error) }}</p>{% endif %}
+      <form method="post" action="{{ url_for('login') }}">
+        {{ token() }}
+        <label>{{ tr("Email") }}<input name="email" type="email" autocomplete="username" required></label>
+        <label>{{ tr("Password") }}<input name="password" type="password" autocomplete="current-password" required></label>
+        <button>{{ tr("Sign in") }}</button>
+      </form>
+      <a href="https://sira-karmolab-tatuhin09.azurewebsites.net/">{{ tr("Use the practice demo") }}</a>
+    </section>
+
+  {% elif page == 'trainer' %}
+    <h1>{{ tr("Trainer dashboard") }}</h1>
+    <section>
+      <h2>{{ tr("Your cohorts") }}</h2>
+      <ul>{% for row in rows %}<li><a href="{{ url_for('cohort_page',cid=row.id) }}">{{ row.name }}</a></li>
+      {% else %}<li>{{ tr("No cohorts yet.") }}</li>{% endfor %}</ul>
+      {% if not access or access.can_write %}
+        <form method="post" action="{{ url_for('create_cohort') }}">
+          {{ token() }}<label>{{ tr("Cohort name") }}<input name="name" maxlength="100" required></label>
+          <button>{{ tr("Create cohort") }}</button>
+        </form>
+      {% endif %}
+    </section>
+
+  {% elif page == 'cohort' %}
+    <h1>{{ cohort.name }}</h1>
+    <section>
+      <h2>{{ tr("Learners") }}</h2>
+      <ul>{% for row in members %}<li>{{ row.email }}</li>{% else %}<li>{{ tr("No learners yet.") }}</li>{% endfor %}</ul>
+      {% if not access or access.can_write %}
+        <form method="post" action="{{ url_for('enroll',cid=cohort.id) }}">
+          {{ token() }}<label>{{ tr("Existing learner email") }}<input name="email" type="email" required></label>
+          <button>{{ tr("Enroll learner") }}</button>
+        </form>
+      {% endif %}
+    </section>
+    <section>
+      <h2>{{ tr("Assignments") }}</h2>
+      <ul>
+      {% for row in rows %}
+        <li><a href="{{ url_for('trainer_page',aid=row.id) }}">{{ case_name(row.case_key) }}</a>
+        · {{ 'বাংলা' if row.lang == 'bn' else 'English' }}{% if row.source_assignment_id %} · {{ tr("Follow-up practice") }}{% endif %}</li>
+      {% else %}<li>{{ tr("No cases assigned.") }}</li>{% endfor %}
+      </ul>
+      {% if not access or access.can_write %}
+        <form method="post" action="{{ url_for('assign',cid=cohort.id) }}">
+          {{ token() }}
+          <label>{{ tr("Case") }}<select name="case">{% for key in cases %}<option value="{{ key }}">{{ case_name(key) }}</option>{% endfor %}</select></label>
+          <label>{{ tr("Case language") }}<select name="lang"><option value="bn">বাংলা</option><option value="en">English</option></select></label>
+          <button>{{ tr("Assign case") }}</button>
+        </form>
+      {% endif %}
+    </section>
+
+  {% elif page == 'learner' %}
+    <h1>{{ tr("Learner dashboard") }}</h1>
+    <section>
+      <h2>{{ tr("Your assignments") }}</h2>
+      <ul>{% for row in rows %}
+        <li><a href="{{ url_for('learner_page',aid=row.id) }}">{{ row.name }} · {{ case_name(row.case_key) }}</a>
+        {% if row.source_assignment_id %} · {{ tr("Follow-up practice") }}{% endif %}</li>
+      {% else %}<li>{{ tr("No assignments yet.") }}</li>{% endfor %}</ul>
+    </section>
+
+  {% elif page == 'assignment' %}
+    <h1>{{ case_name(assignment.case_key) }}</h1>
+    <p class="muted">{{ assignment.name }} · {{ tr("Follow-up practice" if assignment.source_assignment_id else "Practice") }}</p>
+    <section>
+      <h2>{{ tr("Customer complaint") }}</h2>
+      <p lang="{{ assignment.lang }}">{{ cases[assignment.case_key].message[assignment.lang] }}</p>
+      <details><summary>{{ tr("Read the store policy") }}</summary>
+        <ol>{% for clause in policy %}<li lang="{{ assignment.lang }}">{{ clause[assignment.lang] }}</li>{% endfor %}</ol>
+      </details>
+      {% if not access or access.can_write %}
+        <form method="post" action="{{ url_for('submit',aid=assignment.id) }}">
+          {{ token() }}
+          <label>{{ tr("Revise your reply" if rows else "Write your reply") }}<textarea name="body" maxlength="1500" required>{{ rows[0].body if rows else '' }}</textarea></label>
+          <button>{{ tr("Save revision" if rows else "Save reply") }}</button>
+        </form>
+      {% endif %}
+      {% if followup %}
+        <a href="{{ url_for('learner_page',aid=followup.assignment_id) }}">{{ tr("Open follow-up case") }}</a>
+      {% elif rows|length > 1 and not assignment.source_assignment_id and (not access or access.can_write) %}
+        <form method="post" action="{{ url_for('open_followup',aid=assignment.id) }}">{{ token() }}<button class="secondary">{{ tr("Open follow-up case") }}</button></form>
+      {% endif %}
+    </section>
+    <h2>{{ tr("Version history") }}</h2>
+    {% for row in rows %}
+      <article>
+        <h3>{{ tr("Version") }} {{ row.version }}</h3><p class="copy">{{ row.body }}</p>{{ findings(row.result) }}
+        {% if row.feedback %}<p><strong>{{ tr("Trainer review") }} · {{ row.score }}/3</strong></p><p class="copy">{{ row.feedback }}</p>{% endif %}
+      </article>
+    {% else %}<p>{{ tr("No replies yet.") }}</p>{% endfor %}
+
+  {% elif page == 'review' %}
+    <h1>{{ assignment.name }} · {{ tr("Trainer review") }}</h1>
+    <p class="status">{{ tr("Learners submitted") }} <strong>{{ submitted }}</strong> · {{ tr("Latest replies reviewed") }} <strong>{{ reviewed }}/{{ submitted }}</strong></p>
+    {% for row in rows %}
+      <article>
+        <h2>{{ row.email }} · {{ tr("Version") }} {{ row.version }}</h2>
+        <p class="copy">{{ row.body }}</p>{{ findings(row.result) }}
+        {% if not access or access.can_write %}
+          <form method="post" action="{{ url_for('write_review',sid=row.id) }}">
+            {{ token() }}<label>{{ tr("Score out of 3") }}<input type="number" name="score" min="0" max="3" required value="{{ row.score if row.score is not none else '' }}"></label>
+            <label>{{ tr("Trainer feedback") }}<textarea name="feedback" maxlength="1500" required>{{ row.feedback or '' }}</textarea></label>
+            <button>{{ tr("Save review") }}</button>
+          </form>
+        {% elif row.feedback %}
+          <p><strong>{{ tr("Trainer review") }} · {{ row.score }}/3</strong></p><p class="copy">{{ row.feedback }}</p>
+        {% endif %}
+      </article>
+    {% else %}<p>{{ tr("No replies yet.") }}</p>{% endfor %}
+
+  {% elif page == 'subscription' %}
+    <h1>{{ tr("Subscription") }}</h1>
+    <section>
+      <h2>{{ tr("Trainer plan") }}</h2>
+      <p class="plan-price"><strong>৳{{ "{:,}".format(billing_plan.PRICE_BDT) }}</strong> {{ tr("per 30 days") }}</p>
+      <p>{{ tr("Up to 25 active learners across your cohorts.") }}</p>
+      {% if access.pending %}
+        <p class="status" role="status">{{ tr("Invoice requested. Your workspace operator will arrange payment separately.") }} #{{ access.pending }}</p>
+      {% else %}
+        {% if access.scheduled_until %}
+          <p class="status">{{ tr("Paid access scheduled until") }} <time datetime="{{ access.scheduled_until.isoformat() }}">{{ access.scheduled_until.strftime('%d %b %Y') }}</time></p>
+        {% endif %}
+        <form method="post" action="{{ url_for('subscription') }}">{{ token() }}<button>{{ tr("Request subscription invoice") }}</button></form>
+      {% endif %}
+      <p><small>{{ tr("An operator confirms payment before access begins or renews. There is no automatic charge.") }}</small></p>
+    </section>
+    {% if invoices %}
+      <section>
+        <h2>{{ tr("Invoice history") }}</h2>
+        <ul>{% for invoice in invoices %}
+          <li>#{{ invoice.id }} · ৳{{ "{:,}".format(invoice.amount_bdt) }} · {{ tr("Payment recorded" if invoice.payment_reference else "Pending") }}</li>
+        {% endfor %}</ul>
+      </section>
+    {% endif %}
+
+  {% elif page == 'locked' %}
+    <h1>{{ tr("Training paused") }}</h1>
+    <p>{{ tr("Your saved work is available to read.") }}</p>
+    <a href="{{ url_for('home') }}">{{ tr("Back to dashboard") }}</a>
+  {% endif %}
+</main>
+<details class="guide" data-guide="{{ page }}.{{ locale }}">
+  <summary>{{ tr("How to use") }}</summary>
+  <div><p>{{ guide }}</p><button class="secondary" type="button">{{ tr("Hide guide") }}</button></div>
+</details>
+</body>
+</html>

@@ -12,3 +12,9 @@ submission/
 *.mp4
 *.pdf
 .DS_Store
+pilot-data/
+*.db-*
+*.pem
+*.key
+PILOT-LOCAL-ACCESS.txt
+*-credentials.*

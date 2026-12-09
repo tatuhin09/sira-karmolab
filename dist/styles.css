@@ -4,3 +4,21 @@
 @media(min-width:1500px){.hero{padding-block:95px}}@media(max-width:1050px){.hero{gap:32px}.content{width:calc(100% - 48px)}.site-header{width:calc(100% - 48px)}.site-header nav{gap:15px}.brand b{font-size:18px}.header-actions{gap:15px}.hero h1{font-size:42px}.workspace{grid-template-columns:minmax(0,1fr) 280px}.practice-card{padding:22px}}@media(max-width:760px){.site-header{height:80px;gap:12px}.site-header nav,.header-actions .button{display:none}.header-actions{margin-left:auto}.brand small{font-size:11px}.hero{grid-template-columns:1fr;padding:39px 0 38px;gap:36px}.hero h1{font-size:40px}.hero-description{font-size:17px}.hero-actions{gap:20px}.audience{margin-top:20px}.preview{transform:none}.promises{justify-content:start;gap:13px;flex-wrap:wrap;font-size:13px}.section-heading{display:block}.section-heading>p{margin-top:12px}.process-grid{grid-template-columns:1fr;gap:24px}.how-section{padding:40px 0}.process-grid article{padding-top:18px}.feature-icon{margin-bottom:13px}.course-section{grid-template-columns:1fr;gap:23px;padding:32px 0}.course-card{padding:21px}.footer{display:block}.footer p{margin-top:9px;font-size:13px}.workspace{grid-template-columns:1fr}.workspace-heading h1{font-size:28px}.progress li{font-size:13px}.workspace-heading .sample{display:none}.policy-panel{padding:22px}.choice{font-size:15px}.practice-card .bubble{font-size:16px}.content,.site-header{width:calc(100% - 32px)}.practice-card{padding:20px}.hero h1{font-size:clamp(32px,8vw,40px)}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .assessment .feedback-box{margin:12px 0}.assessment blockquote{margin:0 0 8px;padding-left:12px;border-left:2px solid #c1a56c;font-size:15px;overflow-wrap:anywhere}.history-card{min-height:0;margin:20px 0}.practice-card select{display:block;font:inherit;border:1px solid var(--line);border-radius:8px;padding:10px;margin:10px 0;max-width:100%}.bubble,.history-card p{overflow-wrap:anywhere}
 @media(max-width:760px){.site-header nav{display:flex;margin-left:auto}.site-header nav a{display:none}.site-header nav #history-link{display:block;font-size:13px}.header-actions{margin-left:0}.brand small{display:none}.brand b{font-size:16px}.brand{gap:7px}.site-header{gap:10px}.language{font-size:13px}}
+
+.screen-guide {
+  position: fixed;
+  z-index: 20;
+  inset-inline-end: 1rem;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  max-width: min(320px, calc(100% - 2rem));
+  background: #fff;
+  color: #22453d;
+  border: 1px solid #91b5aa;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px #15392d26;
+}
+.screen-guide summary { cursor: pointer; padding: .65rem .95rem; font-weight: 700; }
+.screen-guide[open] summary { border-bottom: 1px solid #b9d2ca; }
+.screen-guide div { padding: 0 .95rem .8rem; font-size: .92rem; }
+.screen-guide button { border: 1px solid #91b5aa; border-radius: 7px; padding: .3rem .65rem; background: #fff; color: #22453d; cursor: pointer; }
+.screen-guide :focus-visible { outline: 2px solid #8a6027; outline-offset: 2px; }

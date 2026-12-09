@@ -295,6 +295,43 @@ function results() {
  }));
  exercise.append(history, trainer, actions);
 }
+const screenGuides = {
+ home: ['একটি কাল্পনিক অভিযোগে অনুশীলন করতে শুরু করুন। ব্যাচ পরিচালনা করতে ট্রেইনার ওয়ার্কস্পেস খুলুন।', 'Start a fictional complaint exercise, or open the trainer workspace to manage a cohort.'],
+ how: ['এই অংশে উত্তর লেখা, ফিডব্যাক নেওয়া এবং নতুন কেসে অনুশীলনের ধাপ আছে।', 'This section explains how to write a reply, use feedback and apply it to another case.'],
+ history: ['পুরোনো উত্তর, সংশোধন ও নীতির ধারা দেখতে অনুশীলনের রেকর্ড খুলুন।', 'Open a practice record to see your earlier reply, revision and the policy evidence.'],
+ first: ['অভিযোগ ও দোকানের নীতি পড়ে নিজের ভাষায় উত্তর দিন।', 'Read the complaint and the store policy, then submit a reply in your own words.'],
+ revise: ['চিহ্নিত বাক্য ও নীতির ধারা মিলিয়ে উত্তরটি সংশোধন করুন।', 'Compare the highlighted wording with the policy clause and revise your reply.'],
+ followup: ['পরের অভিযোগে কোন তথ্য আগে থেকেই দেওয়া আছে দেখুন। তারপর নতুন উত্তর দিন।', 'Check what the next customer has already provided, then write a new reply.'],
+ result: ['দুই উত্তর ও পর্যালোচনা দেখুন। পরে আমার কাজ থেকে আবার খুলতে পারবেন।', 'Review your responses and feedback. You can reopen them under My practice.']
+};
+const screenGuide = document.querySelector('#screen-guide');
+function closeScreenGuide() {
+ screenGuide.open = false;
+ screenGuide.querySelector('summary').focus();
+}
+document.querySelector('#guide-close').addEventListener('click', closeScreenGuide);
+screenGuide.addEventListener('keydown', event => {
+ if (event.key === 'Escape' && screenGuide.open) closeScreenGuide();
+});
+function updateScreenGuide() {
+ const index = language === 'bn' ? 0 : 1;
+ const screen = location.hash === '#practice' ? (complete ? 'result' : ['first', 'revise', 'followup'][step] || 'first')
+  : location.hash === '#how' ? 'how' : location.hash === '#history' ? 'history' : 'home';
+ document.querySelector('#guide-label').textContent = ['কীভাবে ব্যবহার করবেন', 'How to use'][index];
+ document.querySelector('#guide-close').textContent = ['গাইড বন্ধ করুন', 'Hide guide'][index];
+ document.querySelector('#guide-message').textContent = screenGuides[screen][index];
+ document.querySelector('#trainer-workspace').textContent = ['ট্রেইনার ওয়ার্কস্পেস', 'Trainer workspace'][index];
+ const key = 'karmolab.demo.guide.' + screen + '.' + language;
+ if (screenGuide.dataset.key === key) return;
+ screenGuide.dataset.key = key;
+ try {
+  screenGuide.open = !localStorage.getItem(key);
+  localStorage.setItem(key, 'seen');
+ } catch {
+  screenGuide.open = false;
+ }
+}
+
 function renderExercise() {
  exercise.replaceChildren();
  document.querySelectorAll('.progress li').forEach((item, index) => {
@@ -305,6 +342,7 @@ function renderExercise() {
  if (complete) results();
  else if (step === 1) revise();
  else choose(step === 2 ? 1 : 0);
+ updateScreenGuide();
 }
 function renderLanguage() {
  if (submitting) return;
@@ -329,6 +367,7 @@ function route() {
  }
  if (location.hash === '#how') document.querySelector('#how').scrollIntoView();
  else window.scrollTo(0, 0);
+ updateScreenGuide();
 }
 document.querySelector('#language').onclick = () => {
  if (submitting) return;

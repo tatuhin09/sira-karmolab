@@ -1,4 +1,6 @@
-# Architecture
+# Public practice architecture
+
+This document covers the public practice application. The [trainer workspace](../pilot/README.md) is a separate authenticated Flask app with its own SQLite database and deployment.
 
 ## Scope
 

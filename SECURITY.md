@@ -1,22 +1,23 @@
-# Security and deployment boundaries
+# Security and data handling
 
-This is a training prototype with two entry points: a loopback-only local server and a hosted WSGI demo. It is not a production learning-management service. Use fictional data. Keep the local server private. The hosted demo uses a configured public-host allowlist, HTTPS-origin checks and secure cookies, but real institutional use still requires authentication, trainer-role authorization, TLS, abuse controls, provider quotas, and a data policy.
+Use fictional customer cases on both Azure demos. Keep account credentials, hosting secrets, provider keys, databases, backups, and invoice references in private operator storage.
 
-## Credentials
+## Public practice demo
 
-- Never commit API keys or private environment files.
-- The optional launcher reads a named key from a private local file or process environment; it never needs keys in browser JavaScript.
-- `.env.example` contains placeholders only and is not automatically loaded.
-- Runtime SQLite files and local submission artifacts are ignored and excluded from this source publication.
+The public demo is a session-scoped Flask application. Secure cookies, host/origin validation, and a fixed static asset directory define its public boundary. Trainer-review controls demonstrate the workflow inside that browser session. The public demo does not authenticate trainer identity or issue a certification.
 
-## Data
+## Trainer workspace
 
-AI mode transmits the current trainee response and bounded policy/scenario context to Google. The application does not automatically redact personal data. Session cookies separate normal history access but are not accounts, roles, or proof of identity. The trainer controls are available inside the same local session. Runtime SQLite files are not encrypted by the application. Clearing browser cookies does not delete server data.
+The invitation-only pilot checks role, cohort and assignment access before serving learner work or accepting a trainer review. It uses revocable sessions, CSRF protection for form writes, sign-in throttling, and an exact allowed host behind an HTTPS reverse proxy. Its data store and model budget are separate from the public demo.
 
-## Model output
+The example deployment is sized for a single small workspace. Review access boundaries, backups, storage location, retention and deletion, and provider terms before accepting institutional or sensitive data. The application does not encrypt SQLite records itself or automatically redact personal data.
 
-Response-schema, exact-quote and clause checks constrain output; they do not guarantee semantic accuracy. Provider failure or quota exhaustion produces visibly labelled local cues. A trainer must review the full response before making a consequential competence decision.
+## AI and billing
+
+When AI is enabled, the feedback provider receives the learner response and bounded scenario and policy context. API keys stay on the server. Structured output and evidence checks validate the returned form and references. The trainer must still assess semantic correctness.
+
+The pilot requests and records invoices. The operator verifies payment outside the application before activating access. Keep operational payment references private.
 
 ## Reporting
 
-For a security issue, use the repository owner's GitHub profile contact options. Do not post credentials, private learner data, or exploitable sensitive details in a public issue. No dedicated security mailbox or formal response SLA has been established.
+Use the repository owner's GitHub profile contact options to report a security issue. Omit credentials and private user data from public issue reports.

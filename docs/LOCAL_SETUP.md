@@ -1,5 +1,7 @@
 # Local development setup
 
+These commands start the public practice app. For the role-based trainer and learner preview, see [pilot setup](../pilot/README.md).
+
 These instructions are for developers running their own copy. Visitors and judges can use the hosted demo without installing Python or supplying an API key.
 
 ## Run without a model key

@@ -1,0 +1,15 @@
+PRAGMA application_id=1263356994;
+CREATE TABLE users(id INTEGER PRIMARY KEY,email TEXT NOT NULL UNIQUE COLLATE NOCASE,role TEXT NOT NULL CHECK(role IN('trainer','learner')),pw_hash TEXT NOT NULL,active INTEGER NOT NULL DEFAULT 1 CHECK(active IN(0,1)));
+CREATE TABLE cohorts(id INTEGER PRIMARY KEY,name TEXT NOT NULL,trainer_id INTEGER NOT NULL REFERENCES users(id));
+CREATE TABLE enrollments(cohort_id INTEGER NOT NULL REFERENCES cohorts(id),learner_id INTEGER NOT NULL REFERENCES users(id),PRIMARY KEY(cohort_id,learner_id));
+CREATE TABLE assignments(id INTEGER PRIMARY KEY,cohort_id INTEGER NOT NULL REFERENCES cohorts(id),case_key TEXT NOT NULL,lang TEXT NOT NULL CHECK(lang IN('bn','en')));
+CREATE TABLE submissions(id INTEGER PRIMARY KEY,assignment_id INTEGER NOT NULL REFERENCES assignments(id),learner_id INTEGER NOT NULL REFERENCES users(id),version INTEGER NOT NULL CHECK(version>0),body TEXT NOT NULL,assessment TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(assignment_id,learner_id,version));
+CREATE TABLE reviews(id INTEGER PRIMARY KEY,submission_id INTEGER NOT NULL REFERENCES submissions(id),reviewer_id INTEGER NOT NULL REFERENCES users(id),score INTEGER NOT NULL CHECK(score BETWEEN 0 AND 3),feedback TEXT NOT NULL,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,UNIQUE(submission_id,reviewer_id));
+CREATE INDEX assignment_cohort ON assignments(cohort_id);
+CREATE INDEX cohort_trainer ON cohorts(trainer_id);
+CREATE TRIGGER immutable_submission BEFORE UPDATE ON submissions BEGIN SELECT RAISE(ABORT,'submission versions are immutable'); END;
+CREATE TABLE account_sessions(token_hash TEXT PRIMARY KEY,user_id INTEGER NOT NULL REFERENCES users(id),expires_at INTEGER NOT NULL);
+CREATE INDEX account_session_expiry ON account_sessions(expires_at);
+CREATE TABLE login_limits(subject_hash TEXT NOT NULL,window_start INTEGER NOT NULL,attempts INTEGER NOT NULL CHECK(attempts>=0),PRIMARY KEY(subject_hash,window_start));
+CREATE INDEX login_limits_expiry ON login_limits(window_start);
+PRAGMA user_version=2;
