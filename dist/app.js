@@ -193,7 +193,7 @@ function choose(index) {
    const response = await fetch('/api/assess', {
     method: 'POST', headers: {'Content-Type':'application/json'},
     body: JSON.stringify({id:pendingSubmission.id, case_id:caseId, answer:responseText}),
-    signal: AbortSignal.timeout(20000)
+    signal: AbortSignal.timeout(35000)
    });
    if (!response.ok) throw new Error('Assessment unavailable');
    const result = await response.json();
