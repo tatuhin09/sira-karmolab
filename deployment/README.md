@@ -23,6 +23,7 @@ The startup script runs one Gunicorn worker with four threads on port 8000. Keep
 | `KARMOLAB_AI_ENABLED` | `1` enables bounded optional Gemini calls |
 | `KARMOLAB_GEMINI_MODEL` | `gemini-3.1-flash-lite`, subject to provider availability |
 | `KARMOLAB_AI_DAILY_LIMIT` | Persisted UTC-day attempted-call cap; initial demo configuration is 10 |
+| `KARMOLAB_DOCS_ADMIN_SHA256` | SHA-256 of a random publisher secret. Enables protected editing of the public judging dossier. |
 | `GEMINI_API_KEY` | Private Azure app setting; never a repository file or browser value |
 | `SCM_DO_BUILD_DURING_DEPLOYMENT` | `true` for dependency installation during ZIP deployment |
 | `ENABLE_ORYX_BUILD` | `true` |

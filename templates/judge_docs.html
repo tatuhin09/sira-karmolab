@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if prompt %}Prompt evidence{% elif admin %}Documentation publisher{% else %}Product and technical dossier{% endif %} · SIRA Karmolab</title>
+<link rel="icon" href="/logo.png">
+<link rel="stylesheet" href="/judge-docs.css">
+<script src="/judge-docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+ <a class="brand" href="/docs"><img src="/logo.png" width="42" height="42" alt=""><span>SIRA Karmolab</span></a>
+ <nav aria-label="Main"><a href="/docs">Dossier</a><a href="/docs/prompts">Prompts</a><a class="button" href="/#practice">Try the demo</a></nav>
+</header>
+{% if prompt %}
+<main id="main" class="readable">
+ <p class="eyebrow">Runtime evidence</p><h1>Policy review prompt</h1>
+ <p>The text and schema below come directly from the Python module that builds the live Gemini request. The available inputs are the fictional complaint, known evidence, current reply, baseline clauses and up to two ranked guidance passages.</p>
+ <h2>System instruction</h2><pre>{{ prompt }}</pre>
+ <h2>Structured output schema</h2><pre>{{ schema }}</pre>
+ <h2>Output checks</h2><p>Python checks type, size, finding kind, exact quote and the allowed baseline clause. Invalid responses use labelled local cues. The prompt gives provisional feedback and the trainer records the final assessment.</p>
+ <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/ai_review.py">Inspect the Python source</a>
+</main>
+{% elif admin %}
+<main id="main" class="readable">
+ <p class="eyebrow">Documentation publisher</p><h1>Publication settings</h1>
+ <form id="publisher" data-version="{{ admin.version }}">
+  <fieldset><legend>Availability</legend>
+   <label class="check"><input name="enabled" type="checkbox" {% if admin.enabled %}checked{% endif %}> Enable public access</label>
+   <label>Opens at (UTC)<input type="datetime-local" name="start" value="{{ admin.start }}"></label>
+   <label>Closes at (UTC)<input type="datetime-local" name="end" value="{{ admin.end }}"></label>
+   <p>Leave a field empty for no limit.</p>
+   <button type="submit" name="action" value="visibility">Save availability</button>
+  </fieldset>
+  <fieldset><legend>Section editor</legend>
+   {% for title, text in admin.draft.items() %}
+   <div class="editor-row"><label>{{ title }}<textarea data-section="{{ title }}" maxlength="500" rows="3" required>{{ text }}</textarea></label><button type="button" data-move="up" aria-label="Move {{ title }} up">Move up</button><button type="button" data-move="down" aria-label="Move {{ title }} down">Move down</button></div>
+   {% endfor %}
+   <button type="submit" name="action" value="draft">Save draft</button>
+   <button type="submit" name="action" value="publish">Publish content</button>
+  </fieldset>
+  <p id="publisher-status" class="status" role="status" tabindex="-1"></p>
+ </form>
+</main>
+{% else %}
+<main id="main" class="dossier">
+ <section class="hero">
+  <div><p class="eyebrow">Idea to Unicorn · LearnSphere AI / SkillBridge</p><h1>Practise the decision.<br><em>Show the evidence.</em></h1>
+   <p>SIRA Karmolab prepares support agents to handle damaged deliveries in Bangla and English. Each reply can be reviewed against the store policy, revised and checked by a trainer.</p>
+   <div class="actions"><a class="button" href="/#practice">Try a practice case</a><a href="https://youtu.be/fDB1XodXME4">Watch the 2:45 pitch</a><a href="https://github.com/tatuhin09/sira-karmolab">View source</a></div>
+  </div>
+  <aside class="metrics" aria-label="Live product inventory">
+   <span class="eyebrow">Live product inventory</span>
+   <dl><div><dt>Fictional public cases</dt><dd>{{ live.sample_cases }}</dd></div><div><dt>Baseline policy clauses</dt><dd>{{ live.policy_clauses }}</dd></div><div><dt>Searchable guidance passages</dt><dd>{{ live.searchable_guidance }}</dd></div></dl>
+   <a href="#live">Inspect live demo activity</a>
+  </aside>
+ </section>
+ <nav class="jump" aria-label="Sections"><a href="#pitch">Pitch</a><a href="#architecture">Architecture</a><a href="#evaluation">Evaluation</a><a href="#live">Live data</a><a href="#team">Team</a><a href="#resources">Exports</a></nav>
+ <div class="body-grid">
+  <aside class="side"><label for="search">Find a section</label><input id="search" type="search" placeholder="Policy, market, API…" autocomplete="off"><p id="results" role="status"></p></aside>
+  <div class="content">
+   <section id="pitch"><p class="eyebrow">Product and business</p><h2>From practice to trainer review</h2>
+    <div class="cards">{% for title, text in sections.items() %}<article data-search class="card" id="{{ title|lower|replace(' ', '-') }}"><h3>{{ title }}</h3><p>{{ text }}</p></article>{% endfor %}</div>
+   </section>
+   <section id="architecture" data-search>
+    <p class="eyebrow">Technical documentation</p><h2>Architecture and data flow</h2>
+    <p>{{ stack }}</p>
+    <ol class="flow" aria-label="Service architecture"><li>Browser</li><li>Flask API</li><li>Policy retrieval and Gemini</li><li>SQLite</li></ol>
+    <ol class="flow" aria-label="Training data flow"><li>Fictional case and reply</li><li>Policy and guidance</li><li>Verified evidence or local cues</li><li>Revision and human review</li></ol>
+    <p>The public demo uses browser-scoped sessions. The separate invite-only workspace authenticates trainers and learners. Both reuse SIRA request and result contracts, documented in <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/core/provenance.json">the source provenance</a>.</p>
+    <h3>Feature status</h3>
+    <dl class="features"><div><dt>Live</dt><dd>Bilingual practice and guides, lexical RAG, evidence-linked review and revision</dd></div><div><dt>Pilot</dt><dd>Role-based cohorts, personal follow-ups, trainer sign-off, 14-day trial and invoices</dd></div><div><dt>Planned</dt><dd>Approved tenant policy packs, retention tools and an independent learner study</dd></div></dl>
+    <h3>Public endpoints</h3>
+    <ul class="apis">{% for verb, path, note in apis %}<li><code>{{ verb }} {{ path }}</code><span>{{ note }}</span></li>{% endfor %}</ul>
+    <p><a href="/docs/prompts">Active prompt and output schema</a> · <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/API.md">API contracts</a></p>
+   </section>
+   <section id="evaluation" data-search>
+    <p class="eyebrow">Evaluation</p><h2>What the tests measure</h2>
+    <p>The earlier fallback benchmark matched all expected issue labels on <strong>34 of 36</strong> fictional replies. Two evening promises were missed. An earlier four-case Gemini spot check accepted <strong>three</strong> outputs, including both missed promises, with one timeout using fallback. The updated rule fallback matched <strong>36 of 36</strong> on the same fixture after both evening misses were fixed. The 41 offline tests include per-case guidance, bilingual inputs, the actual model-request structure and publication controls.</p>
+    <p>These results measure engineered cases. Use a blinded trainer and unseen replies in a real pilot to establish learning gains and time savings.</p>
+    <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/EVALUATION.md">Reproduce the checks</a>
+   </section>
+   <section id="live" data-search><p class="eyebrow">Public demo activity</p><h2>Live operational counters</h2>
+    <dl class="features"><div><dt>Saved attempts</dt><dd>{{ live.public_demo_attempts }}</dd></div><div><dt>Attempts with a revision</dt><dd>{{ live.public_demo_revisions }}</dd></div><div><dt>Public demo reviews</dt><dd>{{ live.public_demo_reviews }}</dd></div><div><dt>Gemini review configured</dt><dd>{{ "Yes, subject to the daily limit" if live.gemini_configured else "Local feedback only" }}</dd></div><div><dt>Policy corpus</dt><dd><code>{{ live.corpus_version }}</code></dd></div></dl>
+    <p>Snapshot on page load. Activity includes fictional test and demo use. Private workspace records are outside this dashboard.</p><a href="/docs/status.json">Open the live JSON snapshot</a>
+   </section>
+   <section id="team" data-search><p class="eyebrow">SIRA Labs</p><h2>Team</h2><div class="cards people">{% for initials, name, role in team %}<article class="card person"><span class="avatar" aria-hidden="true">{{ initials }}</span><h3>{{ name }}</h3><p>{{ role }}</p></article>{% endfor %}</div></section>
+   <section id="resources" data-search><p class="eyebrow">Share and export</p><h2>Take the dossier with you</h2><p><a href="/docs/markdown">Download Markdown</a> · <button class="link-button" type="button" id="print">Print or save as PDF</button> · <a href="/docs">Link to this dossier</a></p></section>
+  </div>
+ </div>
+</main>
+{% endif %}
+<footer>SIRA Labs · International AI Builders Congress 2026</footer>
+</body>
+</html>

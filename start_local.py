@@ -3,8 +3,6 @@ import argparse
 import ast
 import os
 from pathlib import Path
-import runpy
-import sys
 
 
 def read_key(path):
@@ -39,8 +37,9 @@ def main():
         os.environ.update(GEMINI_API_KEY=key, KARMOLAB_AI_ENABLED='1',
                           KARMOLAB_GEMINI_MODEL=args.model,
                           KARMOLAB_AI_DAILY_LIMIT=str(args.daily_limit))
-    sys.argv = ['run.py', '--port', str(args.port)]
-    runpy.run_path(str(Path(__file__).with_name('run.py')), run_name='__main__')
+    from cloud_app import app
+
+    app.run(host='127.0.0.1', port=args.port)
 
 if __name__ == '__main__':
     main()

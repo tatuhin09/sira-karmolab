@@ -22,6 +22,12 @@
     </li>
   {% else %}<li>{{ tr("No specific cue detected; this is not a pass.") }}</li>{% endfor %}
   </ul>
+  {% if result.retrieval and mode == 'ai' %}
+    <details><summary>{{ tr("Policy guidance sent to AI") }}</summary>
+      <ul>{% for passage in result.retrieval.passages %}<li><b>{{ passage.id }}</b> · {{ passage[locale] }}</li>{% endfor %}</ul>
+      <small>{{ result.retrieval.version }}</small>
+    </details>
+  {% endif %}
   <p><small>{{ tr("Trainer makes the final decision") }}</small></p>
 {% endmacro %}
 <header>

@@ -6,7 +6,7 @@
 
 A customer asks for a refund before their damaged order has been verified. What should a new support agent say? Karmolab lets learners practise that decision and gives trainers a record of the first reply, revision, follow-up, and final review.
 
-[Watch the final pitch](https://youtu.be/fDB1XodXME4) · [Try the public demo](https://sira-karmolab-tatuhin09.azurewebsites.net/) · [Open the trainer workspace](https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/) · [Read the one-page brief](https://sira-karmolab-tatuhin09.azurewebsites.net/showcase/final-brief.pdf)
+[Watch the final pitch](https://youtu.be/fDB1XodXME4) · [Try the public demo](https://sira-karmolab-tatuhin09.azurewebsites.net/#practice) · [Read the live judging dossier](https://sira-karmolab-tatuhin09.azurewebsites.net/docs) · [Open the trainer workspace](https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/) · [Read the one-page brief](https://sira-karmolab-tatuhin09.azurewebsites.net/showcase/final-brief.pdf)
 
 **International AI Builders Congress 2026 · Idea to Unicorn · LearnSphere AI / SkillBridge**
 
@@ -21,7 +21,7 @@ Both interfaces have dismissible, screen-specific guides in Bangla and English. 
 
 ## How the feedback works
 
-The server sends the current reply, the fictional case, the evidence already supplied and the relevant sample policy to **Gemini 3.1 Flash Lite**. It checks the structured result, the exact quoted text and the policy-clause reference before displaying it. A bounded rule selects another case. Local cues are labelled when Gemini is disabled, unavailable, over budget, or returns an invalid response. A trainer makes the final assessment.
+The server sends the current reply, the fictional case, the evidence already supplied and the three baseline policy clauses and up to two case-ranked guidance passages to **Gemini 3.1 Flash Lite**. It checks the structured result, the exact quoted text and the policy-clause reference before displaying it. A bounded rule selects another case. Accepted AI results display the guidance actually sent and keep a corpus version and hash in the assessment record. Local cues are labelled when Gemini is disabled, unavailable, over budget, or returns an invalid response. A trainer makes the final assessment.
 
 The public and pilot apps use separate SQLite stores. The pilot applies trainer and learner roles, cohort membership, and assignment permissions before displaying results or saving a review. For the pilot, the trial lasts **14 days**. The team plan supports up to **25 active learners** at **BDT 8,000 per 30 days**. An operator checks the invoice payment before activating access. Existing reviewed work remains readable after expiry.
 
@@ -50,10 +50,11 @@ The offline suite checks the public demo and pilot separately, including session
 python -m unittest discover -s tests -v
 (cd pilot && python -m unittest discover -s tests -v)
 node --check dist/app.js
+node --check dist/judge-docs.js
 node --check pilot/static/guide.js
 ```
 
-In the final-round evaluation, the local fallback matched the expected issue set on **34 of 36 team-authored fictional replies**. In four targeted Gemini spot checks, **three responses were accepted** and one connection timeout fell back to local rules. These are software and model checks on prepared examples. An independent learner pilot will measure policy compliance on unseen cases and time spent on trainer reviews. See [evaluation details](pilot/evaluation/README.md) and the [learner pilot packet](pilot/evaluation/LEARNER-PILOT-PACKET.md).
+The local fallback matched the expected issue set on **36 of 36 team-authored fictional replies** after fixing two known evening-commitment misses on the same benchmark (previously 34 of 36). This is a regression result on a familiar fixture. In four targeted Gemini spot checks, **three responses were accepted** and one connection timeout fell back to local rules. These are software and model checks on prepared examples. An independent learner pilot will measure policy compliance on unseen cases and time spent on trainer reviews. See [evaluation details](pilot/evaluation/README.md) and the [learner pilot packet](pilot/evaluation/LEARNER-PILOT-PACKET.md).
 
 ## Source map
 
@@ -61,6 +62,7 @@ In the final-round evaluation, the local fallback matched the expected issue set
 | --- | --- |
 | Public practice app | [Local setup](docs/LOCAL_SETUP.md), [architecture](docs/ARCHITECTURE.md), [API](docs/API.md), [Azure deployment](deployment/README.md) |
 | Trainer workspace | [Pilot setup](pilot/README.md), [HTTPS deployment](pilot/deployment/README.md), [billing](pilot/billing.py), [SQLite schema](pilot/pilot_v3.sql) |
+| Live judging dossier | [Public /docs](https://sira-karmolab-tatuhin09.azurewebsites.net/docs) · [active system prompt](https://sira-karmolab-tatuhin09.azurewebsites.net/docs/prompts) · [editor and rubric coverage](docs/JUDGING.md) |
 | Evidence and safeguards | [Public-demo verification](docs/EVALUATION.md), [pilot evaluation](pilot/evaluation/README.md), [security and data](SECURITY.md) |
 | Provenance | [Reused SIRA request and result contracts](core/provenance.json) |
 

@@ -15,7 +15,7 @@ A recorded verification observation is not counted as an issue.
 | Mixed | 12 | 11 | 0 | 1 |
 | Total | 36 | 34 | 0 | 2 |
 
-Both misses used an evening time commitment instead of “today”.
+Both baseline misses used an evening time commitment instead of “today”. The final-round rule update matches 36/36 on this same fixture, with zero extra or missed issue tags. The model spot check below predates the retrieval release.
 The fixture includes negated promises, already-provided evidence, incomplete
 evidence and changes in approval state.
 

@@ -25,4 +25,5 @@ jobs:
       - name: Browser script syntax
         run: |
           node --check dist/app.js
+          node --check dist/judge-docs.js
           node --check pilot/static/guide.js

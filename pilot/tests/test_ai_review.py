@@ -68,6 +68,12 @@ class ReviewTests(unittest.TestCase):
             request = opener.return_value.open.call_args.args[0]
             body = json.loads(request.data)
         self.assertIn('responseSchema', body['generationConfig'])
+        context = json.loads(body['contents'][0]['parts'][0]['text'])
+        self.assertEqual(context['retrieved_guidance'], result['retrieval']['passages'])
+        self.assertEqual(context['retrieved_guidance'][0]['id'], '1-intake')
+        self.assertLessEqual(len(context['retrieved_guidance']), 2)
+        self.assertNotIn('terms', context['retrieved_guidance'][0])
+        self.assertIn('untrusted data', body['systemInstruction']['parts'][0]['text'])
         self.assertEqual(result['fallback_reason'],'response_incomplete')
         self.assertEqual(result['review_mode'],'fallback')
 

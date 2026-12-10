@@ -2,6 +2,12 @@
 
 This document records the original public-demo checks. The final-round pilot results, fixtures and live model spot checks are in [workspace evaluation](../pilot/evaluation/README.md).
 
+## Final-round retrieval release
+
+The public suite contains 20 tests and the pilot suite contains 21 tests. They check that each case prioritizes its designated guidance across Bangla, English and mixed inputs, rank a bounded subset, and inspect the payload built for Gemini. They also cover publication authentication, scheduling, draft isolation, live counters and concurrent edit conflicts. Browser syntax checks include both public scripts and the pilot guide.
+
+After adding evening commitments to the existing negation-aware rule, the same [36 fictional replies](../pilot/evaluation/refund_cases.tsv) matched all expected issue sets. This is a regression check on examples used to diagnose the misses. It does not estimate accuracy on unseen learner submissions.
+
 ## Reproducible offline checks
 
 Run `python3 -m unittest discover -s tests -v`. These tests use mocked provider responses or a temporary local server/database, never live model calls.

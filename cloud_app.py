@@ -11,6 +11,7 @@ from werkzeug.exceptions import BadRequest
 from assessment import CASES, POLICY, POLICY_HASH, POLICY_VERSION
 from ai_review import review
 from store import Store
+from judge_docs import attach_docs
 from core.research_contracts import ProviderExecutionResult
 
 ROOT = Path(__file__).resolve().parent
@@ -118,6 +119,8 @@ def create_app(data_path=None, public_host=None):
     @app.get('/<path:filename>')
     def assets(filename):
         return send_from_directory(ROOT/'dist', filename)
+
+    attach_docs(app, store)
 
     @app.errorhandler(413)
     def too_large(error):

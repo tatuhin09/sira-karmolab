@@ -345,6 +345,7 @@ function renderExercise() {
  updateScreenGuide();
 }
 function renderLanguage() {
+ document.querySelector('#judge-docs-link').textContent = language === 'bn' ? 'প্রকল্পের নথি' : 'Project docs';
  if (submitting) return;
  document.documentElement.lang = language;
  document.querySelectorAll('[data-copy]').forEach(element => {
@@ -436,6 +437,15 @@ function renderAssessment(attempt) {
   evidence.append(make('p','',finding.policy[language]));
   item.append(evidence);box.append(item);
  });
+ if (assessment.retrieval && assessment.review_mode === 'ai') {
+  const context = make('details', 'feedback-box');
+  context.append(make('summary', '', language === 'bn' ? 'এআইকে দেওয়া নীতির নির্দেশিকা' : 'Policy guidance sent to AI'));
+  for (const passage of assessment.retrieval.passages) {
+   context.append(make('p', '', passage.id + ' · ' + passage[language]));
+  }
+  context.append(make('p', 'meta', assessment.retrieval.version));
+  box.append(context);
+ }
  box.append(make('p','method',assessment.recommendation_reason[language]));
  return box;
 }

@@ -4,15 +4,17 @@ This document covers the public practice application. The [trainer workspace](..
 
 ## Scope
 
-Karmolab is a local, request-driven training prototype. The local entry point serves the interface and API from a loopback Python HTTP server. The hosted entry point, cloud_app.py, uses Flask and a single Gunicorn worker with four threads, a configured public-host allowlist, secure cookies, and HTTPS-origin checks. It requires no background agent service, package installation, vector store, or local LLM.
+Karmolab is a local, request-driven training prototype. The documented local launcher runs Flask on loopback. The Azure startup script runs cloud_app.py using Flask and a single Gunicorn worker with four threads, a configured public-host allowlist, secure cookies, and HTTPS-origin checks. It requires no background agent service, package installation, vector store, or local LLM.
 
 ## Components
 
 | File | Responsibility |
 | --- | --- |
 | `start_local.py` | Explicit AI opt-in; reads a named key from a private file without executing it; launches the server |
-| `run.py` | Host/origin checks, JSON request limits, UUID validation, session cookies, static files and API dispatch |
+| `cloud_app.py` | Host/origin checks, JSON request limits, UUID validation, session cookies, static files and API dispatch |
 | `assessment.py` | Three sample-policy clauses, four scenario variants, local cue rules and bounded next-case choice |
+| `policy_context.py` | Versioned guidance pack, case-scoped bilingual retrieval and corpus fingerprint |
+| `judge_docs.py` | Live documentation, anonymous demo counters and protected publishing |
 | `ai_review.py` | Gemini request, explicit response schema, quote/clause validation, persisted UTC-day call budget and fallback |
 | `store.py` | Assessments, original responses, revisions and reviews keyed by session and submission UUID |
 | `core/research_contracts.py` | Original SIRA bounded request/result contracts used by local assessment and policy responses |
@@ -20,7 +22,7 @@ Karmolab is a local, request-driven training prototype. The local entry point se
 
 ## Model boundary
 
-Only the fixed policy, current scenario, already-provided information, and current trainee response are sent to Gemini. The prompt treats customer and trainee text as untrusted data. `responseSchema` constrains output shape; deterministic checks validate allowed finding types, exact quote presence, matching policy-clause IDs, and bounded explanations.
+Gemini receives the three baseline clauses, up to two case-ranked guidance passages, the current scenario, known evidence and the current reply. The retriever ranks five versioned bilingual guidance passages using case and lexical overlap with bounded contribution from the reply. The prompt treats customer and trainee text as untrusted data. `responseSchema` constrains output shape; deterministic checks validate allowed finding types, exact quote presence, matching policy-clause IDs, and bounded explanations.
 
 Finding types are `promise`, `repeat`, `missing`, and `verification`. The first three map to policy constraints, while verification language is an observation and does not prove a response is correct. Missing-information findings may have an empty quote. Semantic correctness, completeness, and consistent interpretation still require a trainer.
 
@@ -30,7 +32,7 @@ The API call has no automatic retry and does not follow redirects. Failed attemp
 
 The browser obtains a session cookie through the policy/history APIs. HTTP-only, SameSite=Strict cookies separate ordinary browser-session histories. A submission UUID identifies an attempt. Replaying the same ID with the same answer/case returns its saved result; a different answer/case is rejected. A process-level assessment lock serializes lookup, assessment and persistence to prevent duplicate simultaneous model calls in this single-process prototype.
 
-SQLite stores the response and an assessment snapshot, including case message, policy version/hash, engine/mode, findings, next-case recommendation, and safe fallback reason where relevant. Revisions and trainer notes/verdicts update the attempt. A separate SQLite file stores daily API counts. A revision is saved, not automatically re-evaluated.
+SQLite stores the response and an assessment snapshot, including case message, policy and retrieval versions/hashes, engine/mode, findings, next-case recommendation, and safe fallback reason where relevant. Revisions and trainer notes/verdicts update the attempt. A separate SQLite file stores daily API counts. A revision is saved, not automatically re-evaluated.
 
 ## Limits
 

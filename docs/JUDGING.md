@@ -1,0 +1,26 @@
+# Live judging documentation
+
+Start at the [public Karmolab dossier](https://sira-karmolab-tatuhin09.azurewebsites.net/docs). CloudCamp's AI-Native Build tab includes a suggested `/docs` module prompt. This implementation applies it to the public Flask application and the team-product rubric.
+
+| Area | Evidence |
+| --- | --- |
+| Pitch and commercial plan | The live dossier covers problem, solution, timing, demo, audience, trial and invoice plan, evidence, comparable approaches, go-to-market, team and roadmap. |
+| Technical evidence | Architecture and data flow, API catalog, model and corpus versions, current and planned features, safeguards, limits, the real runtime prompt and structured output schema. |
+| Live state | `/docs/status.json` exposes aggregate public demo activity, available sample cases, guidance corpus and Gemini configuration. It excludes private pilot records and personal fields. |
+| Publishing | The protected `/docs/admin` editor saves private drafts, publishes with concurrent-edit checks, reorders pitch sections and sets public availability or UTC schedule boundaries. |
+| Navigation and export | Search, section links, printable PDF layout, Markdown export and durable URLs. |
+| Team | SIRA Labs names and roles with consistent initials. Individual photos and email addresses require approved public assets and contact details. |
+
+The initial judging page is open by default. The documentation publisher can close it or set a window without affecting practice. The optional date examples in the prompt were for June. This release uses the December judging timeline and leaves access open until a publisher sets a schedule.
+
+## Publisher setup
+
+Set `KARMOLAB_DOCS_ADMIN_SHA256` to the SHA-256 of a high-entropy random secret created and stored outside this repository. Browse to `/docs/admin` through the HTTPS deployment. The account name is `publisher` and the password is the original random secret. Leave this setting absent on hosts where admin access is unnecessary. The live evidence, team names and API inventory remain code-owned. Pitch text and order are editable. SQLite stores draft and published states in a separate file next to the configured public database.
+
+## Repository and evidence
+
+- [Runtime prompt and output schema](../ai_review.py) and [bilingual policy retrieval](../policy_context.py)
+- [Public demo verification](EVALUATION.md) and [fictional pilot fixture](../pilot/evaluation/README.md)
+- [SIRA module provenance](../core/provenance.json) and [isolated trainer source](../pilot/README.md)
+
+The public practice history, trial, invoices and code demonstrate implemented workflows. Paid demand, buyer conversion, training improvement and trainer time savings require a consenting partner study. Demo counts include fictional testing activity.
