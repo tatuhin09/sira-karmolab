@@ -423,6 +423,10 @@ function renderAssessment(attempt) {
   ? {ai:'এআইয়ের প্রাথমিক বিশ্লেষণ · উদ্ধৃতি মিলিয়ে দেখা হয়েছে',local:'স্থানীয় নিয়মে প্রাথমিক পর্যবেক্ষণ',fallback:'এআই বিশ্লেষণ পাওয়া যায়নি। স্থানীয় নিয়মে প্রাথমিক পর্যবেক্ষণ দেখানো হচ্ছে।'}
   : {ai:'Provisional AI analysis · quotes checked',local:'Preliminary local rule observations',fallback:'AI analysis unavailable. Showing preliminary local rule observations.'};
  box.append(make('p','method',modes[assessment.review_mode || 'local'] || modes.local));
+ if (assessment.review_mode === 'ai' && assessment.model) {
+  box.append(make('p','meta', (language === 'bn' ? 'জেমিনি মডেল · ' : 'Gemini model · ') +
+   (assessment.provider_model || assessment.model)));
+ }
  if (!assessment.findings.length) {
   box.append(make('p','',language==='bn'
    ? 'এই ভাষায় নির্দিষ্ট ইঙ্গিত পাওয়া যায়নি। প্রশিক্ষক সম্পূর্ণ উত্তর দেখবেন।'

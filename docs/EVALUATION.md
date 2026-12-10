@@ -20,6 +20,10 @@ The original eight model-adapter tests cover disabled AI, persisted call budgets
 
 The [retrieval evaluation](RETRIEVAL.md#reproduce-the-retrieval-benchmark) measures how often a labelled section appears in the first two for 12 fictional queries. The evaluation runs without network calls using the checked-in vector artifact. GitHub Actions checks the result and connects the official MCP client to the same service.
 
+## Hosted Bangla case
+
+The [record from the live public assessment](../judge_bangla_example.json) preserves the fictional answer, reported Gemini model, exact quote, clause and retrieved source IDs. The [judge page](https://sira-karmolab-tatuhin09.azurewebsites.net/docs/judging#bangla-feedback) shows the same result with replay steps. One accepted result verifies the end-to-end path for this case.
+
 ## Historical browser checks
 
 During development, browser checks covered:

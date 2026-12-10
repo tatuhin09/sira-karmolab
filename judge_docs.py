@@ -12,6 +12,7 @@ from flask import Response, abort, jsonify, render_template, request
 
 from ai_review import RESPONSE_SCHEMA, SYSTEM_PROMPT
 from assessment import CASES, POLICY
+from judge_evidence import evidence_digest
 from policy_context import CORPUS_HASH, CORPUS_VERSION, DIMENSIONS, EMBEDDING_MODEL, GUIDANCE, METHODS, retrieve
 from policy_mcp import attach_mcp
 
@@ -46,6 +47,7 @@ APIS = (
     ("POST", "/api/revision", "Save a revision in the same session"),
     ("POST", "/api/review", "Save a public-demo review in the same session"),
     ("GET", "/api/history", "Read attempts for the current browser session"),
+    ("GET", "/docs/judging.json", "Machine-readable rubric evidence and recorded live output"),
     ("GET", "/docs/prompts", "Active Gemini prompt and structured output"),
     ("GET", "/docs/retrieval", "Inspect rankings, sources and the benchmark"),
     ("POST", "/mcp", "Read-only Model Context Protocol over Streamable HTTP"),
@@ -117,6 +119,16 @@ def attach_docs(app, store):
     def docs_status():
         require_public(state())
         return jsonify(live_status())
+
+    @app.get("/docs/judging")
+    def docs_judging():
+        require_public(state())
+        return render_template("judge_docs.html", digest=evidence_digest(EVALUATION))
+
+    @app.get("/docs/judging.json")
+    def docs_judging_json():
+        require_public(state())
+        return jsonify(evidence_digest(EVALUATION))
 
     @app.get("/docs/retrieval")
     def docs_retrieval():

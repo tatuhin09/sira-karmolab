@@ -28,7 +28,7 @@ Assessment request example:
 }
 ```
 
-Assessment fields include `status: trainer_review_required`, `engine`, `review_mode`, `policy_version`, `policy_hash`, `case_message`, `findings`, `next_case`, `next_message`, and `recommendation_reason`. Modes are `local`, `ai`, and `fallback`. Accepted Gemini results use `engine: gemini` and include the selected `model`, which can be the configured alternate after an HTTP 503. Local results use `local_cues`.
+Assessment fields include `status: trainer_review_required`, `engine`, `review_mode`, `policy_version`, `policy_hash`, `case_message`, `findings`, `next_case`, `next_message`, and `recommendation_reason`. Modes are `local`, `ai`, and `fallback`. Accepted Gemini results use `engine: gemini` and include the selected `model`, which can be the configured alternate after an eligible transient provider error. Accepted results include `provider_model` when Google reports a valid version. Local results use `local_cues`.
 
 A finding includes `kind`, `quote`, `clause`, bilingual `explanation`, and the referenced sample `policy`. An empty findings list is not a pass or certification.
 
@@ -40,4 +40,4 @@ The hosted entry point also provides `GET /healthz` returning a small training-d
 
 ## Judging evidence
 
-`GET /docs/retrieval` shows the selected sources and the retrieval benchmark. `POST /mcp` exposes the same fictional evidence to read-only MCP clients. See the [transport and tool contract](RETRIEVAL.md#mcp).
+`GET /docs/judging` lists the demonstration steps and evidence for each official team criterion. `GET /docs/judging.json` exposes the same public evidence, with direct links and measurement scope. `GET /docs/retrieval` shows the selected sources and the retrieval benchmark. `POST /mcp` exposes the same fictional evidence to read-only MCP clients. See the [transport and tool contract](RETRIEVAL.md#mcp).

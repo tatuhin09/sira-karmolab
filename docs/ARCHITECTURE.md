@@ -30,7 +30,7 @@ Gemini receives the three baseline clauses, up to two case-ranked guidance passa
 
 Finding types are `promise`, `repeat`, `missing`, and `verification`. The first three map to policy constraints, while verification language is an observation and does not prove a response is correct. Missing-information findings may have an empty quote. Semantic correctness, completeness, and consistent interpretation still require a trainer.
 
-The app uses one attempt on the preferred Gemini model. If it returns HTTP 503, the app can try a configured alternate Gemini model once with the remaining request time and daily budget. Each outbound call counts against that budget. Calls do not follow redirects. Provider failures return local observations and a fixed safe reason code. Local cues can misread negation or context and must not be treated as semantic AI.
+The app uses one attempt on the preferred Gemini model. A transport timeout, connection error, or HTTP 502, 503 or 504 can trigger one configured alternate Gemini model with the remaining request time and daily budget. Each outbound call counts against that budget. Calls do not follow redirects. Provider failures return local observations and a fixed safe reason code. Local cues can misread negation or context and must not be treated as semantic AI.
 
 ## State and replay
 

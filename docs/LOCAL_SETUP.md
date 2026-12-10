@@ -36,7 +36,7 @@ GEMINI_API_KEY=YOUR_PRIVATE_KEY
 3. Start with explicit opt-in:
 
 ```bash
-python3 start_local.py --ai --key-file /absolute/path/to/private-key.env --model gemini-3.1-flash-lite --daily-limit 2
+python3 start_local.py --ai --key-file /absolute/path/to/private-key.env --model gemini-3.5-flash-lite --daily-limit 2
 ```
 
 The launcher reads only the named key from that file. It does not run shell code or automatically load `.env`. An already configured `GEMINI_API_KEY` environment variable is also supported when `--key-file` is omitted. `.env.example` is a configuration reference, not an automatically loaded file.

@@ -4,7 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from unittest.mock import patch, MagicMock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ai_review import review, reserve, validate
@@ -70,7 +70,9 @@ class ReviewTests(unittest.TestCase):
             body = json.loads(request.data)
         self.assertIn('responseSchema', body['generationConfig'])
         context = json.loads(body['contents'][0]['parts'][0]['text'])
-        self.assertEqual(context['retrieved_guidance'], result['retrieval']['passages'])
+        projected = [{field: section[field] for field in ('id','clause','en','bn')}
+                     for section in result['retrieval']['passages']]
+        self.assertEqual(context['retrieved_guidance'], projected)
         self.assertEqual(context['retrieved_guidance'][0]['id'], '1-intake')
         self.assertLessEqual(len(context['retrieved_guidance']), 2)
         self.assertNotIn('terms', context['retrieved_guidance'][0])
@@ -139,6 +141,38 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(send.call_count, 1)
         self.assertEqual(result['review_mode'], 'fallback')
         self.assertEqual(result['fallback_reason'], 'provider_http_403')
+
+
+
+    def test_wrapped_primary_timeout_can_return_the_alternate_gemini_result(self):
+        answer = 'আজই টাকা ফেরত পাবেন'
+        finding = {'kind':'promise','quote':answer,'clause':'3',
+                   'explanation':{'bn':'আগাম প্রতিশ্রুতি।','en':'Premature commitment.'}}
+        payload = {'modelVersion':'actual-model','candidates':[{'finishReason':'STOP','content':{'parts':[
+            {'text':json.dumps({'findings':[finding]})}]}}]}
+        with patch.dict(os.environ, {'KARMOLAB_GEMINI_FALLBACK_MODEL':'alternate'}), \
+                patch('ai_review.monotonic', side_effect=(0, 10)), \
+                patch('ai_review.build_opener') as opener:
+            send = opener.return_value.open
+            send.side_effect = [URLError(TimeoutError('slow provider')), self.fake_response(payload)]
+            result = review(answer, 'initial', self.budget)
+        self.assertEqual(send.call_count, 2)
+        self.assertEqual(send.call_args.kwargs['timeout'], 14)
+        self.assertEqual(result['review_mode'], 'ai')
+        self.assertEqual(result['model'], 'alternate')
+        self.assertEqual(result['provider_model'], 'actual-model')
+        self.assertEqual(result['findings'][0]['quote'], answer)
+
+    def test_alternate_timeout_is_reported_as_local_fallback(self):
+        with patch.dict(os.environ, {'KARMOLAB_GEMINI_FALLBACK_MODEL':'alternate'}), \
+                patch('ai_review.build_opener') as opener:
+            send = opener.return_value.open
+            send.side_effect = [HTTPError('https://example.com', 503, 'Unavailable', {}, None),
+                                TimeoutError('slow alternate')]
+            result = review('আজই টাকা ফেরত পাবেন', 'initial', self.budget)
+        self.assertEqual(send.call_count, 2)
+        self.assertEqual(result['review_mode'], 'fallback')
+        self.assertEqual(result['fallback_reason'], 'provider_timeout')
 
 
 if __name__ == '__main__': unittest.main()

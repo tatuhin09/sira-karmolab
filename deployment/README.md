@@ -21,8 +21,8 @@ The startup script runs one Gunicorn worker with four threads on port 8000. Keep
 | `KARMOLAB_PUBLIC_HOST` | Exact public hostname, without scheme/path |
 | `KARMOLAB_DATA_PATH` | Persistent database path; Azure uses `/home/karmolab/practice.sqlite3` |
 | `KARMOLAB_AI_ENABLED` | `1` enables bounded optional Gemini calls |
-| `KARMOLAB_GEMINI_MODEL` | Preferred Gemini model, configured as `gemini-3.1-flash-lite` |
-| `KARMOLAB_GEMINI_FALLBACK_MODEL` | Optional alternate Gemini model for a primary HTTP 503, configured as `gemini-3.6-flash`. Both attempts share the same daily cap. |
+| `KARMOLAB_GEMINI_MODEL` | Preferred Gemini model, configured as `gemini-3.5-flash-lite` |
+| `KARMOLAB_GEMINI_FALLBACK_MODEL` | Optional alternate Gemini model for a primary timeout, connection error, or HTTP 502, 503 or 504, configured as `gemini-3.6-flash`. Both attempts share the same daily cap. |
 | `KARMOLAB_AI_DAILY_LIMIT` | Persisted UTC-day attempted-call cap; initial demo configuration is 10 |
 | `KARMOLAB_DOCS_ADMIN_SHA256` | SHA-256 of a random publisher secret. Enables protected editing of the public judging dossier. |
 | `GEMINI_API_KEY` | Private Azure app setting; never a repository file or browser value |

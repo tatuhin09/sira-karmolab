@@ -21,7 +21,7 @@ def main():
     parser.add_argument('--port', type=int, default=8767)
     parser.add_argument('--ai', action='store_true')
     parser.add_argument('--key-file', type=Path)
-    parser.add_argument('--model', default='gemini-3.1-flash-lite')
+    parser.add_argument('--model', default='gemini-3.5-flash-lite')
     parser.add_argument('--daily-limit', type=int, default=2)
     args = parser.parse_args()
     os.environ['KARMOLAB_AI_ENABLED'] = '0'

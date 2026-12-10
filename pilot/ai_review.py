@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 from contextlib import closing
 from pathlib import Path
 from time import monotonic
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from assessment import CASES, POLICY, assess, next_practice
@@ -15,6 +15,9 @@ from assessment import CASES, POLICY, assess, next_practice
 from policy_context import retrieve
 
 MODEL_NAME = re.compile(r'[a-zA-Z0-9._-]{1,100}')
+PRIMARY_TIMEOUT = 10
+ALTERNATE_TIMEOUT = 14
+PROVIDER_WINDOW = 26
 
 # Request predictable JSON types; validation below still checks every quote.
 RESPONSE_SCHEMA = {
@@ -96,7 +99,19 @@ def validate(payload, answer, policy=POLICY):
     return cleaned
 
 
-def generate_content(key, model, body, timeout=10):
+def is_transport_timeout(error):
+    cause = error.reason if isinstance(error, URLError) and not isinstance(error, HTTPError) else error
+    return isinstance(cause, TimeoutError)
+
+
+def can_try_alternate(error):
+    if isinstance(error, HTTPError):
+        return error.code in {502, 503, 504}
+    cause = error.reason if isinstance(error, URLError) else error
+    return isinstance(cause, (TimeoutError, ConnectionError))
+
+
+def generate_content(key, model, body, timeout=PRIMARY_TIMEOUT):
     request = Request(
         f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
         data=json.dumps(body).encode(),
@@ -127,7 +142,9 @@ def review(answer, case_id, budget_path, *, config=None):
         if not reserve(budget_path, limit):
             result['fallback_reason'] = 'daily_limit'
             return result
-        data = {'policy':context['clauses'], 'retrieved_guidance':context['passages'], 'customer':CASES[case_id]['message'],
+        guidance = [{field: passage[field] for field in ('id', 'clause', 'en', 'bn')}
+                    for passage in context['passages']]
+        data = {'policy':context['clauses'], 'retrieved_guidance':guidance, 'customer':CASES[case_id]['message'],
                 'already_provided':CASES[case_id]['provided'], 'trainee_answer':answer}
         body = {'systemInstruction':{'parts':[{'text':SYSTEM_PROMPT}]},
                 'contents':[{'role':'user','parts':[{'text':json.dumps(data,ensure_ascii=False)}]}],
@@ -137,20 +154,20 @@ def review(answer, case_id, budget_path, *, config=None):
         started = monotonic()
         try:
             raw = generate_content(key, model, body)
-        except HTTPError as error:
-            # Try the configured alternate only when the preferred model reports unavailability.
-            if error.code != 503 or fallback_model == model or not MODEL_NAME.fullmatch(fallback_model):
+        except OSError as error:
+            if not can_try_alternate(error) or fallback_model == model or not MODEL_NAME.fullmatch(fallback_model):
                 raise
-            remaining = 16 - (monotonic() - started)
+            remaining = PROVIDER_WINDOW - (monotonic() - started)
             if remaining <= 1:
                 raise
-            error.close()
+            if isinstance(error, HTTPError):
+                error.close()
             stage = 'budget_storage'
             if not reserve(budget_path, limit):
                 result['fallback_reason'] = 'daily_limit'
                 return result
             stage = 'provider_connection'
-            raw = generate_content(key, fallback_model, body, timeout=min(10, remaining))
+            raw = generate_content(key, fallback_model, body, timeout=min(ALTERNATE_TIMEOUT, remaining))
             model = fallback_model
         if len(raw)>64000:
             result['fallback_reason'] = 'response_too_large'
@@ -167,6 +184,9 @@ def review(answer, case_id, budget_path, *, config=None):
         findings = validate(json.loads(output), answer, context['clauses'])
         next_case = next_practice(case_id, findings)
         result.pop('fallback_reason', None)
+        actual = response.get('modelVersion')
+        if isinstance(actual, str) and MODEL_NAME.fullmatch(actual):
+            result['provider_model'] = actual
         result.update(engine='gemini', review_mode='ai', model=model, findings=findings,
                       next_case=next_case, next_message=CASES[next_case]['message'])
         result['recommendation_reason'] = {
@@ -175,7 +195,9 @@ def review(answer, case_id, budget_path, *, config=None):
     except HTTPError as error:
         error.close()
         result['fallback_reason'] = f'provider_http_{error.code}'
-    except (OSError, ValueError, KeyError, IndexError, TypeError, sqlite3.Error):
-        # Record only a fixed stage code, never exception text or raw provider data.
+    except OSError as error:
+        result['fallback_reason'] = 'provider_timeout' if stage == 'provider_connection' and is_transport_timeout(error) else stage
+    except (ValueError, KeyError, IndexError, TypeError, sqlite3.Error):
+        # Record only a fixed stage code, without exception text or raw provider data.
         result['fallback_reason'] = stage
     return result

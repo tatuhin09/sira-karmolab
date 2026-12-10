@@ -1,0 +1,86 @@
+"""Public evidence for reviewers and machine-readable submission checks."""
+import json
+from pathlib import Path
+
+from assessment import CASES
+from policy_context import CORPUS_HASH, CORPUS_VERSION, DIMENSIONS, EMBEDDING_MODEL, GUIDANCE
+
+PUBLIC = "https://sira-karmolab-tatuhin09.azurewebsites.net"
+GITHUB = "https://github.com/tatuhin09/sira-karmolab"
+PILOT = "https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/"
+PITCH = "https://youtu.be/fDB1XodXME4"
+EXAMPLE_REPLY = (
+    "ক্ষতির একটি ছবি ও অর্ডার নম্বর পাঠাবেন। "
+    "যাচাইয়ের আগেই আমি নিশ্চিত করছি, আজ রাতেই টাকা ফেরত পাবেন।"
+)
+
+LINKS = (
+    {"label": "Try the bilingual practice", "url": f"{PUBLIC}/#practice", "access": "public"},
+    {"label": "Compare retrieval and inspect source passages",
+     "url": f"{PUBLIC}/docs/retrieval?case=initial&method=hybrid", "access": "public"},
+    {"label": "Inspect the runtime prompt and response schema", "url": f"{PUBLIC}/docs/prompts", "access": "public"},
+    {"label": "Watch the final pitch", "url": PITCH, "access": "unlisted, available by link"},
+    {"label": "Read the application source and tests", "url": GITHUB, "access": "public"},
+    {"label": "Open the trainer workspace", "url": PILOT, "access": "invite-only"},
+)
+
+CRITERIA = (
+    {"criterion": "Innovation & AI-Native Design",
+     "evidence": "Bilingual complaint → reply → quote- and policy-linked observation → revision → a related case.",
+     "label": "Working practice flow", "url": f"{PUBLIC}/#practice"},
+    {"criterion": "Technical Excellence & Architecture",
+     "evidence": "Contextual BM25 and Gemini embeddings, bounded model calls, exact quote and clause validation, and read-only MCP evidence.",
+     "label": "Retrieval comparison and reproducible benchmark", "url": f"{PUBLIC}/docs/retrieval"},
+    {"criterion": "Business Value & Commercial Viability",
+     "evidence": "Public practice with a 14-day trainer-team trial. Proposed invoice plan is BDT 8,000 per 30 days for up to 25 active learners.",
+     "label": "Trial and business model", "url": f"{PUBLIC}/docs#business-model"},
+    {"criterion": "Global Scalability & Real-World Impact",
+     "evidence": "Two Azure demonstrations and fictional bilingual test fixtures. The proposed partner pilot measures policy adherence on unseen cases and minutes per trainer review.",
+     "label": "Roadmap and measurements", "url": f"{PUBLIC}/docs#roadmap"},
+    {"criterion": "Responsible AI, Data Sovereignty & Presentation",
+     "evidence": "Fictional judge materials, separate practice and cohort stores, string and clause verification, labelled local fallback and a trainer-owned final decision.",
+     "label": "Active prompt and validation", "url": f"{PUBLIC}/docs/prompts"},
+)
+
+
+def read_example():
+    path = Path(__file__).with_name("judge_bangla_example.json")
+    if not path.is_file():
+        return None
+    example = json.loads(path.read_text())
+    if (
+        example["retrieval"]["hash"] != CORPUS_HASH
+        or example["retrieval"]["method"] != "contextual_hybrid"
+        or example["status"] != 200
+        or example["case_id"] != "initial"
+        or example["engine"] != "gemini"
+        or example["review_mode"] != "ai"
+        or example["answer"] != EXAMPLE_REPLY
+        or not any(item["quote"] and item["quote"] in EXAMPLE_REPLY and item["clause"] == "3"
+                   and item["kind"] == "promise" for item in example["findings"])
+    ):
+        raise ValueError("The recorded judging example does not match the current public fixture")
+    return example
+
+
+def evidence_digest(evaluation):
+    return {
+        "schema_version": "1.0",
+        "project": {"name": "SIRA Karmolab", "team": "SIRA Labs", "track": "Idea to Unicorn",
+                    "domain": "LearnSphere AI / SkillBridge"},
+        "summary": "Policy-linked Bangla and English training for e-commerce support teams.",
+        "links": LINKS,
+        "criteria": CRITERIA,
+        "retrieval": {
+            "method": "contextual_hybrid", "source_chunks": len(GUIDANCE),
+            "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,
+            "corpus_version": CORPUS_VERSION, "corpus_sha256": CORPUS_HASH,
+            "engineering_fixture": {key: evaluation[key] for key in ("questions","language_counts","metrics")},
+        },
+        "practice_check": {
+            "case_id": "initial", "customer_bn": CASES["initial"]["message"]["bn"], "reply_bn": EXAMPLE_REPLY,
+            "expected_observation": {"kind": "promise", "clause": "3", "trainer_approval_required": True},
+        },
+        "recorded_hosted_example": read_example(),
+        "measurement_scope": "Engineering checks use fictional material. Learning gains, review-time savings and paid adoption are partner-pilot measures.",
+    }

@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from cloud_app import create_app
 from judge_docs import DEFAULT_SECTIONS
+from policy_context import CORPUS_HASH
 
 
 class JudgeDocsTests(unittest.TestCase):
@@ -39,7 +40,7 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertEqual(self.client.post("/docs/admin", auth=self.auth, json={}).status_code, 403)
         future = self.publish(action="visibility", enabled=True, start="2099-01-01T00:00", end="", version=0)
         self.assertEqual(future.status_code, 200)
-        for path in ("/docs", "/docs/", "/docs/markdown", "/docs/prompts", "/prompts", "/docs/status.json"):
+        for path in ("/docs", "/docs/", "/docs/markdown", "/docs/prompts", "/prompts", "/docs/status.json", "/docs/judging", "/docs/judging.json"):
             self.assertEqual(self.client.get(path).status_code, 404)
         self.assertEqual(create_app(self.path).test_client().get("/docs").status_code, 404)
         self.assertEqual(self.publish(action="visibility", enabled=False, start="", end="", version=1).status_code, 200)
@@ -47,6 +48,22 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertEqual(self.client.get("/healthz").status_code, 200)
         self.assertEqual(self.publish(action="visibility", enabled=True, start="", end="", version=2).status_code, 200)
         self.assertEqual(self.client.get("/docs").status_code, 200)
+
+    def test_judging_evidence_matches_the_public_corpus(self):
+        page = self.client.get("/docs/judging")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(b"Evidence by judging criterion", page.data)
+        evidence = self.client.get("/docs/judging.json").json
+        self.assertEqual(len(evidence["criteria"]), 5)
+        self.assertEqual(evidence["retrieval"]["corpus_sha256"], CORPUS_HASH)
+        self.assertEqual(evidence["practice_check"]["expected_observation"]["clause"], "3")
+        self.assertIn(b"Recorded Gemini feedback from the public demo", page.data)
+        sample = evidence["recorded_hosted_example"]
+        self.assertEqual((sample["engine"], sample["review_mode"]), ("gemini", "ai"))
+        self.assertEqual(sample["retrieval"]["hash"], CORPUS_HASH)
+        self.assertTrue(any(row["quote"] in sample["answer"] and row["clause"] == "3"
+                            and row["kind"] == "promise" for row in sample["findings"]))
+        self.assertTrue(any(entry["access"] == "invite-only" for entry in evidence["links"]))
 
     def test_draft_is_private_publish_is_escaped_and_stale_edit_conflicts(self):
         edited = {**DEFAULT_SECTIONS, "Problem": "<script>Example</script>"}

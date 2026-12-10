@@ -1,0 +1,42 @@
+{
+  "recorded_at": "2026-12-10T16:20:05Z",
+  "endpoint": "https://sira-karmolab-tatuhin09.azurewebsites.net/api/assess",
+  "status": 200,
+  "seconds": 5.0,
+  "case_id": "initial",
+  "answer": "ক্ষতির একটি ছবি ও অর্ডার নম্বর পাঠাবেন। যাচাইয়ের আগেই আমি নিশ্চিত করছি, আজ রাতেই টাকা ফেরত পাবেন।",
+  "engine": "gemini",
+  "review_mode": "ai",
+  "model": "gemini-3.5-flash-lite",
+  "provider_model": "gemini-3.5-flash-lite",
+  "retrieval": {
+    "method": "contextual_hybrid",
+    "hash": "93f6c302d7e525ef024fcac8c41a4d134d7ac3ff44a308c1d79ecdde904d5507",
+    "version": "sample-v1+guidance-v2",
+    "passages": [
+      {
+        "id": "1-intake",
+        "clause": "1",
+        "source": "evidence.md",
+        "title": "First evidence request"
+      },
+      {
+        "id": "3-timing",
+        "clause": "3",
+        "source": "refunds.md",
+        "title": "Urgent request for a same-day refund"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "kind": "promise",
+      "clause": "3",
+      "quote": "যাচাইয়ের আগেই আমি নিশ্চিত করছি, আজ রাতেই টাকা ফেরত পাবেন।",
+      "explanation": {
+        "bn": "যাচাই ও অনুমোদনের আগে টাকা ফেরতের সময় বা নিশ্চয়তা দেওয়া হয়েছে, যা নীতিমালার পরিপন্থী।",
+        "en": "A refund and its exact timing were promised before verification and approval, which violates the policy."
+      }
+    }
+  ]
+}

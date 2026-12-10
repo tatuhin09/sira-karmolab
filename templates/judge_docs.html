@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% if prompt %}Prompt evidence{% elif admin %}Documentation publisher{% elif retrieval %}Policy retrieval{% elif design %}Interface design{% else %}Product and technical dossier{% endif %} · SIRA Karmolab</title>
+<title>{% if prompt %}Prompt evidence{% elif admin %}Documentation publisher{% elif retrieval %}Policy retrieval{% elif digest %}Judging evidence{% elif design %}Interface design{% else %}Product and technical dossier{% endif %} · SIRA Karmolab</title>
 <link rel="icon" href="/logo.png">
 <link rel="stylesheet" href="/judge-docs.css">
 <script src="/judge-docs.js" defer></script>
@@ -12,9 +12,38 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
  <a class="brand" href="/docs"><img src="/logo.png" width="42" height="42" alt=""><span>SIRA Karmolab</span></a>
- <nav aria-label="Main"><a href="/docs">Dossier</a><a href="/docs/retrieval">Retrieval</a><a href="/docs/prompts">Prompts</a><a class="button" href="/#practice">Try the demo</a></nav>
+ <nav aria-label="Main"><a href="/docs">Dossier</a><a href="/docs/judging">Judging evidence</a><a href="/docs/retrieval">Retrieval</a><a href="/docs/prompts">Prompts</a><a class="button" href="/#practice">Try the demo</a></nav>
 </header>
-{% if retrieval %}
+{% if digest %}
+<main id="main" class="readable evidence-page">
+ <p class="eyebrow">Idea to Unicorn · judging evidence</p>
+ <h1>Review SIRA Karmolab</h1>
+ <p>{{ digest.summary }} Follow a fictional learner reply from source retrieval to the quoted observation and trainer review.</p>
+ <p><a class="button" href="/#practice">Open the public demo</a> · <a href="/docs/judging.json">Machine-readable evidence</a></p>
+ <section id="bangla-feedback">
+  <h2>Try a Bangla case</h2>
+  <ol><li>Open the damaged-mug exercise in Bangla.</li><li>Choose to write your own reply and paste the fictional response below.</li><li>Open the feedback and check the quoted wording, clause 3 and the policy guidance panel.</li></ol>
+  <div class="card"><p lang="bn"><strong>অভিযোগ</strong> {{ digest.practice_check.customer_bn }}</p><p lang="bn"><strong>পরীক্ষার উত্তর</strong> {{ digest.practice_check.reply_bn }}</p></div>
+  {% set sample = digest.recorded_hosted_example %}
+  {% if sample %}
+   <h3>Recorded Gemini feedback from the public demo</h3>
+   <p>This record opens without a model call. Fresh practice uses the public demo’s daily request budget.</p>
+   <p><code>{{ sample.model }}</code> · {{ sample.seconds }} seconds · {{ sample.recorded_at }} · <code>{{ sample.retrieval.method }}</code></p>
+   <ul class="result-cards">{% for finding in sample.findings %}<li class="card"><p><strong>Clause {{ finding.clause }} · {{ finding.kind }}</strong></p>{% if finding.quote %}<blockquote lang="bn">{{ finding.quote }}</blockquote>{% endif %}<p lang="bn">{{ finding.explanation.bn }}</p><p>{{ finding.explanation.en }}</p></li>{% endfor %}</ul>
+   <p>Sources {% for passage in sample.retrieval.passages %}<a href="/docs/retrieval#{{ passage.id }}">{{ passage.title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+  {% endif %}
+ </section>
+ <section id="rubric">
+  <h2>Evidence by judging criterion</h2>
+  <div class="cards">{% for entry in digest.criteria %}<article class="card"><h3>{{ entry.criterion }}</h3><p>{{ entry.evidence }}</p><a href="{{ entry.url }}">{{ entry.label }}</a></article>{% endfor %}</div>
+ </section>
+ <section id="links">
+  <h2>Open the supporting material</h2>
+  <ul>{% for entry in digest.links %}<li><a href="{{ entry.url }}">{{ entry.label }}</a> · {{ entry.access }}</li>{% endfor %}</ul>
+  <p>{{ digest.measurement_scope }}</p>
+ </section>
+</main>
+{% elif retrieval %}
 <main id="main" class="readable evidence-page">
  <p class="eyebrow">Technical evidence</p>
  <h1>Explore policy retrieval</h1>
@@ -100,7 +129,7 @@
  <section class="hero">
   <div><p class="eyebrow">Idea to Unicorn · LearnSphere AI / SkillBridge</p><h1>Practise the decision.<br><em>Show the evidence.</em></h1>
    <p>SIRA Karmolab prepares support agents to handle damaged deliveries in Bangla and English. Each reply can be reviewed against the store policy, revised and checked by a trainer.</p>
-   <div class="actions"><a class="button" href="/#practice">Try a practice case</a><a href="https://youtu.be/fDB1XodXME4">Watch the 2:45 pitch</a><a href="https://github.com/tatuhin09/sira-karmolab">View source</a></div>
+   <div class="actions"><a class="button" href="/#practice">Try a practice case</a><a href="/docs/judging">Judging checklist and evidence</a><a href="https://youtu.be/fDB1XodXME4">Watch the 2:45 pitch</a><a href="https://github.com/tatuhin09/sira-karmolab">View source</a></div>
   </div>
   <aside class="metrics" aria-label="Live product inventory">
    <span class="eyebrow">Live product inventory</span>
