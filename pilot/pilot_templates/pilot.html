@@ -24,7 +24,7 @@
   </ul>
   {% if result.retrieval and mode == 'ai' %}
     <details><summary>{{ tr("Policy guidance sent to AI") }}</summary>
-      <ul>{% for passage in result.retrieval.passages %}<li><b>{{ passage.id }}</b> · {{ passage[locale] }}</li>{% endfor %}</ul>
+      <ul>{% for passage in result.retrieval.passages %}<li><b>{{ passage.title or passage.id }}</b> · {{ passage[locale] }}</li>{% endfor %}</ul>
       <small>{{ result.retrieval.version }}</small>
     </details>
   {% endif %}

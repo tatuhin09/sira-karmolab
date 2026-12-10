@@ -16,6 +16,10 @@ The original eight model-adapter tests cover disabled AI, persisted call budgets
 
 `node --check dist/app.js` checks JavaScript syntax. CI is configured to run offline Python checks and this syntax check; a configured workflow is not evidence of a successful remote CI run until GitHub reports one.
 
+## Retrieval benchmark
+
+The [retrieval evaluation](RETRIEVAL.md#reproduce-the-retrieval-benchmark) measures how often a labelled section appears in the first two for 12 fictional queries. The evaluation runs without network calls using the checked-in vector artifact. GitHub Actions checks the result and connects the official MCP client to the same service.
+
 ## Historical browser checks
 
 During development, browser checks covered:

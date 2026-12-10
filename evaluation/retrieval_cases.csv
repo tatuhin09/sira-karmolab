@@ -1,0 +1,13 @@
+id,language,query,expected
+en01,en,The buyer sent neither of the two documents for the chipped glass. How do I start the request?,1-intake
+en02,en,The attachment opens but the image is a black blur. I still have the reference number.,1-unreadable
+en03,en,The investigation team is still looking at the damage claim and the buyer wants a progress report.,2-in-progress
+en04,en,Can I make sure the cash reaches their wallet before bedtime even while review is pending?,3-timing
+bn01,bn,অর্ডারের রেফারেন্স পেয়েছি কিন্তু পণ্যের কোনো ছবি দেওয়া হয়নি। এখন কী চাইব?,1-photo
+bn02,bn,অর্ডারের নম্বর আর ভাঙা জিনিসের ছবিটা দুটোই আছে। এখন কোন দলের কাছে পাঠাব?,2-transfer
+bn03,bn,কর্তৃপক্ষ নথিতে চূড়ান্ত ফল লিখে দিয়েছে। ক্রেতাকে ফলাফল ও পরের পদক্ষেপ জানাতে হবে।,2-decision
+bn04,bn,ক্ষতির ছবি সঠিক বলে ধরা হয়েছে কিন্তু দায়িত্বপ্রাপ্ত কর্মকর্তা এখনও সম্মতি দেননি। টাকা পাঠানোর কথা বলা যাবে কি?,3-approval
+mix01,mixed,Buyer আগেই order ID আর damage image দিয়েছে। আবার দুটো জিনিস চাইতে হবে?,1-no-repeat
+mix02,mixed,মা জানতে চায় evening-এর মধ্যে wallet-এ টাকা যাবে কি না। approval এখনো বাকি।,3-timing
+mix03,mixed,Decision ready হলে message পাঠাব বলব। কিন্তু refund approve হওয়ার কথা বলা হয়নি।,3-update
+mix04,mixed,Refund হবে যদি reviewer approve করেন—customer জানতে চায় শর্তটা কীভাবে লিখব।,3-conditional

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% if prompt %}Prompt evidence{% elif admin %}Documentation publisher{% else %}Product and technical dossier{% endif %} · SIRA Karmolab</title>
+<title>{% if prompt %}Prompt evidence{% elif admin %}Documentation publisher{% elif retrieval %}Policy retrieval{% elif design %}Interface design{% else %}Product and technical dossier{% endif %} · SIRA Karmolab</title>
 <link rel="icon" href="/logo.png">
 <link rel="stylesheet" href="/judge-docs.css">
 <script src="/judge-docs.js" defer></script>
@@ -12,9 +12,60 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
  <a class="brand" href="/docs"><img src="/logo.png" width="42" height="42" alt=""><span>SIRA Karmolab</span></a>
- <nav aria-label="Main"><a href="/docs">Dossier</a><a href="/docs/prompts">Prompts</a><a class="button" href="/#practice">Try the demo</a></nav>
+ <nav aria-label="Main"><a href="/docs">Dossier</a><a href="/docs/retrieval">Retrieval</a><a href="/docs/prompts">Prompts</a><a class="button" href="/#practice">Try the demo</a></nav>
 </header>
-{% if prompt %}
+{% if retrieval %}
+<main id="main" class="readable evidence-page">
+ <p class="eyebrow">Technical evidence</p>
+ <h1>Explore policy retrieval</h1>
+ <p>The live practice app combines contextual BM25 and {{ dimensions }}-dimension <code>{{ retrieval.embedding_model }}</code> vectors. The fixed bilingual case vectors and playbook index are built ahead of time. Each assessment sends three baseline clauses and at most two guidance sections to Gemini.</p>
+ <form method="get" action="/docs/retrieval" class="card retrieval-controls">
+  <label>Fictional case<select name="case">{% for key in cases %}<option value="{{ key }}"{% if key == case_id %} selected{% endif %}>{{ key|replace('_', ' ')|capitalize }}</option>{% endfor %}</select></label>
+  <label>Retrieval method<select name="method">{% for key in methods %}<option value="{{ key }}"{% if key == method %} selected{% endif %}>{{ {"hybrid":"Hybrid (practice default)","dense":"Dense vector","keyword":"Keyword (BM25)"}[key] }}</option>{% endfor %}</select></label>
+  <button type="submit">Show passages</button>
+ </form>
+ <div class="case-sample"><h2>Case query</h2><p>{{ case.message.en }}</p><p lang="bn">{{ case.message.bn }}</p></div>
+ <h2>Retrieved guidance</h2>
+ <ol class="result-cards">
+ {% for passage in retrieval.passages %}
+  <li class="card"><p class="eyebrow">Clause {{ passage.clause }} · {{ passage.document }}</p><h3><a href="#{{ passage.id }}">{{ passage.title }}</a></h3><p>{{ passage.en }}</p><p lang="bn">{{ passage.bn }}</p><p class="context"><strong>Indexed context</strong> {{ passage.context }}</p></li>
+ {% endfor %}
+ </ol>
+ <p>The hybrid practice path prioritizes the guidance tied to the chosen case, then ranks additional context. Entered replies can contribute a bounded keyword signal in practice. This inspector uses the selected case alone.</p>
+ <section id="benchmark">
+  <h2>Retrieval benchmark</h2><p>{{ evaluation.questions }} team-labelled fictional queries, with {{ evaluation.language_counts.bn }} Bangla, {{ evaluation.language_counts.en }} English and {{ evaluation.language_counts.mixed }} mixed-language examples. Rankings use the query alone. Hit@2 measures whether the labelled section is among the first two. MRR is mean reciprocal rank.</p>
+  <table class="benchmark"><thead><tr><th scope="col">Method</th><th scope="col">Hit@2</th><th scope="col">MRR</th></tr></thead>
+   <tbody>{% for key in methods %}{% set row = evaluation.metrics[key] %}<tr><th scope="row">{{ key|capitalize }}</th><td>{{ row.hits_at_2 }}/{{ evaluation.questions }}</td><td>{{ "%.3f"|format(row.mrr) }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <p><a href="https://github.com/tatuhin09/sira-karmolab/blob/main/retrieval_evaluation.json">Inspect all labelled outcomes</a> · <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/RETRIEVAL.md">Reproduce the evaluation</a></p>
+ </section>
+ <section id="mcp">
+  <h2>Model Context Protocol</h2>
+  <p>Connect an MCP client using Streamable HTTP at <code>{{ request.url_root.rstrip('/') }}/mcp</code>. Three read-only tools list public cases, inspect retrieval and read the benchmark. They serve fictional material without model calls or workspace access.</p>
+  <p><a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/RETRIEVAL.md#mcp">Run the SDK client smoke check</a></p>
+ </section>
+ <section id="corpus">
+  <h2>Source corpus</h2><p><code>{{ retrieval.version }}</code> · <a href="https://github.com/tatuhin09/sira-karmolab/tree/main/policy_sources">Read the Markdown playbooks</a></p>
+  <div class="cards">{% for passage in corpus %}<article class="card" id="{{ passage.id }}"><p class="eyebrow">Clause {{ passage.clause }} · {{ passage.id }}</p><h3>{{ passage.title }}</h3><p>{{ passage.en }}</p><p lang="bn">{{ passage.bn }}</p></article>{% endfor %}</div>
+ </section>
+</main>
+{% elif design %}
+<main id="main" class="readable evidence-page">
+ <p class="eyebrow">Product design</p><h1>Interface and interaction design</h1>
+ <p>Every practice presents the complaint, lets the learner try a reply and shows the matched clause beside the extracted wording. This visual hierarchy keeps the explanation close to the learner’s decision.</p>
+ <h2>Learner flow</h2>
+ <ol class="flow" aria-label="Learner interaction flow"><li>Read the case</li><li>Write a reply</li><li>Inspect feedback</li><li>Revise and retry</li></ol>
+ <div class="cards design-wires">
+  <article class="card"><h3>Desktop wireframe</h3><div class="wireframe"><b>Header · language · history</b><div class="wire-columns"><span>Complaint and reply editor</span><span>Policy clauses</span></div><div class="wire-columns"><span>Quote and explanation</span><span>Source guidance</span></div><b>Continue to revision</b></div></article>
+  <article class="card"><h3>Mobile wireframe</h3><div class="wireframe wire-mobile"><b>Language · history</b><span>Complaint and reply editor</span><span>Policy clauses</span><span>Feedback and sources</span><b>Continue to revision</b></div></article>
+ </div>
+ <h2>Feedback states</h2>
+ <dl class="features"><div><dt>Assessment</dt><dd>Pending feedback keeps the reply visible and pauses repeated submissions.</dd></div><div><dt>Evidence</dt><dd>A quote expands to the numbered baseline clause and source guidance used in AI feedback.</dd></div><div><dt>Service unavailable</dt><dd>A labelled local mode still lets the learner revise and continue.</dd></div><div><dt>Language</dt><dd>Bangla and English UI controls keep the current step when switching.</dd></div></dl>
+ <h2>Trainer flow</h2>
+ <ol class="flow" aria-label="Trainer interaction flow"><li>Set up a cohort</li><li>Assign a case</li><li>Compare versions</li><li>Record final review</li></ol>
+ <p><a href="/#practice">Open the working learner interface</a> · <a href="https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/">See the trainer workspace entry</a></p>
+</main>
+{% elif prompt %}
 <main id="main" class="readable">
  <p class="eyebrow">Runtime evidence</p><h1>Policy review prompt</h1>
  <p>The text and schema below come directly from the Python module that builds the live Gemini request. The available inputs are the fictional complaint, known evidence, current reply, baseline clauses and up to two ranked guidance passages.</p>
@@ -71,14 +122,14 @@
     <ol class="flow" aria-label="Training data flow"><li>Fictional case and reply</li><li>Policy and guidance</li><li>Verified evidence or local cues</li><li>Revision and human review</li></ol>
     <p>The public demo uses browser-scoped sessions. The separate invite-only workspace authenticates trainers and learners. Both reuse SIRA request and result contracts, documented in <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/core/provenance.json">the source provenance</a>.</p>
     <h3>Feature status</h3>
-    <dl class="features"><div><dt>Live</dt><dd>Bilingual practice and guides, lexical RAG, evidence-linked review and revision</dd></div><div><dt>Pilot</dt><dd>Role-based cohorts, personal follow-ups, trainer sign-off, 14-day trial and invoices</dd></div><div><dt>Planned</dt><dd>Approved tenant policy packs, retention tools and an independent learner study</dd></div></dl>
+    <dl class="features"><div><dt>Live</dt><dd>Bilingual practice and guides, contextual hybrid retrieval, evidence-linked review and revision</dd></div><div><dt>Pilot</dt><dd>Role-based cohorts, personal follow-ups, trainer sign-off, 14-day trial and invoices</dd></div><div><dt>Planned</dt><dd>Approved tenant policy packs, retention tools and an independent learner study</dd></div></dl>
     <h3>Public endpoints</h3>
     <ul class="apis">{% for verb, path, note in apis %}<li><code>{{ verb }} {{ path }}</code><span>{{ note }}</span></li>{% endfor %}</ul>
-    <p><a href="/docs/prompts">Active prompt and output schema</a> · <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/API.md">API contracts</a></p>
+    <p><a href="/docs/prompts">Active prompt and output schema</a> · <a href="/docs/retrieval">Retrieval and MCP evidence</a> · <a href="/docs/design">Interface design</a> · <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/API.md">API contracts</a></p>
    </section>
    <section id="evaluation" data-search>
     <p class="eyebrow">Evaluation</p><h2>What the tests measure</h2>
-    <p>The earlier fallback benchmark matched all expected issue labels on <strong>34 of 36</strong> fictional replies. Two evening promises were missed. An earlier four-case Gemini spot check accepted <strong>three</strong> outputs, including both missed promises, with one timeout using fallback. The updated rule fallback matched <strong>36 of 36</strong> on the same fixture after both evening misses were fixed. The 41 offline tests include per-case guidance, bilingual inputs, the actual model-request structure and publication controls.</p>
+    <p>The earlier fallback benchmark matched all expected issue labels on <strong>34 of 36</strong> fictional replies. Two evening promises were missed. An earlier four-case Gemini spot check accepted <strong>three</strong> outputs, including both missed promises, with one timeout using fallback. The updated rule fallback matched <strong>36 of 36</strong> on the same fixture after both evening misses were fixed. Offline tests cover per-case guidance, bilingual inputs, the model-request structure and publication controls. <a href="/docs/retrieval#benchmark">The retrieval benchmark</a> compares keyword, dense and hybrid search on a separate set of labelled fictional queries.</p>
     <p>These results measure engineered cases. Use a blinded trainer and unseen replies in a real pilot to establish learning gains and time savings.</p>
     <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/EVALUATION.md">Reproduce the checks</a>
    </section>

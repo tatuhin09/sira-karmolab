@@ -441,7 +441,11 @@ function renderAssessment(attempt) {
   const context = make('details', 'feedback-box');
   context.append(make('summary', '', language === 'bn' ? 'এআইকে দেওয়া নীতির নির্দেশিকা' : 'Policy guidance sent to AI'));
   for (const passage of assessment.retrieval.passages) {
-   context.append(make('p', '', passage.id + ' · ' + passage[language]));
+   const item = make('p', '');
+   const link = make('a', '', passage.title || passage.id);
+   link.href = '/docs/retrieval#' + encodeURIComponent(passage.id);
+   item.append(link, document.createTextNode(' · ' + passage[language]));
+   context.append(item);
   }
   context.append(make('p', 'meta', assessment.retrieval.version));
   box.append(context);

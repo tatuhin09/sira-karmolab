@@ -6,12 +6,18 @@ import hmac
 import json
 import os
 import sqlite3
+from pathlib import Path
 
 from flask import Response, abort, jsonify, render_template, request
 
 from ai_review import RESPONSE_SCHEMA, SYSTEM_PROMPT
 from assessment import CASES, POLICY
-from policy_context import CORPUS_HASH, CORPUS_VERSION, GUIDANCE
+from policy_context import CORPUS_HASH, CORPUS_VERSION, DIMENSIONS, EMBEDDING_MODEL, GUIDANCE, METHODS, retrieve
+from policy_mcp import attach_mcp
+
+EVALUATION = json.loads(Path(__file__).with_name("retrieval_evaluation.json").read_text())
+if EVALUATION["corpus_sha256"] != CORPUS_HASH:
+    raise ValueError("Rebuild evaluation report for the current policy index")
 
 DEFAULT_SECTIONS = {
     "Problem": "New support agents need to practise policy decisions before handling real complaints. Generic roleplay rarely shows which sentence broke the store policy, and individual feedback takes trainer time.",
@@ -30,7 +36,7 @@ DEFAULT_SECTIONS = {
     "Performance and scalability": "The hosted demos use single-instance SQLite. Each review bounds input, retrieval, output, timeout and attempted calls per UTC day. Benchmark p95 latency and model cost per accepted review before moving cohorts to managed relational storage and background jobs.",
     "Security and data": "The pilot uses authenticated roles, cohort and assignment checks, CSRF controls and secure cookies. Gemini receives the fictional case, policy context and current text. Credentials and billing records stay on the server. Live business data requires policy-owner approval, retention rules and provider review.",
     "Analytics": "The public counters below come from the demo database and may include tests, synthetic replies and retries through separate attempts. They measure demo activity only. A partner pilot should track exact issue matches, time to review, completion and improvement on unseen cases.",
-    "Changelog": "Final round: added lexical policy retrieval, visible context, live documentation, and an editable publication schedule. The previous round added bilingual onboarding, versioned trainer review and the invoice-based trial.",
+    "Changelog": "Final round: added hybrid policy retrieval, a public MCP evidence server, visible context, live documentation, and an editable publication schedule. The previous round added bilingual onboarding, versioned trainer review and the invoice-based trial.",
 }
 
 APIS = (
@@ -41,6 +47,8 @@ APIS = (
     ("POST", "/api/review", "Save a public-demo review in the same session"),
     ("GET", "/api/history", "Read attempts for the current browser session"),
     ("GET", "/docs/prompts", "Active Gemini prompt and structured output"),
+    ("GET", "/docs/retrieval", "Inspect rankings, sources and the benchmark"),
+    ("POST", "/mcp", "Read-only Model Context Protocol over Streamable HTTP"),
     ("GET", "/docs/status.json", "Public demo aggregate counters, policy version and runtime capabilities"),
 )
 TEAM = (
@@ -85,13 +93,15 @@ def attach_docs(app, store):
         return {
             "sample_cases": len(CASES), "policy_clauses": len(POLICY), "searchable_guidance": len(GUIDANCE),
             "corpus_version": CORPUS_VERSION, "corpus_sha256": CORPUS_HASH,
+            "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,
+            "retrieval_evaluated_queries": EVALUATION["questions"],
             "gemini_configured": os.getenv("KARMOLAB_AI_ENABLED") == "1",
             "public_demo_attempts": counts[0], "public_demo_revisions": counts[1], "public_demo_reviews": counts[2],
         }
 
     @app.after_request
     def docs_cache(response):
-        if request.path.startswith("/docs"):
+        if request.path.startswith("/docs") or request.path == "/mcp":
             response.headers["Cache-Control"] = "no-store"
         return response
 
@@ -107,6 +117,28 @@ def attach_docs(app, store):
     def docs_status():
         require_public(state())
         return jsonify(live_status())
+
+    @app.get("/docs/retrieval")
+    def docs_retrieval():
+        require_public(state())
+        case_id = request.args.get("case", "timing")
+        method = request.args.get("method", "hybrid")
+        if case_id not in CASES or method not in METHODS:
+            abort(400, "Select a published case and retrieval method.")
+        result = retrieve(case_id, method=method)
+        return render_template("judge_docs.html", retrieval=result, case_id=case_id, case=CASES[case_id],
+                               cases=CASES, method=method, methods=METHODS, corpus=GUIDANCE, evaluation=EVALUATION,
+                               dimensions=DIMENSIONS)
+
+    @app.get("/docs/design")
+    def docs_design():
+        require_public(state())
+        return render_template("judge_docs.html", design=True)
+
+    def require_published():
+        require_public(state())
+
+    attach_mcp(app, require_published, EVALUATION)
 
     @app.get("/docs/prompts")
     @app.get("/prompts")

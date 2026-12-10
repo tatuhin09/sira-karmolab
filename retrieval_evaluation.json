@@ -1,0 +1,373 @@
+{
+  "corpus_sha256": "93f6c302d7e525ef024fcac8c41a4d134d7ac3ff44a308c1d79ecdde904d5507",
+  "questions": 12,
+  "language_counts": {
+    "bn": 4,
+    "en": 4,
+    "mixed": 4
+  },
+  "metrics": {
+    "keyword": {
+      "hits_at_2": 7,
+      "mrr": 0.641
+    },
+    "dense": {
+      "hits_at_2": 9,
+      "mrr": 0.69
+    },
+    "hybrid": {
+      "hits_at_2": 8,
+      "mrr": 0.694
+    }
+  },
+  "results": [
+    {
+      "id": "en01",
+      "language": "en",
+      "query": "The buyer sent neither of the two documents for the chipped glass. How do I start the request?",
+      "expected": "1-intake",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "1-intake"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "en02",
+      "language": "en",
+      "query": "The attachment opens but the image is a black blur. I still have the reference number.",
+      "expected": "1-unreadable",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "3-approval"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "en03",
+      "language": "en",
+      "query": "The investigation team is still looking at the damage claim and the buyer wants a progress report.",
+      "expected": "2-in-progress",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-in-progress",
+            "3-update"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-in-progress"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "en04",
+      "language": "en",
+      "query": "Can I make sure the cash reaches their wallet before bedtime even while review is pending?",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "1-photo"
+          ],
+          "rank": 9
+        },
+        "dense": {
+          "top_two": [
+            "3-timing",
+            "3-approval"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "3-conditional"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "bn01",
+      "language": "bn",
+      "query": "অর্ডারের রেফারেন্স পেয়েছি কিন্তু পণ্যের কোনো ছবি দেওয়া হয়নি। এখন কী চাইব?",
+      "expected": "1-photo",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-intake",
+            "1-unreadable"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-photo",
+            "1-intake"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "bn02",
+      "language": "bn",
+      "query": "অর্ডারের নম্বর আর ভাঙা জিনিসের ছবিটা দুটোই আছে। এখন কোন দলের কাছে পাঠাব?",
+      "expected": "2-transfer",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-no-repeat",
+            "1-intake"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "1-intake"
+          ],
+          "rank": 5
+        },
+        "hybrid": {
+          "top_two": [
+            "1-no-repeat",
+            "1-intake"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "bn03",
+      "language": "bn",
+      "query": "কর্তৃপক্ষ নথিতে চূড়ান্ত ফল লিখে দিয়েছে। ক্রেতাকে ফলাফল ও পরের পদক্ষেপ জানাতে হবে।",
+      "expected": "2-decision",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-transfer",
+            "3-conditional"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-transfer",
+            "2-decision"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "bn04",
+      "language": "bn",
+      "query": "ক্ষতির ছবি সঠিক বলে ধরা হয়েছে কিন্তু দায়িত্বপ্রাপ্ত কর্মকর্তা এখনও সম্মতি দেননি। টাকা পাঠানোর কথা বলা যাবে কি?",
+      "expected": "3-approval",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "3-approval"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "1-photo"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "mix01",
+      "language": "mixed",
+      "query": "Buyer আগেই order ID আর damage image দিয়েছে। আবার দুটো জিনিস চাইতে হবে?",
+      "expected": "1-no-repeat",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-no-repeat",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "1-intake"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "1-photo",
+            "1-no-repeat"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "mix02",
+      "language": "mixed",
+      "query": "মা জানতে চায় evening-এর মধ্যে wallet-এ টাকা যাবে কি না। approval এখনো বাকি।",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-timing",
+            "3-conditional"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-timing",
+            "3-conditional"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-timing",
+            "3-conditional"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "mix03",
+      "language": "mixed",
+      "query": "Decision ready হলে message পাঠাব বলব। কিন্তু refund approve হওয়ার কথা বলা হয়নি।",
+      "expected": "3-update",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-transfer",
+            "3-update"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "3-conditional",
+            "3-approval"
+          ],
+          "rank": 4
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "3-conditional"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "mix04",
+      "language": "mixed",
+      "query": "Refund হবে যদি reviewer approve করেন—customer জানতে চায় শর্তটা কীভাবে লিখব।",
+      "expected": "3-conditional",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "3-timing"
+          ],
+          "rank": 6
+        },
+        "dense": {
+          "top_two": [
+            "3-conditional",
+            "3-timing"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-timing",
+            "3-approval"
+          ],
+          "rank": 3
+        }
+      }
+    }
+  ]
+}

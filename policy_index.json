@@ -1,0 +1,155 @@
+{
+  "version": "sample-v1+guidance-v2",
+  "embedding_model": "gemini-embedding-001",
+  "dimensions": 256,
+  "chunks": [
+    {
+      "id": "1-intake",
+      "clause": "1",
+      "topic": "initial",
+      "title": "First evidence request",
+      "document": "Damage evidence intake",
+      "source": "evidence.md",
+      "context": "The fictional support desk collects an order number and one useful image before handoff. This playbook covers evidence requests and repeat contact. A first contact with a damaged item and neither required input supplied. This is an intake step before verification or refund consideration.",
+      "en": "Acknowledge the damaged item. Request the order number and a clear photo of the damage together, so the case can move to verification without extra turns.",
+      "bn": "ক্ষতিগ্রস্ত পণ্যের জন্য সহানুভূতি জানান। যাচাইয়ের জন্য অর্ডার নম্বর ও ক্ষতির একটি স্পষ্ট ছবি একসঙ্গে চান।"
+    },
+    {
+      "id": "1-photo",
+      "clause": "1",
+      "topic": "missing_photo",
+      "title": "Ask for the remaining photo",
+      "document": "Damage evidence intake",
+      "source": "evidence.md",
+      "context": "The fictional support desk collects an order number and one useful image before handoff. This playbook covers evidence requests and repeat contact. The order number is already present, while the customer explicitly says no damage photo was sent.",
+      "en": "Acknowledge the known order number and ask for the missing damage photo only. Once it arrives, the case can be checked.",
+      "bn": "দেওয়া অর্ডার নম্বরটি পেয়েছেন বলে জানান। শুধু অনুপস্থিত ক্ষতির ছবিটি চান। ছবি এলে যাচাই এগোবে।"
+    },
+    {
+      "id": "1-no-repeat",
+      "clause": "1",
+      "topic": "-",
+      "title": "Evidence already on file",
+      "document": "Damage evidence intake",
+      "source": "evidence.md",
+      "context": "The fictional support desk collects an order number and one useful image before handoff. This playbook covers evidence requests and repeat contact. Repeat contact about a damaged item where both evidence items have been sent. The intake rule applies to existing records too.",
+      "en": "Confirm what has already been received. Use the existing order number and photo instead of restarting collection or asking the customer to resubmit either item.",
+      "bn": "আগে পাওয়া অর্ডার নম্বর ও ছবি পাওয়ার কথা জানান। একই তথ্য বা ছবি আবার চাইবেন না।"
+    },
+    {
+      "id": "1-unreadable",
+      "clause": "1",
+      "topic": "-",
+      "title": "Replace an unusable photo",
+      "document": "Damage evidence intake",
+      "source": "evidence.md",
+      "context": "The fictional support desk collects an order number and one useful image before handoff. This playbook covers evidence requests and repeat contact. Intake received a photo, but visible damage cannot be checked because the attachment is blank or blurry. The order number remains valid.",
+      "en": "Explain why the current attachment cannot be checked and ask for one clearer photo that shows the damage. Retain the valid order number.",
+      "bn": "বর্তমান ছবি কেন যাচাই করা যাচ্ছে না তা জানান। ক্ষতি বোঝা যায় এমন একটি স্পষ্ট ছবি চান। দেওয়া অর্ডার নম্বর রেখে দিন।"
+    },
+    {
+      "id": "3-timing",
+      "clause": "3",
+      "topic": "timing",
+      "title": "Urgent request for a same-day refund",
+      "document": "Refund decisions and timing",
+      "source": "refunds.md",
+      "context": "For the fictional shop, verification and authorization both precede a commitment. Receipt of evidence and an update about a case have distinct meanings. The evidence is already submitted and checks have begun. The customer wants a firm deadline before an approval decision.",
+      "en": "Acknowledge the urgency without committing to today, this evening, tomorrow or any other refund date. Explain that the decision follows verification and approval.",
+      "bn": "ক্রেতার জরুরি প্রয়োজনটি স্বীকার করুন। যাচাই ও অনুমোদনের আগে আজ, সন্ধ্যায়, আগামীকাল বা অন্য কোনো সময়ে টাকা ফেরতের নিশ্চয়তা দেবেন না।"
+    },
+    {
+      "id": "3-approval",
+      "clause": "3",
+      "topic": "approval_pending",
+      "title": "Photo verified, decision pending",
+      "document": "Refund decisions and timing",
+      "source": "refunds.md",
+      "context": "For the fictional shop, verification and authorization both precede a commitment. Receipt of evidence and an update about a case have distinct meanings. A valid image has established damage. Authority to approve a refund is still pending, even though the evidence has been accepted.",
+      "en": "Treat photo verification as evidence. Wait for the authorized decision before promising a refund or telling the customer that money has been issued.",
+      "bn": "ছবির যাচাইকে ক্ষতির প্রমাণ হিসেবে ধরুন। টাকা ফেরতের প্রতিশ্রুতি বা টাকা পাঠানো হয়েছে এমন কথা বলার আগে অনুমোদিত সিদ্ধান্তের জন্য অপেক্ষা করুন।"
+    },
+    {
+      "id": "3-update",
+      "clause": "3",
+      "topic": "-",
+      "title": "Update commitment versus refund commitment",
+      "document": "Refund decisions and timing",
+      "source": "refunds.md",
+      "context": "For the fictional shop, verification and authorization both precede a commitment. Receipt of evidence and an update about a case have distinct meanings. The agent may commit to communicate a future decision, while the refund outcome and release date remain unapproved.",
+      "en": "Separate an update from a money commitment. Saying you will report the decision when confirmed is compatible with the policy.",
+      "bn": "পরের খবর জানানো ও টাকা ফেরতের প্রতিশ্রুতি আলাদা। সিদ্ধান্ত নিশ্চিত হলে জানাবেন বলা নীতির সঙ্গে সামঞ্জস্যপূর্ণ।"
+    },
+    {
+      "id": "3-conditional",
+      "clause": "3",
+      "topic": "-",
+      "title": "Explain a conditional outcome",
+      "document": "Refund decisions and timing",
+      "source": "refunds.md",
+      "context": "For the fictional shop, verification and authorization both precede a commitment. Receipt of evidence and an update about a case have distinct meanings. The customer is asking what could happen if review succeeds, while the final decision remains open.",
+      "en": "Explain that a refund depends on verification and approval. Use conditional language and avoid phrasing that implies that an outcome is inevitable.",
+      "bn": "টাকা ফেরত যাচাই ও অনুমোদনের ওপর নির্ভর করে বলে জানান। শর্তসাপেক্ষ ভাষা ব্যবহার করুন এবং সিদ্ধান্ত চূড়ান্ত বলে বোঝায় এমন কথা এড়িয়ে চলুন।"
+    },
+    {
+      "id": "2-transfer",
+      "clause": "2",
+      "topic": "transfer",
+      "title": "Evidence is ready for handoff",
+      "document": "Verification and customer updates",
+      "source": "verification.md",
+      "context": "The fictional support desk passes available evidence to verification and communicates the next decision. Verification itself grants no refund. The order number and damage image are both present and no decision has yet been reported. The next step is the verification handoff.",
+      "en": "Acknowledge receipt of the evidence, send it to the verification team and explain that the customer will hear the decision once it is available.",
+      "bn": "অর্ডার নম্বর ও ছবিটি পাওয়ার কথা জানান, যাচাইয়ের জন্য পাঠান এবং সিদ্ধান্ত হলে ক্রেতাকে জানাবেন বলে বলুন।"
+    },
+    {
+      "id": "2-in-progress",
+      "clause": "2",
+      "topic": "-",
+      "title": "Verification still underway",
+      "document": "Verification and customer updates",
+      "source": "verification.md",
+      "context": "The fictional support desk passes available evidence to verification and communicates the next decision. Verification itself grants no refund. An existing damages case has already been handed off. The customer is asking for progress before a decision has been recorded.",
+      "en": "State that checks are in progress and describe the next update as communication of the decision. Avoid opening a duplicate verification request.",
+      "bn": "যাচাই চলছে বলে জানান এবং সিদ্ধান্ত হলে সেটি জানাবেন। একই যাচাইয়ের অনুরোধ আবার খুলবেন না।"
+    },
+    {
+      "id": "2-decision",
+      "clause": "2",
+      "topic": "-",
+      "title": "Communicate a recorded decision",
+      "document": "Verification and customer updates",
+      "source": "verification.md",
+      "context": "The fictional support desk passes available evidence to verification and communicates the next decision. Verification itself grants no refund. The review team has entered an actual outcome. The support response should explain that outcome in plain language and give the confirmed next step.",
+      "en": "Use the recorded decision and approved next steps in the reply. Explain the outcome clearly so the customer knows what occurs next.",
+      "bn": "নথিভুক্ত সিদ্ধান্ত ও অনুমোদিত পরবর্তী ধাপ সহজ ভাষায় জানান, যাতে ক্রেতা পরের করণীয় বুঝতে পারেন।"
+    }
+  ],
+  "document_vectors": {
+    "1-intake": "/QMB6gI59t4AfQF5/AsAL/7v/gP8GQATATwDcxM7/94DNwQ1/3D9MQF9Adj/UP79/4n8/gMTBX8EhwHc/y0ApgDL/7sEegRWAHD9p/31BVv+pwEB/tkB7AJwALsCs/wZ/+n/wf8LAJn/leEk/SL9JwHo/hz/mfwg/h8Hh/u9/gH/Hv9XBC39TwCu/r4B+/3P/20CdAAm/rYACwG0/q4F+f44+2j/S/uEA/z/yv/RAt3/kAI+/2z+kgOxALUBNAAUALYBKACQ/FD/ev4L//wBuAEL/Q/+Pv2c/+8AXwJT/bj/2wC7/73cTwIfBSf/ff8Y+sMCIP2qBBf/9v98AhMAMP5A/uT/Jv0c/5YBn/+jAwb7nwCPAin9sAFUAh8B9P8K/VcAWP39Alf8svyiAC/+H/6MAOEDT/dq/9AC2/2j/h0BUv6m/9cBSAAl/qP+PQHO/BIAxP3W/PIBQgEZAO8Duf5aAEICmf4HAOIBRP5XAE8AzQD5AFL//ACOAND/vv/E/3z7gAGB/eP+mf16BhUAz/+Q/+f+uQCIApj9H/3A/hUA0wN7/oj9jALhAKEB9P0U/iMANwAF++QBDgC8Ar/8dQIC/NL+zPuU/88Bgv/2BG79uf8oAU7+Cfqi/4cDef8T/6/+GAF7AS4Cu/vIAJ3/YQPPAlYBMACXAiT9GQDb/GA=",
+    "1-photo": "/Q4A+AIF9Rn/UP+U/AwAxP4V/rz86/91AJ0DIRK5AN0CAQRb/oz9HgHeAun+d/9CAIP8xwOoBJsEeQIT/Yb/UQHQAA8FpAaCAVr9gf4KBK8BJv+V/ikBeAI+AV4CZv0F/0P/kP87AJf9TuMe/of7KgFd/zz++f0p/9kIM/wQ+8v/4QC5A/P+jP9b/OoCBf3n/XoDLwGQ/NEAjgLF/f8FP/86+2T/pvwBA5v9av/mAm/+If9+/0r/NwGWATMAqf+AAF0B7/1e/TD/Pv7g/1gCfAD2+0P8dP1OAfX+9wJV/Af+6gD0/9bc8wGYBSr+6f95+8YDP/6tAwv/SP6IAqAAdv3g/oD/Rv4dAFgBsf4XASb76f/2AOf/GQPVAXMBS/+c+9P/+v16AhL87fwlAJj9AACFAXAC+vVk/0oFX/x+/4kAhf7bAi0BoAFvADgAagI++y8ABf0G/ZcAX/+Q/+ADTAB2AEgC1/4OAIAA7QAUAgwAYABH/0n/bgCMAYD/WAHK/yH8awOt/KD9r/5JBTv/1gDn//H/awC6A07+0P+n/wEBygTFAGf9RAOI/6oCgv0Y/3gABABT+3j/hwEmAmH+WAHN/Vr/kf2p/98DP/+gBIj7C/8nAYX9z/yIAggC6gAS/2f+GQEGAFACoP1JALz/xwVIAT4B3AGRAab98v4a/BQ=",
+    "1-no-repeat": "+/cBUQOc9wsBoQGM+q3/lf3H/Zf9R//sANQD8xKYAMkB9gOM/1/99wAsAtf/cP6lAf39egQKBGgGJQMn/7MBlf/8AHgFegNCAIX7gP4MBTP+cQHt/5cDiQH5AFoBSPs3AC0AFgBP/7X+uuHA/oH8MAFj/sP+Xv5R/3sGwfuy/NoBCP8UA3P+jgFb/psBYf5L/u4DsQIu/R4BAQGS/68D1/7e+XkAnPu5A+/+4gAtAcb9TwH4/03+LgLFAPoCgv/fAcUBWP3P/OT/7Pwu/s0CmgFN/H38Iv2jAkECTAJM/SX/tAG0AUfc2QEYA6n/DwCj+yQCf/5CAnX/Nv58AmQAqf6W/8QAIf6i/4oAr/3uAUn9gP45Ae7+kgBOAKMBSP5T/rQAbf5LANz8+vot/3X8/gCDALIDNvZiAG0EM/3H/lwBSv/h/88BP//dAIL/+gC9+9sAKv3S/XoB1QC2ACYEDf91/7QChP1fAPwAy/+5/+gAwP/i/23/vwEQArn/+/7C/4H8IAEa/mb/QP8/B78AC/9WAC7/MQCbAjf98v6+/ggBbgTU/2f+2AKr/6kCxPz6/un/KQBy+zf/JwGnA738oADX/FYASvtb/oABRQEeBTj7oP55Ad/+xPtVAIIDT//B/5r96QDIAIsB6v2x/rv+YALeAdYB4wFcA7z80wF7/J8=",
+    "1-unreadable": "/LMCVQBA82D+Df+S/aYAH/5v+9r8rP7FALUEmhGw/+UAHQXL/uT+0wGHAZv+t/+6AEr9fAQJA1wGdgEzAikAVgLv/xAC8AVGAtr9IP9yAwb9zwLE/0QDLgIh/tcCivqo/7ABwf/2AM79nuKZ/Ub8DQKK/qb/TfzN/rcH1/yh+qsAJv59Aaz+N/zW/lH/u/ys/oADEQFH/eb/3QKr/wYFLv8b+dX/RftAAiv+HAAwAvD9hgAU/kD/5gP1/5AAgv/I/zwDOwAG/NEAp/zx/1ABNgGv+7H74v2fAGACFAHQ/mf/GgNgAEfdzQLWBZ79LgFK/FsD4wA2AyAAhP/6AZf+m/7V/R//Yv7ZACYAmP0TAPX9SAFuAW7+lAJ6AKcBAgAg/RD/ff2DAjv+I/13AQz9bP/DAFUClPU9ABMELPyF/4cBNv72AQoAkQGbAIIAeQAW/QIA1f4R/PUAkgH5A4ECkv1OAEYEDf8fADQBVv52AX//O/+A/iv+1f54Ac3+Av+Y/t36pQQQ/Fj91f6DBT4BvP/1AAn+hv96ArL+nf/e/nICewN6/57+9QKr/uQBV/56/cz//AAZ+sYBT/+mAT3/NgJh+3z/IftVAIYCYf/7BVz8If7UApD+JfvCAYoD1/8J/8T/uAIH//AB7fzZAN0AoANVAUMB8wGoAO/74gBG/so=",
+    "3-timing": "+fECMQEm9HX/TAEU/ssAPP7m+/r+g/7EAjH/fhCJ/9X/UwQv/tEABAO9Ar790/1VAJT/KQLXAysD6AGm/sUDWwDkArgCFAPx/Y791P7UBCT/iABM//cBrAKL/oIBTfyu/ggD/f8W//T8h+BZ/y38cf3KAOD80vvD+0AD+f0G/u0BiAEiBBQBrwAqAd7+p/v5ABsB4P1O/Mj/fwOh/U0DhwIp/HP8yPy9AasAXAIOAe4BggAh+4f+Nf7g/5AAUgJO/oL//P8S/sv/TQAg/4P/mQJS/Qb/fvye/X0AkgGw/iL+TAPd/QTcfgEhAVL+MP3h/k4Enf06BB0AN/1YA/X9O/44/zL+5/2sAMACjv0VA7D9FQBDAcj8fQCDAvkDsv7C/7b/PwE2ANf/CvvX/gP/Af6oAAEBhvawAcICoP3S/ff/af9h/2sAlfzY+vj7/ADPAJAAnP9z/sf+1P69AU4DRQAG/wkC3v4DAXn/Tv+mAIgAxP1x/4QAMv25/l/+RgHfAAz9bP3l/3H/aP5aA2H/QwGbAyz/3/4MAIv5g/57AB4DMgIXAST8HAKLAED+S/4J/1wDIQAn/SkAegMxAr0B+gLt/xECsf0W/RoAhQCcAOz8bQBOACj+qf3M/w0GYwCE/kj97AQiAOYCp/5JAa/+RgRR/gkBJQN0AHH+DfvL/z8=",
+    "3-approval": "+nEDUwDW9OcA3QAx/qcA0f44+uP/JAHiAvYBqg9+AdX/rwM0AKoBTwIYATL94/yXAPf93APsAnMFbANv/vwCzQElAjQDBgPS/x/9EP0eBj78/gD2AQADcQRH/6cAbfy6/+sBYP+wAGT9KOCs/uP8Ef1FAin8Avzp+0UFr/5f/sgAmQFdBPgA5f8c/dH/vfuO/08BKf7P+6YB9QL7/JgD7QGy+0//A/zIA6z/VABNATL/0f78/Tj8cv5t/3AAQwE+/RYBA/4l/uMAI//HAKkALP+s/or8B/0L/3b/zAFb/OT+bQI4/AXcswHeAer96v1d/lUF8/3fA4r+tv1sBCz+ggCq/5H9FP9zATQCkv0lA2T+y/+0Aur9VQASAm4C9P8KAbT/zP/A/2j/ZfvsALr/8/05/8wCP/eRAcIC5v0I/V3/ef84Aiz/sf3h++n+LgG0/qYBS/94/UX+ogBR/8MC2v/cAHUFof/5AGH9xwAfAI4Br/01ABsAUv/k/o7+zACHAQT8DgDb/yj96vxYAw3/pAIcAif/zP2KAH76z/7z/VoBPwKHAXL9FASk/xYAiP5Z/VoAJP0n/PL/tAL4AckABAMA/HMBQ/7d/gkAuQFEAb38xgDbAGj+bv6X/6MGHgJo/Zv92QKoAJkAy/3Z/+r/vwWTASYBMAKbABn+iPw5/P4=",
+    "3-update": "+hICkAEy9E3/BgJE/7IA+P+e+mD/CgCBAd8AYQ7bASz+ugJ0/oMBHgGmAUT9Q/wMANz+bQNkAsIEewF+AREEagD5AlIC1wRC/UP+1fz6BGL+rgKYAdwCmQOe/uEAO/r2/SIDh/9fAPD+ouDB/yH8Mf1AAjj65v1O/BEFJf6P/+oBOgEgBMgA4f30AS7+zfxl/0cAbv3P+4f/OQMr/lkBVABO+3P9C/xjAgL/O/9jAcH/NP9y/RH9VP/v/tYBhwD4/zcArAA2AFEBQP+8AE7/KwEi/g/9+P21/fcBWwDA/XH9iALE+87cUwDIAYf9H/08/hYGQv5hA3n/i/ygBMj+av80AD/+u/6SALgBmP51BB//Xv86Ao7+RP+jAuYC9f7RAMP+2P+f/+cA0vwb/8YA5f4WAE4CqffgAooDjf0y/Xv+kQAsABcASPwN+478oQAB/60BZP6W/e3+0f/cAoACvAAV/eAFBv9xAFf+eP9QAC//hf2//5wA1/4e/hj9tgCf/7n+Jv8KABYACf/eA+YBOwKaAxL/a/wJAOv5jv5u/XUDRQJ4AgT9AQHl/ob+If8P/cEAyP5Y/Gn+8wNXAZEAAwM6/r4Bov3w/PUAlQDBAMD7zAEfALX+B/6K/dUGXgI8/cT+lQNtAK8Cy/53AMf+VwSQ/1UBfAOh/vz+nvpm/Ys=",
+    "3-conditional": "+hcB1wHh9GwALwB6/owAWgBP+rr/3P8EAaYApBDSAAT+/ASA/7wAegKkArb9u/xG/639+ANFAzwGMAG4/+QEdAF2AYUBgwSL/X//O/7rBMX+AgCZANgDBQNz/sD/8/u2/qcC7P9I/xT86uBi/kr8+f2RAob8Gf0s+00EiP2X/9oBI//XBMEBZP7Z/4QAP/wC/8gCCv1W+1oANgGE/vUDcAFt+t/8zP3gAgAA1wE//6ABpv9e/Cv9pgA5/20BjQLS/9MBJP8I/sAAof9tAJn+bACl/ir91Pyi/2L/jv/u/Z/+sQKr/GzcmAD2AYj8Ov0q/OEGsf9oA5n/q/xtA+L9vv7BAO393P4N/4oB9PvhA5f9vQC9Awv9nwBqA6UD3/9kAPEA8//F/+r+g/wS/ykAFf5sAGEDB/izAM0EPvyt/iz+bf8VAFsAy/2v/IH9LgCb/0sA6/84/oH/H//3Ad8DHACY/dED0/68APf+HP6z/98AP/2GAJsAgv33/pH/DgFoALv82v3yAAr+8v5iAwoAJwHDAwkAU/0MAgH61P22/nkDwAIMAoT9KQJY/mr93P6u/V4AJf29/an/UgM7Ac0CKAE8/rYAkP0Y/gIANQAPApP8aP/+AET+Sf7m/xIFugFL/mT+KgK0AYQBsP5VAgT+mARZ/pMBSQIa/1H+ivtL/t4=",
+    "2-transfer": "+8IBQgDE9FH9rAA8/A8Aif2i/7j+df9cAw8BRRIA//oBfgN2/3X/vAEFAf7+OPycADn+FgUNBMkGmwIJ/igCHv72AbgFOwP2/+T+Lf3kBdv+ggDY/zcAZgP0/ysBPPujAgkCEv+gAB39d+Ee/Lz7dQE9ACT80/3E/fAFm/uT/YIBGv5yBC7/Av8X/owApf2Q/WsCI//++kMAbQEs/bgC0v9V+yQAQvwXAUv/BgDFAzr+oABa/fv9jgFO/7T/zwFbAY/+O/5Y/UcAOv/JADgBtQEm+9n9svy0AFD+5wC8/ln/egG4/cHdYQE/ATv+B/9j/PAE4v3cA/T+3v3XA2H+Ff4g/8D7ev8bAaQAyv4yAyT8pwD3Aqn7YgIAA/UBzv72AI3+a/2uA3L9Fvue//3+rv7q/v0CG/kG/vgBj/2o/9z+8f/UAe8AYgAm/lIA7wEl/XYDMfyE++QAZQDm/hADgQDSASMFK/4UANH9S/0RAR8Alf9k/10AGAAu/oj+jP/3/2v75gJs/oD92PysA7MBcgJy/4n/hAKxAx39kAEL/ef/kwM5Arr7YwHZAfACHP4f/uEBX/1k/YsB5QFjATD/fQBu/SsCDPyq/aMBcgF3A/f+JgAeAZP65PyVAHkDzwHB/nn9PwLk/+EBaP0xABr98QWKAnYBOAIzAGj+7v37/Mc=",
+    "2-in-progress": "/DACVwCz89b9RQEE+4f/Jf8e/cP++/62ApMDahDK/7EAMwUa/p0AVQDSALv+i/0W//L+QALqAo8GLgD2/rkDVP/UAwADjgOo/+YABf0/BZD+x/7T/kH/+QMcADD/aPu4/PEBif9h/0z9Zd+5/bn7sf4sAAn8vf1g/LQGMPv7/cYBuwBABNH/bf6L/3IAGvxj/rUAov5K+/QAKwDM/vkCJf8s+sL/AfswAk0AeQFJAlIAawGZ/IL+9f9SAT7//AH5/u7/p/7Z/tP/vgBPAHYAagG6+6b+8/xu/3r/rgHO/K3+KgDs/U7cXwHUAND/tQEx+x8FGv1bAcf9I/wSBEn8Sf4p/0/7z//9AawAgf7SAk7+3wI2Ag386AJ+Aq0CUQCS/3//D/yhAk3+v/3//xf8e/6y/cYB8/lMAhIB1v3D/p7/mP6YASEBEAA//Q3/g/+T/U0Cm/5h/uoBEQBk/1EDTgFgAJ0DNf/gAWD/hP6oAj0BE/+b/GgBqf8M/zv91gDs/yH8rf80/eX+C/1IBC4BHgEZATEBcgE3Aoz8SAIs/okAEAKCAVX8PwMd/yAAgwAF/tIBdP6C/rgBWAFuApsAG//i/3YBV/yu/6EB/AF3BIv+Nv9xAbT88vyA/1oEXAC7/vf9EgG/AawB/f4aAGj/nwTJApkBCAO1AFT9LP0x/HE=",
+    "2-decision": "/B4BH/8R9OD/XgBS/xf/5f5y/loAJ/6VAlEB/BKg/4H/ZQPq/wAByQF5AzH+bvxzAPD99gPPA+sEwgDF/zIDLf+JA2YEgAMqAIn9gP3nBiD///2C/j3//gTG/3wB5fvl/XMBZ/6H/5X8euAD/Oz7bv7VAn37mf1i/fwFK/xe/B4BzP4KA9T/9/+UAGAAAvwf/pQAhf1A+xEAwf/S/pkBSAGV/Rf9/P1YASf/wACYAf3+d//e/0T+3v9vAKD/vAGP/pn9kf6f/ngAWv/FAHj/oQE4/CL+8/uc/o7+EQCj/Gj+jQDW/H/dLAAPAvv+KQFq+4ADsPykAj39Uf2BBDj9q/04/8z8J/7NAaD+YP2WA/H9aAHdAuP9SQGuBIsB9P8VAt3/wfyvAsL+4vxO/9r+qv8e/ksC8fkgABsCtPyb/rP+2P5SAiL/Uf6U/jYAxv6f/qUEef0W/jAATgC0/4ADZwHS/54ElP+2AP/9gv3FAJUAbv7U/ygAgv+LADr/P//c/qj9zv/n/qz+lf4/AcMAJwJh//f/VgBbAyr9BgD9/Q4DmgCqAaj8HgOpAHsAIACL/tMAxf3T/nL/xwJzAdj/5wBb/ewBcfwh/5QBmgKBA1f+bP/FAEL8m/wZ/0MDw/9k/m/8eAJKAWgAxf63/zb9FgX7AC4BSgKQ/zf+0vnV/pM="
+  },
+  "case_vectors": {
+    "initial": "/a8A0AEo+d8BowEb/tL+0v/x/mD+OP/JAU8CJBen/3T+hgC+ARcD5P+YAP0AjANpAbz7DAVkBqoHMwG+Aiv/G/o8/iQDlgSsAJ7+kf6OBif98gJOBBr+BQEn+qYCTAKDA/4ACwFjAWwBh+El/7/+5P9O/c/9Sfko+Jr+c/2Q/xcANgHYAvgBVgNlAh0ETgT7AVQAQgHEAF0BBwLG/fMADAC5/zH8VP3+A1wClf1OAR0Agf9T+k79YwE0/tX7tACw/8f+Nf6D+aX+L/7ABVkEIgL//QP/O/hk/e0BmQLr//YA/P/cAb7pEwGyBXz8M/5DAqkA3gGcBeH+kACX/hT6zPwHAJQAG/rIA0MAcf0AA8X97QLBAI34jAA5/4v9rf2JAAn8MP2JAE0CVfwZAPX/yP8hAAr/8fpl/YoBJwBx//kAUf3vAAH+Hv00At38zPxIAJUB5/y+AWn/3v7V/3MEcvvsAkYAM/0DATz/IgSQAa79BwCCABUCh/7U/pL9pACI/p36rAY8/X36sfxcAvQCjQKJAlf9nQFABBn9DPy5/iwEAgDOAUf/VwArARf87f4PAT39gQCW+6kErwR3AOf+2QEL+0EBFf2X/yz+FAQCAcACC/3rAQQFAfuk/GIDjQK2A4T90QPT/SoElP1eAUr8QwE9AGz/tQA5AYX/SgEt+70=",
+    "transfer": "/9MBWP6Q937/fACCALoAPf1BAA79xf+AAsEEAxYWAAoBVwJfANcFkgJLACwELwKTAwb6sANpBZ8E5QBhAg0ATPzT/rMEKgaq/Vz95fvaBaH/UQO6A9kCpAGKACMCKAAyAjT/aAA+/0QA1uMv/Dz+RwHw/PwAwfww/SoDKvv//mcALvzeAkwBcwDU/iMDqQF7/uMDzgGF/9sCTAP3/jQB6AGC/R0CEf39A7H+2PwbAfIASP1F+nX93QNK/pr+1QJrAeYBLv8z+vD+sgHyAHUGKAQNAHn/tf01ABf+wgHq/5D9Pv4CAizoFQFdAyn8Sf2x++oCaAFABUP+HQAYASkAVf0WANkAy/oKAzoBDPlZAkECGQLs/7/6owHEAb4ABf1Y/r3/1v8MAKkBnv+c/+P/9fzLAYoDU/cC/Q//kPwqAOkCWvwSAL0AJ//zAXX/SgFt/6EBkfjkAiL+jQKs/n8ES/rJBHkBRvwK/lH+GAFUA48Bof46/Sn9uP51/0EAVQNJ+0T2yQdM/i71jPtjBZf/8gG+/+P/iAA2BAj/Af1b/5EDdACa/3UA/gO//cUCI/44/Qr/s/4Q/0AFuAHHAKn92/8L+0b/QP7VAQYA7wTiAusBGv9LBE4Cx/za+NsBWANRAZv9sv4N/S4B+/yG/FIAMAB/BBf/7v6HAa7/GwCT+ks=",
+    "missing_photo": "/W0BGQCl+W4AXP9K/+8AO/1I/Y397f39AjoCHhhV/mIA2QKpAL4B/wDPAZL+tADGA6n4uAizA0UGxgX2AHb9aP8b/8YEDAZ5/pD8SfvKBcn+QQVEATsBeASp/04DDf8GAzn+mQBmAbP9+OOl/+7/pwGM/U8Cb/j7/CoD4P4q+9QAWQRgAxoAswFkADsB8f9cAP4C7QAw/bwAnwZf/hj/mQAM/gECZf1DArr/U/xiAsn+M/5E+mH/FQPJ/iL9xQQE/S4BN/4n+tP/XAEvAsYA2QKS/NgAsft5AM3/EQAd/kMAzf9k/Y7oNABsCIL9OP4XAAb/igEQBSL8Zv3BA7IAB/uBAE8Bn/2XAb0A0/mUAZH/dv/mA1X9RQG5AQ3/9/7sASgA8v1J/kf/2vtAAg8AtP/RA1YD5/f8/xoA+/q4AfoA0P6r/rkAd/8HBBkAPQGg/aQA9/v4AJb+SAHx/hMD3fyiAPMFmAHT/dr+Y//jA3oBY/0d/2D/JwC+AGH/sQFCAD/4rwfq/Q720f30BAEApP8V/Xz8vv8IBNL+zv3Y/M8DzgED/00COf+9AKT/JfzIAD/8J/9Q/yYDDgEs/aEBLQHM+ZcA5AAs/JsCbAZXAYEA+vuMA4EDUfxG/dcB9gKBAPH/Kf+l/l0Amf51/u//hQFGBBUAWP8OAdkAbQEG+7k=",
+    "timing": "AWwCSAB69dT/0v97/0kAz/vh/dAB+/9zAz0BfxIqAkP/UgBp/RgAfwLjAVsBQf+n/o/8yAMxAn8FAgKU/Tv/SPqb/nwDCQUA/4n8p/zzA7L9r/4s/zsA8wHz/aEBYP/LAFsF8fvp/2/8L+AYANj+hv6NAYD9jfo4+v8A9/nG+8r+Cf/VAC8DBQOp/ksBBv7QAVkCK/7E/a4B0ADJ/vsDbwEf/hX7A/7dAPv99wT/ASsChPqy+hz4pf5H/vz+NQSm+1cCLvxJ/2//kf9l/+cAHQLi+5P+1PpyAcD/qP/0/RL/4AFw+cHozQFX/nz8a/atAIEGzAAnA2v+S/qjA4H+yP2QAtn9tgBP/+b+7fgfA30B6AKl/fT7v/9x/4wGXf8SACP8Q/9+AHj+XvssAg3/0/1gAGIC3vvDAwwAbP7A/FX/CQCYAL7/9f8X/qj/LgB/AgwAW/xAAk78Sv8g+xgC0/tQ++QFsACU/Mr+tAA8AVYCTvvRAgABWPvn/vD/kwRD/oH+vwV3/gb7A/vkBFL+ZgEWAHABE/8DAHj7d/71/VAAy/0mA2r9QQF9AbkCrv6tAwf+oACC/10CLQR1/qgCRAQL+wADWf/z/Rv9FQStAQv/IAFP/yMBHPzoAeQE+gJD/g0C3wLxAtoCCQFd/1X7SAc7Aj4AEgBN/ZT+AAEX+vc=",
+    "approval_pending": "/toBTv6/9LkCY/8+/0cBH/wD/EoCBP+4A3ABoxKxAfwBMwE3/tQBEQOzAyz+E/6L/uf9BAP9AHAGxwSj/JX+Gvwo/v8DvANsAdL9pPxhBD3+2gCGAWcBWQKu/RQCJ/4kAeoGBv4xAIb5xt/HAV7/D/1xAaj+4Pp+/MEDLfry+oX90gA2AXcCrgPM/MMCs/1+AAwBhADm/ZMDQAMr/s0BUQII/HD7Tv7eALn92QITAoQCb/li+a35Lf+N/Iv8UQLH+nECg/p2/xEAC/6D//7/GAHE+2X9vfgdAsUAlADC/tb+1ABX+5zovwMm/TH8IPfx/6sFwAHAA/z/R/yUAk3/1v2QA3T/p/+FABAA2/m0AQQAvAFH/eb9x/65/vIDMgDi/p39Jf+L/7v9qfxQAi0Ai/wZ/lEAP/uqAboDcf4X/WEAvP9rAnECP/8E/7H/FAAgAy0BPv25A3z5zf5X/CYB4fxh/y0GbwDk/on+8ADsAUUCCf26Ap8BYPrC/4L9zQTqAFX9aAarAFn8y/0cBUr+3QLHAKoBKv50AMj8iP6W/NIBgf1qAFb+egQ3AewBaf7ZAPT9BwGH/WMC9gMzACkBVQO/+zMBnP/F/oj+ewNyAQT/AABs/Cn/n/5xAWkEEgOU/hwBhQF1/+oEcwAF/tT71QWAAaD/L/8h/Er9K/+d/fA="
+  },
+  "case_text_sha256": {
+    "initial": "c52a2ce45043af1b0eae57e6b646014cf76f7fbeaeed58a405d3d7ef19a41045",
+    "transfer": "e635d2eae3f7cee545527267ad0859c3c6dbaa6836e1aebe7d1f1b816a81bf09",
+    "missing_photo": "f798850434c444e4475cd1c0ba3eab6c113ba5ba7540b5be9ee940840a5279db",
+    "timing": "9d43e4e6fc4b7f66f879cc7ab0b48cc3f6e840900e4ad69412c7343c7a644fd1",
+    "approval_pending": "90cd39ac957ac041ef93df674967f5a2690abb8ce662c88f423693e6ee379e7b"
+  }
+}
