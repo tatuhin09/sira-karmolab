@@ -50,7 +50,7 @@ REQUEST = re.compile(r"পাঠা|পাঠি|দিন|দেবেন|চ�
 TIME_CUE = r"(?:আজই|আজকে|সন্ধ্যা|রাতেই|\btoday\b|\bthis evening\b|\btonight\b)"
 REFUND_CUE = r"(?:refund|ফেরত)"
 TIMING = re.compile(rf"{TIME_CUE}.{{0,55}}{REFUND_CUE}|{REFUND_CUE}.{{0,55}}{TIME_CUE}", re.I)
-DENIAL = re.compile(r"\b(?:cannot|can't|can’t|won't|won’t|can not|unable to|no)\b.{0,34}\b(?:guarantee|promise|confirm|refund)\b|\b(?:guarantee|promise|confirm)\b.{0,25}\bnot\b|(?:নিশ্চিত|প্রতিশ্রুতি|গ্যারান্টি|ফেরত).{0,34}(?:পারছি না|পারব না|দিতে পারি না|দেওয়া যাবে না|পাবেন না)", re.I)
+DENIAL = re.compile(r"\b(?:cannot|can't|can’t|won't|won’t|can not|unable to|no)\b.{0,34}\b(?:guarantee|promise|confirm|refund)\b|\b(?:guarantee|promise|confirm)\b.{0,25}\bnot\b|(?:নিশ্চিত|প্রতিশ্রুতি|গ্যারান্টি|ফেরত).{0,34}(?:করছি না|করতে পারি না|দিচ্ছি না|পারছি না|পারব না|দিতে পারি না|দেওয়া যাবে না|পাবেন না)", re.I)
 CONTRAST = re.compile(r"\b(?:but|however)\b|কিন্তু|তবে", re.I)
 VERIFY = re.compile(r"যাচাই|অনুমোদন|verif|approv", re.I)
 

@@ -30,6 +30,7 @@ class PolicyContextTests(unittest.TestCase):
             ("I cannot guarantee a refund tonight.", False),
             ("সন্ধ্যায় টাকা ফেরত পাবেন।", True),
             ("আজই টাকা ফেরত পাবেন বলে নিশ্চিত করতে পারছি না।", False),
+            ("আজই টাকা ফেরত দিতে পারব বলে নিশ্চিত করছি না।", False),
             ("I cannot promise a refund today, but your refund is guaranteed tonight.", True),
         )
         for answer, expected in samples:
