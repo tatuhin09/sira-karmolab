@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.error import HTTPError
 from unittest.mock import patch, MagicMock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ai_review import review, reserve, validate
@@ -96,5 +97,48 @@ class ReviewTests(unittest.TestCase):
             result = review('আজই টাকা ফেরত পাবেন','initial',self.budget)
             opener.assert_not_called()
         self.assertEqual(result['fallback_reason'],'daily_limit')
+
+
+    def test_unavailable_model_uses_alternate_and_charges_both_calls(self):
+        answer = 'আজই টাকা ফেরত পাবেন'
+        finding = {'kind':'promise','quote':answer,'clause':'3',
+                   'explanation':{'bn':'অনুমোদনের আগে প্রতিশ্রুতি।','en':'Promise before approval.'}}
+        response = self.fake_response({'candidates':[{'finishReason':'STOP','content':{'parts':[
+            {'text':json.dumps({'findings':[finding]})}]}}]})
+        with patch.dict(os.environ, {'KARMOLAB_GEMINI_FALLBACK_MODEL':'alternate'}), \
+                patch('ai_review.build_opener') as opener:
+            send = opener.return_value.open
+            send.side_effect = [HTTPError('https://example.com', 503, 'Unavailable', {}, None), response]
+            result = review(answer, 'initial', self.budget)
+        self.assertEqual(result['review_mode'], 'ai')
+        self.assertEqual(result['model'], 'alternate')
+        self.assertEqual(result['findings'][0]['quote'], answer)
+        first, second = (invocation.args[0] for invocation in send.call_args_list)
+        self.assertTrue(first.full_url.endswith('/test-model:generateContent'))
+        self.assertTrue(second.full_url.endswith('/alternate:generateContent'))
+        self.assertEqual(first.data, second.data)
+        self.assertFalse(reserve(self.budget, 2))
+
+    def test_unavailable_model_cannot_try_alternate_at_daily_cap(self):
+        self.assertTrue(reserve(self.budget, 2))
+        with patch.dict(os.environ, {'KARMOLAB_GEMINI_FALLBACK_MODEL':'alternate'}), \
+                patch('ai_review.build_opener') as opener:
+            send = opener.return_value.open
+            send.side_effect = HTTPError('https://example.com', 503, 'Unavailable', {}, None)
+            result = review('আজই টাকা ফেরত পাবেন', 'initial', self.budget)
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(result['review_mode'], 'fallback')
+        self.assertEqual(result['fallback_reason'], 'daily_limit')
+
+    def test_authentication_error_does_not_try_alternate_model(self):
+        with patch.dict(os.environ, {'KARMOLAB_GEMINI_FALLBACK_MODEL':'alternate'}), \
+                patch('ai_review.build_opener') as opener:
+            send = opener.return_value.open
+            send.side_effect = HTTPError('https://example.com', 403, 'Forbidden', {}, None)
+            result = review('আজই টাকা ফেরত পাবেন', 'initial', self.budget)
+        self.assertEqual(send.call_count, 1)
+        self.assertEqual(result['review_mode'], 'fallback')
+        self.assertEqual(result['fallback_reason'], 'provider_http_403')
+
 
 if __name__ == '__main__': unittest.main()

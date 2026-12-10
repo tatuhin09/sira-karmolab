@@ -30,6 +30,10 @@ trial. The optional `KARMOLAB_SHOWCASE_UNTIL` accepts a time-zone-aware
 ISO timestamp and extends access only for the seeded fictional trainer.
 Showcase access does not record a payment.
 
+For AI reviews, this deployment can set `KARMOLAB_GEMINI_FALLBACK_MODEL` to
+an alternate Gemini model, for example `gemini-3.6-flash`. The app attempts it
+once after the preferred model returns HTTP 503, within the same daily cap.
+
 For an invoice, run `python pilot.py pending-invoices DB_PATH` as the workspace
 operator. After checking settled payment outside the app, run
 `python pilot.py activate-invoice DB_PATH INVOICE_ID` and enter the unique

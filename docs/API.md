@@ -28,7 +28,7 @@ Assessment request example:
 }
 ```
 
-Assessment fields include `status: trainer_review_required`, `engine`, `review_mode`, `policy_version`, `policy_hash`, `case_message`, `findings`, `next_case`, `next_message`, and `recommendation_reason`. Modes are `local`, `ai`, and `fallback`. Only accepted Gemini results have `engine: gemini`; local results use `local_cues`.
+Assessment fields include `status: trainer_review_required`, `engine`, `review_mode`, `policy_version`, `policy_hash`, `case_message`, `findings`, `next_case`, `next_message`, and `recommendation_reason`. Modes are `local`, `ai`, and `fallback`. Accepted Gemini results use `engine: gemini` and include the selected `model`, which can be the configured alternate after an HTTP 503. Local results use `local_cues`.
 
 A finding includes `kind`, `quote`, `clause`, bilingual `explanation`, and the referenced sample `policy`. An empty findings list is not a pass or certification.
 

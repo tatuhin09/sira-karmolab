@@ -6,12 +6,15 @@ import sqlite3
 from datetime import datetime, timezone
 from contextlib import closing
 from pathlib import Path
+from time import monotonic
 from urllib.error import HTTPError
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 from assessment import CASES, POLICY, assess
 
 from policy_context import retrieve
+
+MODEL_NAME = re.compile(r'[a-zA-Z0-9._-]{1,100}')
 
 # Request predictable JSON types; validation below still checks every quote.
 RESPONSE_SCHEMA = {
@@ -93,6 +96,15 @@ def validate(payload, answer, policy=POLICY):
     return cleaned
 
 
+def generate_content(key, model, body, timeout=10):
+    request = Request(
+        f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
+        data=json.dumps(body).encode(),
+        headers={'Content-Type':'application/json','x-goog-api-key':key}, method='POST')
+    with build_opener(NoRedirect()).open(request, timeout=timeout) as response:
+        return response.read(64001)
+
+
 def review(answer, case_id, budget_path):
     result = assess(answer, case_id)
     context = retrieve(case_id, answer)
@@ -105,9 +117,10 @@ def review(answer, case_id, budget_path):
     stage = 'configuration'
     key = os.getenv('GEMINI_API_KEY', '')
     model = os.getenv('KARMOLAB_GEMINI_MODEL', '')
+    fallback_model = os.getenv('KARMOLAB_GEMINI_FALLBACK_MODEL', '')
     try:
         limit = int(os.getenv('KARMOLAB_AI_DAILY_LIMIT', '2'))
-        if not key or not re.fullmatch(r'[a-zA-Z0-9._-]{1,100}', model) or not 1 <= limit <= 20:
+        if not key or not MODEL_NAME.fullmatch(model) or not 1 <= limit <= 20:
             return result
         stage = 'budget_storage'
         if not reserve(budget_path, limit):
@@ -119,13 +132,25 @@ def review(answer, case_id, budget_path):
                 'contents':[{'role':'user','parts':[{'text':json.dumps(data,ensure_ascii=False)}]}],
                 'generationConfig':{'responseMimeType':'application/json',
                                     'responseSchema':RESPONSE_SCHEMA,'maxOutputTokens':1800}}
-        request = Request(
-            f'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
-            data=json.dumps(body).encode(),
-            headers={'Content-Type':'application/json','x-goog-api-key':key}, method='POST')
         stage = 'provider_connection'
-        with build_opener(NoRedirect()).open(request, timeout=10) as response:
-            raw = response.read(64001)
+        started = monotonic()
+        try:
+            raw = generate_content(key, model, body)
+        except HTTPError as error:
+            # Try the configured alternate only when the preferred model reports unavailability.
+            if error.code != 503 or fallback_model == model or not MODEL_NAME.fullmatch(fallback_model):
+                raise
+            remaining = 16 - (monotonic() - started)
+            if remaining <= 1:
+                raise
+            error.close()
+            stage = 'budget_storage'
+            if not reserve(budget_path, limit):
+                result['fallback_reason'] = 'daily_limit'
+                return result
+            stage = 'provider_connection'
+            raw = generate_content(key, fallback_model, body, timeout=min(10, remaining))
+            model = fallback_model
         if len(raw)>64000:
             result['fallback_reason'] = 'response_too_large'
             return result
@@ -148,6 +173,7 @@ def review(answer, case_id, budget_path):
             'bn':'এআইয়ের প্রাথমিক পর্যবেক্ষণ অনুযায়ী পরের কেস বাছা হয়েছে। চূড়ান্ত মূল্যায়ন প্রশিক্ষকের।',
             'en':'The next case follows provisional AI observations. The trainer makes the final assessment.'}
     except HTTPError as error:
+        error.close()
         result['fallback_reason'] = f'provider_http_{error.code}'
     except (OSError, ValueError, KeyError, IndexError, TypeError, sqlite3.Error):
         # Record only a fixed stage code, never exception text or raw provider data.
