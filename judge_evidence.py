@@ -26,8 +26,8 @@ LINKS = (
 
 CRITERIA = (
     {"criterion": "Innovation & AI-Native Design",
-     "evidence": "Bilingual complaint → reply → quote- and policy-linked observation → revision → a related case.",
-     "label": "Working practice flow", "url": f"{PUBLIC}/#practice"},
+     "evidence": "Evidence-linked feedback identifies a possible misconception. A trainer-approved, hint-free test checks whether the learner can apply the same rule when the required action changes.",
+     "label": "Mistake-targeted verification", "url": f"{PUBLIC}/docs/judging#innovation"},
     {"criterion": "Technical Excellence & Architecture",
      "evidence": "Contextual BM25 and Gemini embeddings, bounded model calls, exact quote and clause validation, and read-only MCP evidence.",
      "label": "Retrieval comparison and reproducible benchmark", "url": f"{PUBLIC}/docs/retrieval"},
@@ -41,6 +41,23 @@ CRITERIA = (
      "evidence": "Fictional judge materials, separate practice and cohort stores, string and clause verification, labelled local fallback and a trainer-owned final decision.",
      "label": "Active prompt and validation", "url": f"{PUBLIC}/docs/prompts"},
 )
+
+VERIFICATION_STUDY = {
+    "name": "Mistake-targeted verification",
+    "example": [
+        {"evidence": "A usable photo of the damage is already attached.",
+         "action": "Acknowledge the photo and continue verification."},
+        {"evidence": "The customer reports the same damage and has supplied no photo.",
+         "action": "Request one usable photo and explain the next step."},
+    ],
+    "method": [
+        "Use a quoted practice observation or trainer review to flag a possible policy misconception.",
+        "Have the trainer approve fresh baseline and final case pairs. Test both with hints disabled.",
+        "Compare targeted and standard practice with the same exercise count and five-minute window. The trainer scores the test replies without seeing the learner’s identity or assigned group in the scoring view.",
+    ],
+    "measurement": "Compare policy errors per scored reply on the final case pairs. Report allocation and completion counts. The examples are fictional. Results from real learners are pending.",
+    "protocol_url": f"{GITHUB}/blob/main/pilot/README.md#mistake-targeted-verification-study",
+}
 
 
 def read_example():
@@ -71,6 +88,7 @@ def evidence_digest(evaluation):
         "summary": "Policy-linked Bangla and English training for e-commerce support teams.",
         "links": LINKS,
         "criteria": CRITERIA,
+        "verification_study": VERIFICATION_STUDY,
         "retrieval": {
             "method": "contextual_hybrid", "source_chunks": len(GUIDANCE),
             "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,

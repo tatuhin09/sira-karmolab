@@ -34,6 +34,12 @@ For AI reviews, this deployment can set `KARMOLAB_GEMINI_FALLBACK_MODEL` to
 an alternate Gemini model, for example `gemini-3.6-flash`. The app attempts it
 once after an eligible transient provider error, within the same daily cap.
 
+For the verification study, take a private SQLite snapshot before setting
+`MISTAKE_VERIFICATION_ENABLED=1`. Startup migrates the trainer database to v4.
+Check `/healthz`, the trainer’s cohort study page and the learner’s **My tests**
+link after startup. Deploy a build with v4 support before enabling the setting.
+You may disable the feature on that build and keep using the v4 database.
+
 For an invoice, run `python pilot.py pending-invoices DB_PATH` as the workspace
 operator. After checking settled payment outside the app, run
 `python pilot.py activate-invoice DB_PATH INVOICE_ID` and enter the unique

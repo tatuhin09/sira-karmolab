@@ -4,12 +4,12 @@ from contextlib import closing
 import os
 from pathlib import Path
 
-from pilot import PILOT_ID, SCHEMA_VERSION, connect
+from pilot import PILOT_ID, SUPPORTED_SCHEMA_VERSIONS, connect
 
 
 def check(db):
     if (db.execute("PRAGMA application_id").fetchone()[0] != PILOT_ID
-            or db.execute("PRAGMA user_version").fetchone()[0] not in (2, SCHEMA_VERSION)):
+            or db.execute("PRAGMA user_version").fetchone()[0] not in SUPPORTED_SCHEMA_VERSIONS):
         raise ValueError("Not a supported pilot database")
     if db.execute("PRAGMA quick_check").fetchone()[0] != "ok":
         raise ValueError("Pilot database failed integrity check")

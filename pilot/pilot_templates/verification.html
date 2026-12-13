@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="{{ locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIRA Karmolab · {{ 'যাচাই পরীক্ষা' if locale == 'bn' else 'Verification' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='pilot.css') }}">
+</head>
+<body>
+{% macro token() %}<input type="hidden" name="csrf" value="{{ csrf }}">{% endmacro %}
+{% macro study_link() %}<a href="{{ url_for('verification.trainer',cid=cid) }}">Study administration</a>{% endmacro %}
+<header><nav><a class="brand" href="{{ url_for('home') }}">SIRA Karmolab</a></nav></header>
+<main>
+{% if kind == 'SIMULATED' or (study and study.data_kind == 'SIMULATED') %}
+  <p class="status"><strong>SIMULATED</strong> · Synthetic study mode</p>
+{% endif %}
+{% if screen == 'trainer' %}
+  <h1>Verification study</h1>
+  <p><a href="{{ url_for('cohort_page',cid=cid) }}">Cohort</a></p>
+  <section>
+    <h2>Case pairs</h2>
+    <p>Only reviewed, approved pairs can reach a learner. {{ approvals }} approved.</p>
+    <ul>{% for pair in pairs %}
+      <li><a href="{{ url_for('verification.pair',cid=cid,pid=pair.id) }}">Pair {{ pair.id }} · {{ pair.title }}</a>
+      · {{ pair.pool }} · {{ pair.status }}</li>
+    {% else %}<li>No drafts yet.</li>{% endfor %}</ul>
+    <form method="post" action="{{ url_for('verification.seed',cid=cid) }}">{{ token() }}
+      <button>Create policy draft pairs</button>
+    </form>
+  </section>
+  {% if not study %}
+    <section><h2>Configure study</h2>
+      <p>Each arm gets the same five-minute practice window and the same exercise count.</p>
+      <form method="post" action="{{ url_for('verification.start',cid=cid) }}">{{ token() }}
+        <label>Focus rule <select name="misconception" required>{% for bank in banks %}
+          <option value="{{ bank.id }}">{{ bank.title }}</option>{% endfor %}
+        </select></label>
+        <label>Dataset <select name="data_kind" required>
+          <option value="">Choose a dataset type</option>
+          <option value="SIMULATED">SIMULATED · fictional trainees</option>
+          <option value="REAL">REAL · consenting learners</option>
+        </select></label>
+        <button>Open study</button>
+      </form>
+    </section>
+  {% else %}
+    <section><h2>Trainer tools</h2>
+      <p><a href="{{ url_for('verification.scoring',cid=cid) }}">Blind scoring</a>
+        · <a href="{{ url_for('verification.report',cid=cid) }}">Results and CSV</a></p>
+      <h3>Needs trainer approval</h3>
+      <ul>{% for name, phase in needs %}<li>{{ name }} · {{ phase }}</li>
+        {% else %}<li>No missing fresh pairs.</li>{% endfor %}</ul>
+      <h3>Participation override</h3>
+      <form method="post" action="{{ url_for('verification.label',cid=cid) }}">{{ token() }}
+        <label>Learner <select name="trainee" required>{% for member in members %}
+          <option value="{{ member.id }}">{{ member.email }}</option>{% endfor %}</select></label>
+        <label>Misconception <select name="present"><option value="1">Present</option><option value="0">Absent</option></select></label>
+        <button>Save trainer override</button>
+      </form>
+      <h3>Independently label a practice answer</h3>
+      {% for sample in samples %}
+      <details><summary>{{ sample.email }} · Submission {{ sample.id }}</summary>
+        <p>{{ sample.body }}</p>
+        <form method="post" action="{{ url_for('verification.label',cid=cid) }}">{{ token() }}
+          <input name="trainee" type="hidden" value="{{ sample.learner_id }}">
+          <input name="evidence" type="hidden" value="{{ sample.id }}">
+          <label>Misconception <select name="present"><option value="1">Present</option><option value="0">Absent</option></select></label>
+          <button>Record independent label</button>
+        </form>
+      </details>
+      {% else %}<p>No eligible practice submissions recorded yet.</p>{% endfor %}
+    </section>
+  {% endif %}
+{% elif screen == 'pair' %}
+  <h1>Review case pair</h1>
+  <p>{{ study_link() }} · {{ pair.status }}</p>
+  <form method="post">{{ token() }}
+    <div class="verification-pair">
+      {% for case in cases %}
+      <section><h2>{{ ['A','B','C'][loop.index0] }}</h2>
+        <label>Case text <textarea name="prompt_{{ loop.index }}" maxlength="1500" {% if pair.status != 'draft' %}readonly{% endif %} required>{{ case.prompt }}</textarea></label>
+        <p>{{ case.pool }} · {{ case.evidence_state }} · {{ case.rubric_id }}</p>
+        <p><strong>Expected</strong> {{ case.expected_action }}</p>
+        <ul>{% for wrong in case.wrong %}<li>{{ wrong.label }}</li>{% endfor %}</ul>
+      </section>
+      {% endfor %}
+    </div>
+    {% if pair.status == 'draft' %}
+    <label>Control notes <textarea name="notes" maxlength="1500" required>{{ pair.control_notes }}</textarea></label>
+    <label><input type="checkbox" name="controls" value="confirmed"> I checked equivalent damage, price range, language and tone, and matched the cases to the policy.</label>
+    <div class="actions">
+      <button name="decision" value="edit">Save edits</button>
+      <button name="decision" value="approved">Approve saved draft</button>
+      <button name="decision" value="rejected">Reject</button>
+    </div>
+    {% endif %}
+  </form>
+  <section><h2>Create a fresh draft from this rubric</h2>
+    <p>Write unseen cases with the same policy actions. Cohorts using real learners require trainer-written pairs.</p>
+    <form method="post" action="{{ url_for('verification.new_draft',cid=cid,pid=pair.id) }}">{{ token() }}
+      {% for case in cases %}
+        <label>New case {{ ['A','B','C'][loop.index0] }} <textarea name="prompt_{{ loop.index }}" maxlength="1500" required></textarea></label>
+      {% endfor %}
+      <label>Control notes <textarea name="notes" maxlength="1500" required></textarea></label>
+      <button>Create fresh draft</button>
+    </form>
+  </section>
+{% elif screen == 'learner_list' %}
+  <h1>{{ 'আমার পরীক্ষা' if locale == 'bn' else 'My tests' }}</h1>
+  <ul>{% for row in rows %}<li><a href="{{ url_for('verification.learner',cid=row.id) }}">{{ row.name }}</a></li>
+      {% else %}<li>No tests assigned.</li>{% endfor %}</ul>
+{% elif screen == 'learner' %}
+  <h1>{{ 'যাচাই পরীক্ষা' if locale == 'bn' else 'Verification' }}</h1>
+  {% if not eligible %}<p>Ask your trainer to confirm participation.</p>{% endif %}
+  <div class="actions">
+    <form method="post" action="{{ url_for('verification.begin',cid=cid,phase='baseline') }}">
+      {{ token() }}<button>{{ 'প্রথম পরীক্ষা' if locale == 'bn' else 'Baseline test' }}</button>
+    </form>
+    <a href="{{ url_for('verification.practice',cid=cid) }}">{{ 'অনুশীলন' if locale == 'bn' else 'Practice' }}</a>
+    <form method="post" action="{{ url_for('verification.begin',cid=cid,phase='final') }}">
+      {{ token() }}<button>{{ 'শেষ পরীক্ষা' if locale == 'bn' else 'Final test' }}</button>
+    </form>
+  </div>
+{% elif screen == 'needs' %}
+  <h1>{{ 'প্রশিক্ষকের অনুমোদন দরকার' if locale == 'bn' else 'Trainer approval needed' }}</h1>
+  <p>No fresh approved cases are available.</p>
+{% elif screen == 'test' %}
+  <h1>{{ 'যাচাই পরীক্ষা' if locale == 'bn' else 'Verification test' }}</h1>
+  {% if item %}
+    <section><h2>{{ 'কেস' if locale == 'bn' else 'Case' }} {{ item.position }}</h2>
+      <p lang="bn">{{ item.prompt }}</p>
+      <form method="post">{{ token() }}
+        <input type="hidden" name="item" value="{{ item.id }}">
+        <label>{{ 'তোমার উত্তর' if locale == 'bn' else 'Your reply' }}<textarea name="body" maxlength="1500" required></textarea></label>
+        <button>{{ 'জমা দিন' if locale == 'bn' else 'Submit reply' }}</button>
+      </form>
+    </section>
+  {% elif scores %}
+    <h2>Trainer feedback</h2>
+    {% for score in scores %}
+      <section><h3>Case {{ loop.index }}</h3>
+        <p lang="bn">{{ score.prompt }}</p><p>{{ score.answer }}</p>
+        <p lang="bn">{{ score.expected_action }}</p>
+        <p>Policy error: {{ 'Yes' if score.policy_error else 'No' }} · Communication: {{ score.communication_score }}/3</p>
+        <p>{{ score.notes }}</p>
+      </section>
+    {% endfor %}
+  {% else %}<p>All replies submitted. Trainer feedback becomes available once you submit the final test and the trainer scores this attempt.</p>{% endif %}
+  <p><a href="{{ url_for('verification.learner',cid=cid) }}">Back to tests</a></p>
+{% elif screen == 'practice' %}
+  <h1>{{ 'অনুশীলন' if locale == 'bn' else 'Practice' }}</h1>
+  {% if not interval %}
+    <p>You have five minutes. Start when your baseline scoring is complete.</p>
+    <form method="post">{{ token() }}<button name="start" value="1">Start practice</button></form>
+  {% else %}
+    <p>Seconds remaining when this page loaded: {{ expires }}. Reload to refresh.</p>
+    {% if current and expires %}
+      <p lang="bn">{{ prompt }}</p>
+      <details><summary>Policy</summary><ol lang="bn">{% for clause in policy %}<li>{{ clause.bn }}</li>{% endfor %}</ol></details>
+      <form method="post">{{ token() }}
+        <input type="hidden" name="position" value="{{ current.position }}">
+        <label>Your reply <textarea name="body" maxlength="1500" required></textarea></label>
+        <button>Submit practice reply</button>
+      </form>
+    {% elif expires %}<p>Practice submitted. Start the final test after the practice window ends.</p>
+    {% else %}
+      {% if current %}<p>The practice window ended. Unanswered exercises are recorded as incomplete.</p>{% endif %}
+      <form method="post" action="{{ url_for('verification.begin',cid=cid,phase='final') }}">
+        {{ token() }}<button>{{ 'শেষ পরীক্ষা শুরু করুন' if locale == 'bn' else 'Start final test' }}</button>
+      </form>
+    {% endif %}
+    {% for cues in findings %}
+      <section><h2>Practice feedback {{ loop.index }}</h2>
+        <ul>{% for cue in cues %}<li lang="bn">{{ cue.explanation.bn }}{% if cue.quote %} <q>{{ cue.quote }}</q>{% endif %}</li>
+        {% else %}<li>No specific practice cue detected.</li>{% endfor %}</ul>
+      </section>
+    {% endfor %}
+  {% endif %}
+  <p><a href="{{ url_for('verification.learner',cid=cid) }}">Back to tests</a></p>
+{% elif screen == 'scoring' %}
+  <h1>Blind scoring</h1>
+  {% for item in items %}
+  <section>
+    <h2>Submission {{ loop.index }}</h2>
+    <blockquote lang="bn">{{ item.prompt }}</blockquote>
+    <p>{{ item.answer }}</p>
+    <p lang="bn"><strong>Expected action</strong> {{ item.expected_action }}</p>
+    <ul lang="bn">{% for error in item.wrong %}<li>{{ error.label }}</li>{% endfor %}</ul>
+    <form method="post">{{ token() }}
+      <input type="hidden" name="item" value="{{ item.id }}">
+      <label>Policy error <select name="policy_error" required>
+        <option value="">Choose</option><option value="0">No</option><option value="1">Yes</option>
+      </select></label>
+      <label>Policy error type, if applicable <select name="error_code">
+        <option value="">Choose if applicable</option>
+        {% for error in item.wrong %}<option value="{{ error.code }}">{{ error.label }}</option>{% endfor %}
+      </select></label>
+      <label>Communication · 0 missing · 1 unclear · 2 adequate · 3 clear and respectful
+        <select name="communication" required><option value="">Choose</option>
+          {% for n in range(4) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Evidence and score notes <textarea name="notes" maxlength="1500" required></textarea></label>
+      <button>Save score</button>
+    </form>
+  </section>
+  {% else %}<p>No completed tests awaiting scoring.</p>{% endfor %}
+  <p>{{ study_link() }}</p>
+{% elif screen == 'report' %}
+  <h1>Verification results</h1>
+  <p><a href="{{ url_for('verification.report',cid=cid,format='csv') }}">Download aggregate CSV</a> · {{ study_link() }}</p>
+  <table><thead><tr><th>Dataset</th><th>Group</th><th>Phase</th><th>Assigned</th><th>Completed practice</th><th>Scored learners (n)</th><th>Policy errors / scored replies</th></tr></thead>
+  <tbody>{% for row in rows %}<tr><td>{{ row.data_kind }}</td><td>{{ row.group }}</td><td>{{ row.phase }}</td>
+    <td>{{ row.assigned }}</td><td>{{ row.practice_completed }}</td><td>{{ row.n }}</td><td>{{ row.errors }}/{{ row.answers_scored }}</td></tr>{% endfor %}</tbody></table>
+  <p>Label agreement: {{ agreement.matches }}/{{ agreement.n }} matched labels.
+    Cohen’s kappa: {{ '%.3f'|format(agreement.kappa) if agreement.kappa is not none else 'Unavailable' }}.</p>
+  <p>Descriptive counts. A/B replies are counted, the optional control case is excluded.
+    Baseline and final may have different completion counts. Selection is limited to this study’s learners and policy.
+    Synthetic results do not measure learner outcomes.</p>
+{% endif %}
+</main>
+</body>
+</html>

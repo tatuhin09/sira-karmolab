@@ -27,6 +27,8 @@ The public and pilot apps use separate SQLite stores. The pilot applies trainer 
 
 The [judging evidence](https://sira-karmolab-tatuhin09.azurewebsites.net/docs/judging) maps the working demo and documented results to the official team rubric. The [interface design](https://sira-karmolab-tatuhin09.azurewebsites.net/docs/design) shows the desktop and mobile practice layouts. See [retrieval and MCP](docs/RETRIEVAL.md) to reproduce the labelled benchmark.
 
+[Mistake-targeted verification](pilot/README.md#mistake-targeted-verification-study) compares targeted and standard practice in the invite-only workspace. Trainer-approved paired cases require different actions under the same policy. Learners take the tests with hints disabled, and trainers score the replies through a blinded scoring view.
+
 ## Run the source
 
 Create a virtual environment at the repository root and install the pinned Python dependencies.
