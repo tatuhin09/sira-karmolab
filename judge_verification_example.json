@@ -1,0 +1,50 @@
+{
+  "title": "Live Azure rehearsal",
+  "dataset": "SIMULATED",
+  "completed_at_utc": "2026-12-13T21:57:04Z",
+  "date_label": "14 December 2026",
+  "pilot_commit": "14912ec804853cb41ef23791e2d4ccdce0a4dbcd",
+  "practice_minutes": 5,
+  "practice_exercises_per_learner": 2,
+  "groups": [
+    {
+      "name": "targeted",
+      "practice": "Photo-evidence practice",
+      "learners": 1,
+      "practice_completed": 1,
+      "baseline": {
+        "policy_errors": 1,
+        "scored_replies": 2,
+        "submitted_replies": 2
+      },
+      "final": {
+        "policy_errors": 0,
+        "scored_replies": 2,
+        "submitted_replies": 3
+      }
+    },
+    {
+      "name": "standard",
+      "practice": "General intake and refund-timing practice",
+      "learners": 1,
+      "practice_completed": 1,
+      "baseline": {
+        "policy_errors": 1,
+        "scored_replies": 2,
+        "submitted_replies": 2
+      },
+      "final": {
+        "policy_errors": 0,
+        "scored_replies": 2,
+        "submitted_replies": 3
+      }
+    }
+  ],
+  "checks": [
+    "Trainer approved the paired Bangla cases and reviewed each completed test in the blind-scoring view.",
+    "Both learners completed a baseline test, two practice exercises and a final test. Hints stayed disabled during the tests.",
+    "Targeted learners received photo-evidence cases. Standard learners received general intake and refund-timing cases.",
+    "After final scoring, both learners could see feedback. The pilot exported four SIMULATED aggregate rows."
+  ],
+  "scope": "All accounts and replies were fictional. This rehearsal verifies the workflow. Learning outcomes require a study with real learners."
+}

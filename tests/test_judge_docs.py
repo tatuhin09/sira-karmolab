@@ -59,6 +59,17 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertTrue(evidence["criteria"][0]["url"].endswith("/docs/judging#innovation"))
         self.assertEqual(len({case["action"] for case in evidence["verification_study"]["example"]}), 2)
         self.assertIn("Results from real learners are pending", evidence["verification_study"]["measurement"])
+        self.assertIn(b'id="live-rehearsal"', page.data)
+        self.assertIn(b"SIMULATED", page.data)
+        rehearsal = evidence["verification_study"]["hosted_rehearsal"]
+        self.assertEqual(rehearsal["dataset"], "SIMULATED")
+        self.assertEqual(rehearsal["practice_minutes"], 5)
+        self.assertEqual({row["name"] for row in rehearsal["groups"]}, {"targeted", "standard"})
+        for row in rehearsal["groups"]:
+            self.assertEqual((row["learners"], row["practice_completed"]), (1, 1))
+            self.assertEqual(row["baseline"], {"policy_errors": 1, "scored_replies": 2, "submitted_replies": 2})
+            self.assertEqual(row["final"], {"policy_errors": 0, "scored_replies": 2, "submitted_replies": 3})
+        self.assertNotIn(b"@example.test", page.data)
         self.assertEqual(evidence["retrieval"]["corpus_sha256"], CORPUS_HASH)
         self.assertEqual(evidence["practice_check"]["expected_observation"]["clause"], "3")
         self.assertIn(b"Recorded Gemini feedback from the public demo", page.data)

@@ -26,7 +26,7 @@ LINKS = (
 
 CRITERIA = (
     {"criterion": "Innovation & AI-Native Design",
-     "evidence": "Evidence-linked feedback identifies a possible misconception. A trainer-approved, hint-free test checks whether the learner can apply the same rule when the required action changes.",
+     "evidence": "Evidence-linked feedback identifies a possible misconception. A trainer-approved, hint-free test checks whether the learner can apply the same rule when the required action changes. See the live SIMULATED rehearsal for both practice groups.",
      "label": "Mistake-targeted verification", "url": f"{PUBLIC}/docs/judging#innovation"},
     {"criterion": "Technical Excellence & Architecture",
      "evidence": "Contextual BM25 and Gemini embeddings, bounded model calls, exact quote and clause validation, and read-only MCP evidence.",
@@ -57,6 +57,9 @@ VERIFICATION_STUDY = {
     ],
     "measurement": "Compare policy errors per scored reply on the final case pairs. Report allocation and completion counts. The examples are fictional. Results from real learners are pending.",
     "protocol_url": f"{GITHUB}/blob/main/pilot/README.md#mistake-targeted-verification-study",
+    "hosted_rehearsal": json.loads(
+        Path(__file__).with_name("judge_verification_example.json").read_text(encoding="utf-8")
+    ),
 }
 
 

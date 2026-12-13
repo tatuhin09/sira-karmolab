@@ -43,6 +43,22 @@
   <p>A learner who asks for a photo twice may have missed when evidence is already available. A paired test checks whether they can apply that rule in two different situations.</p>
   <div class="cards">{% for case in study.example %}<article class="card"><h3>{{ case.evidence }}</h3><p>{{ case.action }}</p></article>{% endfor %}</div>
   <ol>{% for step in study.method %}<li>{{ step }}</li>{% endfor %}</ol>
+  {% set rehearsal = study.hosted_rehearsal %}
+  <section id="live-rehearsal">
+   <h3>{{ rehearsal.title }} · {{ rehearsal.dataset }}</h3>
+   <p>Completed on {{ rehearsal.date_label }} in the Azure trainer pilot. Each group had one fictional learner, {{ rehearsal.practice_exercises_per_learner }} practice exercises and the same {{ rehearsal.practice_minutes }}-minute practice window.</p>
+   <table class="benchmark">
+    <caption>Policy errors / scored A/B replies</caption>
+    <thead><tr><th scope="col">Group</th><th scope="col">Practice completed</th><th scope="col">Baseline</th><th scope="col">Final</th></tr></thead>
+    <tbody>{% for group in rehearsal.groups %}
+     <tr><th scope="row">{{ group.name | capitalize }}</th><td>{{ group.practice_completed }}/{{ group.learners }}<br>{{ group.practice }}</td><td>{{ group.baseline.policy_errors }}/{{ group.baseline.scored_replies }}</td><td>{{ group.final.policy_errors }}/{{ group.final.scored_replies }}</td></tr>
+    {% endfor %}</tbody>
+   </table>
+   <p>Each final test also included a third control case. The table counts the scored A/B pair.</p>
+   <ul>{% for check in rehearsal.checks %}<li>{{ check }}</li>{% endfor %}</ul>
+   <p><strong>{{ rehearsal.dataset }}.</strong> {{ rehearsal.scope }}</p>
+   <p><a href="/docs/judging.json">Review the aggregate JSON</a> · <a href="https://github.com/tatuhin09/sira-karmolab/commit/{{ rehearsal.pilot_commit }}">View the tested pilot source</a></p>
+  </section>
   <p>{{ study.measurement }}</p>
   <p><a href="{{ study.protocol_url }}">Read the trainer protocol</a> · <a href="/#practice">Try policy-linked practice</a></p>
  </section>
