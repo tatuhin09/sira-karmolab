@@ -50,3 +50,9 @@ details.guide { position: fixed; bottom: max(1rem, env(safe-area-inset-bottom));
 .guide div { padding: 0 .95rem .7rem; font-size: .94rem; }
 .guide div button { margin-bottom: 0; font-size: .85rem; padding: .35rem .6rem; }
 @media (max-width: 380px) { nav .actions { gap: .4rem; } nav .actions button { padding: .45rem .6rem; } }
+
+.verification-pair {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}

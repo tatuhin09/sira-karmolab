@@ -37,6 +37,15 @@
   <h2>Evidence by judging criterion</h2>
   <div class="cards">{% for entry in digest.criteria %}<article class="card"><h3>{{ entry.criterion }}</h3><p>{{ entry.evidence }}</p><a href="{{ entry.url }}">{{ entry.label }}</a></article>{% endfor %}</div>
  </section>
+ <section id="innovation">
+  {% set study = digest.verification_study %}
+  <h2>{{ study.name }}</h2>
+  <p>A learner who asks for a photo twice may have missed when evidence is already available. A paired test checks whether they can apply that rule in two different situations.</p>
+  <div class="cards">{% for case in study.example %}<article class="card"><h3>{{ case.evidence }}</h3><p>{{ case.action }}</p></article>{% endfor %}</div>
+  <ol>{% for step in study.method %}<li>{{ step }}</li>{% endfor %}</ol>
+  <p>{{ study.measurement }}</p>
+  <p><a href="{{ study.protocol_url }}">Read the trainer protocol</a> · <a href="/#practice">Try policy-linked practice</a></p>
+ </section>
  <section id="links">
   <h2>Open the supporting material</h2>
   <ul>{% for entry in digest.links %}<li><a href="{{ entry.url }}">{{ entry.label }}</a> · {{ entry.access }}</li>{% endfor %}</ul>

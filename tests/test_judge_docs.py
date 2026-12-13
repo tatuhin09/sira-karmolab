@@ -55,6 +55,10 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertIn(b"Evidence by judging criterion", page.data)
         evidence = self.client.get("/docs/judging.json").json
         self.assertEqual(len(evidence["criteria"]), 5)
+        self.assertIn(b'id="innovation"', page.data)
+        self.assertTrue(evidence["criteria"][0]["url"].endswith("/docs/judging#innovation"))
+        self.assertEqual(len({case["action"] for case in evidence["verification_study"]["example"]}), 2)
+        self.assertIn("Results from real learners are pending", evidence["verification_study"]["measurement"])
         self.assertEqual(evidence["retrieval"]["corpus_sha256"], CORPUS_HASH)
         self.assertEqual(evidence["practice_check"]["expected_observation"]["clause"], "3")
         self.assertIn(b"Recorded Gemini feedback from the public demo", page.data)

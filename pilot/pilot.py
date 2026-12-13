@@ -15,7 +15,10 @@ from pilot_copy import CASE_TITLES, HELP, UI
 PILOT_ID = 1263356994
 SCHEMA = Path(__file__).with_name("pilot_schema.sql")
 UPGRADE = Path(__file__).with_name("pilot_v3.sql")
+VERIFICATION_UPGRADE = Path(__file__).with_name("pilot_v4.sql")
 SCHEMA_VERSION = 3
+VERIFICATION_SCHEMA_VERSION = 4
+SUPPORTED_SCHEMA_VERSIONS = (2, SCHEMA_VERSION, VERIFICATION_SCHEMA_VERSION)
 DUMMY_HASH = generate_password_hash(secrets.token_urlsafe(24))
 ROLES = ("trainer", "learner")
 SESSION_TTL = 8 * 60 * 60
@@ -37,20 +40,39 @@ def init_db(path, *, use_wal=True):
         db.execute("PRAGMA journal_mode=WAL" if use_wal else "PRAGMA journal_mode=DELETE")
         db.executescript("BEGIN;\n" + SCHEMA.read_text() + "\n" + UPGRADE.read_text() + "\nCOMMIT;")
 
-def prepare_db(db_path):
-    with closing(connect(db_path)) as connection:
+def apply_migration(connection, path):
+    statement = ""
+    for line in path.read_text(encoding="utf-8").splitlines(keepends=True):
+        statement += line
+        if sqlite3.complete_statement(statement):
+            connection.execute(statement)
+            statement = ""
+    if statement.strip():
+        raise RuntimeError("Incomplete pilot database migration")
+
+
+def prepare_db(db_path, *, verification_enabled=False):
+    with closing(connect(db_path)) as connection, connection:
+        connection.execute("BEGIN IMMEDIATE")
         version = connection.execute("PRAGMA user_version").fetchone()[0]
-        if connection.execute("PRAGMA application_id").fetchone()[0] != PILOT_ID or version not in (2, SCHEMA_VERSION):
+        if connection.execute("PRAGMA application_id").fetchone()[0] != PILOT_ID or version not in SUPPORTED_SCHEMA_VERSIONS:
             raise RuntimeError("Refusing a non-pilot database or unsupported schema")
         if version == 2:
-            connection.executescript("BEGIN IMMEDIATE;\n" + UPGRADE.read_text() + "\nCOMMIT;")
+            apply_migration(connection, UPGRADE)
+        if verification_enabled:
+            if version != VERIFICATION_SCHEMA_VERSION:
+                apply_migration(connection, VERIFICATION_UPGRADE)
+            from verification import load_catalog
+            load_catalog(connection)
 
 
 def create_pilot(db_path, secret_key, *, secure=True, enable_ai=False, enable_billing=False,
-                 ai_config=None, showcase_until=None):
+                 ai_config=None, showcase_until=None, verification_enabled=None):
     if not isinstance(secret_key, str) or len(secret_key) < 32:
         raise ValueError("Set a separate pilot session secret of at least 32 characters")
-    prepare_db(db_path)
+    if verification_enabled is None:
+        verification_enabled = os.getenv("MISTAKE_VERIFICATION_ENABLED", "") == "1"
+    prepare_db(db_path, verification_enabled=verification_enabled)
     if enable_ai and not secure:
         raise ValueError("AI pilot requires secure deployment configuration")
     app = Flask(__name__, template_folder="pilot_templates")
@@ -58,7 +80,8 @@ def create_pilot(db_path, secret_key, *, secure=True, enable_ai=False, enable_bi
     app.config.update(SECRET_KEY=secret_key, SESSION_COOKIE_NAME="karmolab_pilot_v1",
                       SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SECURE=secure,
                       SESSION_COOKIE_SAMESITE="Lax", MAX_CONTENT_LENGTH=16000,
-                      PERMANENT_SESSION_LIFETIME=timedelta(hours=8))
+                      PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
+                      MISTAKE_VERIFICATION_ENABLED=verification_enabled)
 
     def db():
         if "pilot_db" not in g:
@@ -296,9 +319,16 @@ def create_pilot(db_path, secret_key, *, secure=True, enable_ai=False, enable_bi
             db().execute("INSERT INTO assignments(cohort_id,case_key,lang) VALUES (?,?,?)",(cid,key,lang))
         return redirect(url_for("cohort_page",cid=cid), code=303)
 
+    def check_verification_pause(uid):
+        if verification_enabled:
+            from verification import active_test, active_practice
+            if active_test(db(), uid) or active_practice(db(), uid, int(time.time())):
+                abort(409, "Ordinary practice is paused during an active study session.")
+
     @app.get("/assignments/<int:aid>")
     def learner_page(aid):
         uid = require("learner")
+        check_verification_pause(uid)
         a = learner_assignment(aid,uid)
         rows = db().execute("""SELECT s.id,s.version,s.body,s.assessment,r.score,r.feedback
             FROM submissions s LEFT JOIN reviews r ON r.submission_id=s.id
@@ -311,6 +341,7 @@ def create_pilot(db_path, secret_key, *, secure=True, enable_ai=False, enable_bi
     @app.post("/assignments/<int:aid>")
     def submit(aid):
         uid = require("learner")
+        check_verification_pause(uid)
         a = learner_assignment(aid,uid)
         if blocked := check_access(a["trainer_id"]):
             return blocked
@@ -324,16 +355,20 @@ def create_pilot(db_path, secret_key, *, secure=True, enable_ai=False, enable_bi
             result = (review(body,a["case_key"],Path(db_path).with_name("pilot-ai-budget.sqlite3"),config=ai_config)
                       if enable_ai else assess(body,a["case_key"]))
             with connection:
-                connection.execute("""INSERT INTO submissions(assignment_id,learner_id,version,body,assessment)
+                inserted = connection.execute("""INSERT INTO submissions(assignment_id,learner_id,version,body,assessment)
                     SELECT a.id,e.learner_id,COALESCE((SELECT MAX(s.version) FROM submissions s
                         WHERE s.assignment_id=a.id AND s.learner_id=e.learner_id),0)+1,?,?
                     FROM assignments a JOIN enrollments e ON e.cohort_id=a.cohort_id
                     WHERE a.id=? AND e.learner_id=?""",(body,json.dumps(result,ensure_ascii=False),aid,uid))
+                if verification_enabled and inserted.rowcount:
+                    from verification import record_assessment
+                    record_assessment(connection, a["trainer_id"], uid, inserted.lastrowid, a["case_key"], result)
         return redirect(url_for("learner_page",aid=aid), code=303)
 
     @app.post("/assignments/<int:aid>/follow-up")
     def open_followup(aid):
         uid = require("learner")
+        check_verification_pause(uid)
         assignment = learner_assignment(aid,uid)
         if assignment["source_assignment_id"] is not None:
             abort(404)
@@ -411,6 +446,10 @@ def create_pilot(db_path, secret_key, *, secure=True, enable_ai=False, enable_bi
             WHERE trainer_id=? ORDER BY id DESC""",(uid,)).fetchall()
         return view("subscription", invoices=invoices)
 
+    if verification_enabled:
+        from verification_routes import register
+        register(app, db=db, require=require, csrf_token=csrf_token,
+                 check_access=check_access, trainer_cohort=trainer_cohort)
     return app
 
 @click.group()

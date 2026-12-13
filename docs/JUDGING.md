@@ -10,6 +10,7 @@ Start at the [public Karmolab dossier](https://sira-karmolab-tatuhin09.azurewebs
 | Publishing | The protected `/docs/admin` editor saves private drafts, publishes with concurrent-edit checks, reorders pitch sections and sets public availability or UTC schedule boundaries. |
 | Navigation and export | Search, section links, printable PDF layout, Markdown export and durable URLs. |
 | Team | SIRA Labs names and roles with consistent initials. Individual photos and email addresses require approved public assets and contact details. |
+| Innovation | [Mistake-targeted verification](https://sira-karmolab-tatuhin09.azurewebsites.net/docs/judging#innovation) illustrates two policy decisions on fictional cases. The trainer workspace supports the [controlled study protocol](../pilot/README.md#mistake-targeted-verification-study). Results from real learners are pending. |
 
 The initial judging page is open by default. The documentation publisher can close it or set a window without affecting practice. The optional date examples in the prompt were for June. This release uses the December judging timeline and leaves access open until a publisher sets a schedule.
 
