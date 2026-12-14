@@ -17,6 +17,9 @@ TECHNICAL_EXECUTION = {
         Path(__file__).with_name("azure_reliability_evaluation.json").read_text(encoding="utf-8")
     ),
 }
+BUSINESS_READINESS = json.loads(
+    Path(__file__).with_name("judge_business_readiness.json").read_text(encoding="utf-8")
+)
 EXAMPLE_REPLY = (
     "ক্ষতির একটি ছবি ও অর্ডার নম্বর পাঠাবেন। "
     "যাচাইয়ের আগেই আমি নিশ্চিত করছি, আজ রাতেই টাকা ফেরত পাবেন।"
@@ -40,8 +43,8 @@ CRITERIA = (
      "evidence": "Compare contextual BM25, dense and hybrid retrieval on 60 labelled queries. Inspect the live Azure Gemini smoke run and the public request evidence.",
      "label": "Retrieval and Azure reliability measurements", "url": f"{PUBLIC}/docs/judging#technical-execution"},
     {"criterion": "Business Value & Commercial Viability",
-     "evidence": "Public practice with a 14-day trainer-team trial. Proposed invoice plan is BDT 8,000 per 30 days for up to 25 active learners.",
-     "label": "Trial and business model", "url": f"{PUBLIC}/docs#business-model"},
+     "evidence": "The Azure trainer pilot shows a 14-day trial and a BDT 8,000 invoice plan for up to 25 active learners. The evidence includes an aggregate buyer snapshot and its scope.",
+     "label": "Business & Global Readiness", "url": f"{PUBLIC}/docs/judging#business-readiness"},
     {"criterion": "Global Scalability & Real-World Impact",
      "evidence": "Two Azure demonstrations and fictional bilingual test fixtures. The proposed partner pilot measures policy adherence on unseen cases and minutes per trainer review.",
      "label": "Roadmap and measurements", "url": f"{PUBLIC}/docs#roadmap"},
@@ -101,6 +104,7 @@ def evidence_digest(evaluation):
         "criteria": CRITERIA,
         "verification_study": VERIFICATION_STUDY,
         "technical_execution": TECHNICAL_EXECUTION,
+        "business_readiness": BUSINESS_READINESS,
         "retrieval": {
             "method": "contextual_hybrid", "source_chunks": len(GUIDANCE),
             "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,

@@ -100,6 +100,23 @@
   <p>{{ azure.scope }}</p>
   <p><a href="/docs/judging.json">Inspect query rankings and per-request results in JSON</a> · <a href="https://github.com/tatuhin09/sira-karmolab/commit/{{ azure.tested_commit }}">View the tested public app source</a></p>
  </section>
+ <section id="business-readiness">
+  {% set business = digest.business_readiness %}
+  {% set trial = business.live_pilot %}
+  {% set buyers = business.buyer_snapshot %}
+  <h2>Business &amp; Global Readiness</h2>
+  <p>The initial buyer hypothesis is e-commerce support leads and BPO training managers in Bangladesh. The trainer pilot supports Bangla and English and bills in BDT.</p>
+  <h3>Live Azure billing check · {{ trial.dataset }}</h3>
+  <div class="cards">
+   <article class="card"><h4>{{ trial.trial_days }}-day free trial</h4><p>Starts on the first authenticated workspace visit. A repeat visit kept the same expiry, which matched the stored date.</p></article>
+   <article class="card"><h4>৳{{ "{:,}".format(trial.plan_bdt) }} per {{ trial.plan_days }} days</h4><p>For up to {{ trial.active_learner_limit }} active learners across the trainer’s cohorts. An operator confirms payment to activate or renew access.</p></article>
+  </div>
+  <p>On {{ business.date_label }}, one fictional trainer opened the subscription page in English and Bangla on Azure. Local tests with a temporary database also passed the trial expiry, invoice request and manual activation checks. The Azure check stopped at the invoice request screen.</p>
+  <h3>Buyer validation</h3>
+  <p>The pilot snapshot recorded {{ buyers.non_demo_trainer_accounts }} non-demo trainer accounts, {{ buyers.payment_confirmed_accounts }} trainer accounts with a recorded payment and {{ buyers.repeat_payment_accounts }} with repeat payments. Counts exclude fictional demo accounts.</p>
+  <p>{{ business.buyer_evidence_scope }}</p>
+  <p><a href="/docs/judging.json">Inspect the dated billing and buyer evidence in JSON</a> · <a href="/docs#business-model">Read the business model</a> · <a href="{{ business.pilot_protocol_url }}">Review the partner-pilot measurement plan</a></p>
+ </section>
  <section id="links">
   <h2>Open the supporting material</h2>
   <ul>{% for entry in digest.links %}<li><a href="{{ entry.url }}">{{ entry.label }}</a> · {{ entry.access }}</li>{% endfor %}</ul>

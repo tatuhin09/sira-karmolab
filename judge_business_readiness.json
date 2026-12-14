@@ -1,0 +1,35 @@
+{
+  "live_pilot": {
+    "trial_days": 14,
+    "plan_bdt": 8000,
+    "plan_days": 30,
+    "active_learner_limit": 25,
+    "locales_observed": [
+      "en",
+      "bn"
+    ],
+    "subscription_http": 200,
+    "checkout_observed": "Operator-confirmed invoice request available",
+    "revisit_kept_expiry": true,
+    "dataset": "SIMULATED",
+    "qa_access_closed": true,
+    "trial_expiry_verified_in_storage": true
+  },
+  "buyer_snapshot": {
+    "non_demo_trainer_accounts": 0,
+    "payment_confirmed_accounts": 0,
+    "repeat_payment_accounts": 0,
+    "source": "Azure pilot operator view, excluding fictional example.test accounts",
+    "as_of_utc": "2026-12-14T12:40:42Z"
+  },
+  "date_label": "14 December 2026",
+  "buyer_hypothesis": "E-commerce support leads and BPO training managers in Bangladesh",
+  "buyer_evidence_scope": "Project records reviewed for this snapshot contained no documented buyer interviews, pilot commitments or cross-border demand. The partner-pilot protocol is a plan for collecting that evidence.",
+  "payment_workflow": "Invoice requested by the trainer; operator confirms payment. No automatic charge.",
+  "local_billing_checks": [
+    "Trial expiry and read-only access after expiry",
+    "Duplicate invoice request handling",
+    "Operator-confirmed 30-day activation"
+  ],
+  "pilot_protocol_url": "https://github.com/tatuhin09/sira-karmolab/blob/main/pilot/evaluation/LEARNER-PILOT-PACKET.md"
+}

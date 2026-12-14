@@ -82,6 +82,17 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertEqual(len(azure["runs"]), azure["requests"])
         self.assertEqual(len(azure["excluded_invalid_probes"]), azure["server_verification"]["rejected_before_storage"])
         self.assertTrue(all(row["http_status"] == 400 for row in azure["excluded_invalid_probes"]))
+        self.assertIn(b'id="business-readiness"', page.data)
+        self.assertIn(b"Live Azure billing check", page.data)
+        self.assertTrue(evidence["criteria"][2]["url"].endswith("/docs/judging#business-readiness"))
+        business = evidence["business_readiness"]
+        trial = business["live_pilot"]
+        self.assertEqual(trial["dataset"], "SIMULATED")
+        self.assertEqual((trial["trial_days"], trial["plan_bdt"], trial["plan_days"],
+                          trial["active_learner_limit"]), (14, 8000, 30, 25))
+        buyers = business["buyer_snapshot"]
+        self.assertLessEqual(buyers["repeat_payment_accounts"], buyers["payment_confirmed_accounts"])
+        self.assertLessEqual(buyers["payment_confirmed_accounts"], buyers["non_demo_trainer_accounts"])
         self.assertEqual(evidence["retrieval"]["corpus_sha256"], CORPUS_HASH)
         self.assertEqual(evidence["practice_check"]["expected_observation"]["clause"], "3")
         self.assertIn(b"Recorded Gemini feedback from the public demo", page.data)
