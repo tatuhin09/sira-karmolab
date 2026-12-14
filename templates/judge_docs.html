@@ -117,6 +117,30 @@
   <p>{{ business.buyer_evidence_scope }}</p>
   <p><a href="/docs/judging.json">Inspect the dated billing and buyer evidence in JSON</a> · <a href="/docs#business-model">Read the business model</a> · <a href="{{ business.pilot_protocol_url }}">Review the partner-pilot measurement plan</a></p>
  </section>
+ <section id="impact-ethical-ai">
+  {% set impact = digest.impact_ethical_ai %}
+  {% set real = impact.study_snapshot.REAL %}
+  {% set simulated = impact.study_snapshot.SIMULATED %}
+  {% set audit = impact.live_feedback_review %}
+  <h2>Impact &amp; Ethical AI</h2>
+  <h3>Real learner and trainer outcomes</h3>
+  <p>On {{ impact.date_label }}, the Azure pilot contained {{ real.studies }} real learner studies and {{ real.baseline_participants }} real baseline participants. The change in learner errors and the minutes saved per trainer review remain unmeasured.</p>
+  <h3>Learner error check · SIMULATED</h3>
+  <table class="benchmark">
+   <caption>Policy errors across the two scored replies per learner at each stage</caption>
+   <thead><tr><th scope="col">Group</th><th scope="col">Paired learners</th><th scope="col">Baseline</th><th scope="col">Final</th></tr></thead>
+   <tbody>{% for arm in simulated.paired_scores %}
+    <tr><th scope="row">{{ arm.practice_group | capitalize }}</th><td>{{ arm.paired_learners }}</td><td>{{ arm.baseline_errors }}/{{ arm.baseline_scored }}</td><td>{{ arm.final_errors }}/{{ arm.final_scored }}</td></tr>
+   {% endfor %}</tbody>
+  </table>
+  <p>Across {{ simulated.studies }} Azure rehearsals, the scripted replies had {{ impact.simulated_totals.baseline_errors }}/{{ impact.simulated_totals.baseline_scored }} errors before practice and {{ impact.simulated_totals.final_errors }}/{{ impact.simulated_totals.final_scored }} after practice. Both groups ended with zero errors. Each learner and trainer score was fictional.</p>
+  <h3>Bangla feedback and trainer oversight · {{ audit.dataset }}</h3>
+  <p>The first reply received {{ "Gemini feedback" if audit.checks[0].engine == "gemini" else "rule-based feedback" }} on Azure. The app displayed this exact excerpt under clause 3, which prohibits refund promises before verification and approval.</p>
+  <blockquote lang="bn">{{ audit.exact_clause_3_quote }}</blockquote>
+  <p>The promise flag cleared after revision and both versions stayed visible. A scripted trainer action saved a separate {{ audit.trainer_score }}/3 rubric score, which the learner could read. The app restricted scoring to the cohort trainer. The learner’s scoring request returned HTTP 403. A trainer outside the cohort received HTTP 404 when attempting to open the review or save a score.</p>
+  <p>One scripted run measured {{ "%.3f"|format(audit.scripted_http_seconds.open_review) }} s to load the review page and {{ "%.3f"|format(audit.scripted_http_seconds.save_review) }} s to submit the score. These timings measure HTTP requests. Estimating time saved requires human review against a timed manual baseline.</p>
+  <p><a href="/docs/judging.json">Read the observed results and scope in JSON</a> · <a href="/docs/prompts">Inspect the feedback constraints</a> · <a href="{{ impact.pilot_protocol_url }}">Read the study and timing protocol</a></p>
+ </section>
  <section id="links">
   <h2>Open the supporting material</h2>
   <ul>{% for entry in digest.links %}<li><a href="{{ entry.url }}">{{ entry.label }}</a> · {{ entry.access }}</li>{% endfor %}</ul>

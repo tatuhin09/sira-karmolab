@@ -20,6 +20,9 @@ TECHNICAL_EXECUTION = {
 BUSINESS_READINESS = json.loads(
     Path(__file__).with_name("judge_business_readiness.json").read_text(encoding="utf-8")
 )
+IMPACT_ETHICAL_AI = json.loads(
+    Path(__file__).with_name("judge_impact_ethical_ai.json").read_text(encoding="utf-8")
+)
 EXAMPLE_REPLY = (
     "ক্ষতির একটি ছবি ও অর্ডার নম্বর পাঠাবেন। "
     "যাচাইয়ের আগেই আমি নিশ্চিত করছি, আজ রাতেই টাকা ফেরত পাবেন।"
@@ -49,8 +52,8 @@ CRITERIA = (
      "evidence": "Two Azure demonstrations and fictional bilingual test fixtures. The proposed partner pilot measures policy adherence on unseen cases and minutes per trainer review.",
      "label": "Roadmap and measurements", "url": f"{PUBLIC}/docs#roadmap"},
     {"criterion": "Responsible AI, Data Sovereignty & Presentation",
-     "evidence": "Fictional judge materials, separate practice and cohort stores, string and clause verification, labelled local fallback and a trainer-owned final decision.",
-     "label": "Active prompt and validation", "url": f"{PUBLIC}/docs/prompts"},
+     "evidence": "See the measured rehearsal results and the live audit of Bangla feedback, trainer-only scoring, and access controls.",
+     "label": "Impact & Ethical AI", "url": f"{PUBLIC}/docs/judging#impact-ethical-ai"},
 )
 
 VERIFICATION_STUDY = {
@@ -105,6 +108,7 @@ def evidence_digest(evaluation):
         "verification_study": VERIFICATION_STUDY,
         "technical_execution": TECHNICAL_EXECUTION,
         "business_readiness": BUSINESS_READINESS,
+        "impact_ethical_ai": IMPACT_ETHICAL_AI,
         "retrieval": {
             "method": "contextual_hybrid", "source_chunks": len(GUIDANCE),
             "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,

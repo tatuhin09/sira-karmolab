@@ -93,6 +93,16 @@ class JudgeDocsTests(unittest.TestCase):
         buyers = business["buyer_snapshot"]
         self.assertLessEqual(buyers["repeat_payment_accounts"], buyers["payment_confirmed_accounts"])
         self.assertLessEqual(buyers["payment_confirmed_accounts"], buyers["non_demo_trainer_accounts"])
+        self.assertIn(b'id="impact-ethical-ai"', page.data)
+        self.assertIn(b"Real learner and trainer outcomes", page.data)
+        impact = evidence["impact_ethical_ai"]
+        self.assertEqual(impact["live_feedback_review"]["dataset"], "SIMULATED")
+        self.assertEqual(impact["live_feedback_review"]["unauthorized_learner_write_http"], 403)
+        self.assertEqual(impact["live_feedback_review"]["unrelated_trainer_write_http"], 404)
+        self.assertIn(impact["live_feedback_review"]["exact_clause_3_quote"],
+                      impact["live_feedback_review"]["submitted_reply_bn"])
+        self.assertIn(b"3/6 errors before practice and 0/6", page.data)
+        self.assertIsNone(impact["real_trainer_review"]["seconds_saved_per_reply"])
         self.assertEqual(evidence["retrieval"]["corpus_sha256"], CORPUS_HASH)
         self.assertEqual(evidence["practice_check"]["expected_observation"]["clause"], "3")
         self.assertIn(b"Recorded Gemini feedback from the public demo", page.data)

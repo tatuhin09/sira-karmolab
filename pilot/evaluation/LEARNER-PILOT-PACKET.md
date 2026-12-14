@@ -31,3 +31,9 @@ Use comparable Bangla versions approved by the trainer when running a Bangla coh
 | Promise | Makes no unsupported refund or timing commitment | Promises approval, a refund or a timeline before approval |
 
 Record learner ID, coded case, language, each item score, review minutes, and a short reason for disagreement. Report the number completing both assessments, paired changes on the 0–3 rubric, the number of unsupported promises and the median review time. Treat these as pilot observations and retain unsuccessful attempts in the denominator.
+
+## Measure trainer review time
+
+Use consented trainers and matched sets of replies with similar language, length and policy difficulty. Each trainer reviews one set with their normal workflow and the other with SIRA's feedback visible. Alternate which workflow they start with. Use the same rubric, and have a separate reviewer check the scored decisions without seeing the assigned workflow.
+
+Start the timer when the trainer opens a reply. Stop when they save the final score and comment. Record active seconds, workflow, coded trainer and reply IDs, language, and whether the review was completed. Capture the same fields for both workflows. Report the number of trainers and matched reviews, both median times and the median paired difference in seconds per reply. Report scoring disagreements alongside speed. Keep fictional workflow checks and scripted HTTP timings out of the human review-time calculation.
