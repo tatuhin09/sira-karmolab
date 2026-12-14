@@ -103,6 +103,15 @@ class JudgeDocsTests(unittest.TestCase):
                       impact["live_feedback_review"]["submitted_reply_bn"])
         self.assertIn(b"3/6 errors before practice and 0/6", page.data)
         self.assertIsNone(impact["real_trainer_review"]["seconds_saved_per_reply"])
+        self.assertIn(b'id="scalability-nrb"', page.data)
+        self.assertIn(b"Saturation limit".lower(), page.data.lower())
+        scaling = evidence["scalability_nrb"]
+        load = scaling["load_test"]
+        self.assertEqual(load["dataset"], "SIMULATED")
+        self.assertEqual([stage["virtual_users"] for stage in load["stages"]], [1, 5, 10, 20, 20])
+        self.assertEqual(load["highest_tested"]["completed_requests"], 320)
+        self.assertEqual(load["request_total"], sum(stage["requests"] for stage in load["stages"]))
+        self.assertEqual(scaling["nrb_collaboration"]["verified_nrb_collaborations"], 0)
         self.assertEqual(evidence["retrieval"]["corpus_sha256"], CORPUS_HASH)
         self.assertEqual(evidence["practice_check"]["expected_observation"]["clause"], "3")
         self.assertIn(b"Recorded Gemini feedback from the public demo", page.data)

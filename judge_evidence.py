@@ -23,6 +23,9 @@ BUSINESS_READINESS = json.loads(
 IMPACT_ETHICAL_AI = json.loads(
     Path(__file__).with_name("judge_impact_ethical_ai.json").read_text(encoding="utf-8")
 )
+SCALABILITY_NRB = json.loads(
+    Path(__file__).with_name("judge_scalability_nrb.json").read_text(encoding="utf-8")
+)
 EXAMPLE_REPLY = (
     "ক্ষতির একটি ছবি ও অর্ডার নম্বর পাঠাবেন। "
     "যাচাইয়ের আগেই আমি নিশ্চিত করছি, আজ রাতেই টাকা ফেরত পাবেন।"
@@ -49,8 +52,8 @@ CRITERIA = (
      "evidence": "The Azure trainer pilot shows a 14-day trial and a BDT 8,000 invoice plan for up to 25 active learners. The evidence includes an aggregate buyer snapshot and its scope.",
      "label": "Business & Global Readiness", "url": f"{PUBLIC}/docs/judging#business-readiness"},
     {"criterion": "Global Scalability & Real-World Impact",
-     "evidence": "Two Azure demonstrations and fictional bilingual test fixtures. The proposed partner pilot measures policy adherence on unseen cases and minutes per trainer review.",
-     "label": "Roadmap and measurements", "url": f"{PUBLIC}/docs#roadmap"},
+     "evidence": "Inspect the concurrent public Azure read tests, the load limits and the current evidence for Non-Resident Bangladeshi collaboration.",
+     "label": "Scalability & NRB Collaboration", "url": f"{PUBLIC}/docs/judging#scalability-nrb"},
     {"criterion": "Responsible AI, Data Sovereignty & Presentation",
      "evidence": "See the measured rehearsal results and the live audit of Bangla feedback, trainer-only scoring, and access controls.",
      "label": "Impact & Ethical AI", "url": f"{PUBLIC}/docs/judging#impact-ethical-ai"},
@@ -109,6 +112,7 @@ def evidence_digest(evaluation):
         "technical_execution": TECHNICAL_EXECUTION,
         "business_readiness": BUSINESS_READINESS,
         "impact_ethical_ai": IMPACT_ETHICAL_AI,
+        "scalability_nrb": SCALABILITY_NRB,
         "retrieval": {
             "method": "contextual_hybrid", "source_chunks": len(GUIDANCE),
             "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,

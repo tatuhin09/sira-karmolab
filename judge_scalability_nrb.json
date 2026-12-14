@@ -1,0 +1,285 @@
+{
+  "date_label": "14 December 2026",
+  "azure_hosting": {
+    "tier": "Free",
+    "sku": "F1",
+    "region": "Malaysia West",
+    "app_service_instances": 1,
+    "gunicorn_workers": 1,
+    "threads_per_worker": 4
+  },
+  "load_test": {
+    "host": "sira-karmolab-tatuhin09.azurewebsites.net",
+    "dataset": "SIMULATED",
+    "started_at_utc": "2026-12-14T12:53:58Z",
+    "finished_at_utc": "2026-12-14T12:54:54Z",
+    "requests_per_user": 8,
+    "think_seconds": 1,
+    "timeout_seconds": 6,
+    "planned_stages": [
+      1,
+      5,
+      10,
+      20,
+      20
+    ],
+    "escalation_p95_ms": 2000,
+    "route_mix": [
+      "/",
+      "/api/policy",
+      "/docs/retrieval?case=initial&method=hybrid",
+      "/docs/judging"
+    ],
+    "stages": [
+      {
+        "stage": 1,
+        "virtual_users": 1,
+        "peak_in_flight": 1,
+        "window_seconds": 7.89,
+        "requests_per_second": 1.01,
+        "requests": 8,
+        "errors": 0,
+        "error_rate": 0.0,
+        "errors_by_type": {},
+        "p95_ms": 247.7,
+        "http_statuses": {
+          "200": 8
+        },
+        "routes": {
+          "/": {
+            "requests": 2,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 247.7
+          },
+          "/api/policy": {
+            "requests": 2,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 112.2
+          },
+          "/docs/retrieval?case=initial&method=hybrid": {
+            "requests": 2,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 79.9
+          },
+          "/docs/judging": {
+            "requests": 2,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 80.4
+          }
+        }
+      },
+      {
+        "stage": 2,
+        "virtual_users": 5,
+        "peak_in_flight": 5,
+        "window_seconds": 7.83,
+        "requests_per_second": 5.11,
+        "requests": 40,
+        "errors": 0,
+        "error_rate": 0.0,
+        "errors_by_type": {},
+        "p95_ms": 313.3,
+        "http_statuses": {
+          "200": 40
+        },
+        "routes": {
+          "/": {
+            "requests": 10,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 313.3
+          },
+          "/api/policy": {
+            "requests": 10,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 301.8
+          },
+          "/docs/retrieval?case=initial&method=hybrid": {
+            "requests": 10,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 327.0
+          },
+          "/docs/judging": {
+            "requests": 10,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 325.0
+          }
+        }
+      },
+      {
+        "stage": 3,
+        "virtual_users": 10,
+        "peak_in_flight": 10,
+        "window_seconds": 7.81,
+        "requests_per_second": 10.25,
+        "requests": 80,
+        "errors": 0,
+        "error_rate": 0.0,
+        "errors_by_type": {},
+        "p95_ms": 321.6,
+        "http_statuses": {
+          "200": 80
+        },
+        "routes": {
+          "/": {
+            "requests": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 294.9
+          },
+          "/api/policy": {
+            "requests": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 321.6
+          },
+          "/docs/retrieval?case=initial&method=hybrid": {
+            "requests": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 291.6
+          },
+          "/docs/judging": {
+            "requests": 20,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 306.5
+          }
+        }
+      },
+      {
+        "stage": 4,
+        "virtual_users": 20,
+        "peak_in_flight": 20,
+        "window_seconds": 7.96,
+        "requests_per_second": 20.1,
+        "requests": 160,
+        "errors": 0,
+        "error_rate": 0.0,
+        "errors_by_type": {},
+        "p95_ms": 312.5,
+        "http_statuses": {
+          "200": 160
+        },
+        "routes": {
+          "/": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 318.2
+          },
+          "/api/policy": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 311.2
+          },
+          "/docs/retrieval?case=initial&method=hybrid": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 312.5
+          },
+          "/docs/judging": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 307.7
+          }
+        }
+      },
+      {
+        "stage": 5,
+        "virtual_users": 20,
+        "peak_in_flight": 20,
+        "window_seconds": 7.82,
+        "requests_per_second": 20.47,
+        "requests": 160,
+        "errors": 0,
+        "error_rate": 0.0,
+        "errors_by_type": {},
+        "p95_ms": 319.0,
+        "http_statuses": {
+          "200": 160
+        },
+        "routes": {
+          "/": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 289.9
+          },
+          "/api/policy": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 318.7
+          },
+          "/docs/retrieval?case=initial&method=hybrid": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 268.7
+          },
+          "/docs/judging": {
+            "requests": 40,
+            "errors": 0,
+            "error_rate": 0.0,
+            "errors_by_type": {},
+            "p95_ms": 325.8
+          }
+        }
+      }
+    ],
+    "highest_tested": {
+      "virtual_users": 20,
+      "repeats": 2,
+      "completed_requests": 320,
+      "errors": 0,
+      "worst_stage_p95_ms": 319.0
+    },
+    "request_total": 448,
+    "tested_commit": "b2549928095bf8bc3486f63b87fee13e69063870",
+    "sampling": "One external client, live HTTPS, eight sequential GETs per virtual user, one second between requests, four seconds between stages. The benchmark checks HTTP 200 and an expected response marker. Readiness checks were successful before and after the stages and are excluded from the totals.",
+    "metric_scope": "Client elapsed time from request start through full response read; p95 uses nearest rank within each stage. Errors include non-200 responses, transport failures, timeouts and unexpected response bodies. Peak in-flight is counted from client-side request overlap.",
+    "scope": "A short public read-only workload covers the home page, sample policy API, contextual hybrid retrieval page and judging page. Sustained capacity, authenticated trainer traffic and concurrent Gemini assessments were outside this run."
+  },
+  "nrb_collaboration": {
+    "assigned_event_mentors": 1,
+    "verified_nrb_collaborations": 0,
+    "verified_completed_nrb_sessions_or_deliverables": 0,
+    "evidence_status": "CloudCamp lists one assigned event mentor for SIRA Labs. NRB affiliation and completed project collaboration remain unverified in the CloudCamp records and project materials reviewed.",
+    "planned_validation": "The project roadmap proposes validating a second market with a support or BPO partner or a Non-Resident Bangladeshi domain reviewer and comparing language fit, policy setup and willingness to pay.",
+    "checked_sources": [
+      "CloudCamp team and assigned-mentor records",
+      "GitHub repository and issue/PR search",
+      "Project final execution plan"
+    ]
+  }
+}

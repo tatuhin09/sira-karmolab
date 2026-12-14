@@ -141,6 +141,28 @@
   <p>One scripted run measured {{ "%.3f"|format(audit.scripted_http_seconds.open_review) }} s to load the review page and {{ "%.3f"|format(audit.scripted_http_seconds.save_review) }} s to submit the score. These timings measure HTTP requests. Estimating time saved requires human review against a timed manual baseline.</p>
   <p><a href="/docs/judging.json">Read the observed results and scope in JSON</a> · <a href="/docs/prompts">Inspect the feedback constraints</a> · <a href="{{ impact.pilot_protocol_url }}">Read the study and timing protocol</a></p>
  </section>
+ <section id="scalability-nrb">
+  {% set scaling = digest.scalability_nrb %}
+  {% set load = scaling.load_test %}
+  {% set highest = load.highest_tested %}
+  <h2>Scalability &amp; NRB Collaboration</h2>
+  <h3>Live Azure concurrent reads · {{ load.dataset }}</h3>
+  <p>On {{ scaling.date_label }}, the public demo completed two short runs at {{ highest.virtual_users }} concurrent virtual users on one Azure App Service {{ scaling.azure_hosting.sku }} instance. The two highest-load stages had {{ highest.errors }}/{{ highest.completed_requests }} request errors. The higher of their two p95 latencies was {{ "%.1f"|format(highest.worst_stage_p95_ms) }} ms.</p>
+  <table class="benchmark">
+   <caption>Client-observed responses by stage</caption>
+   <thead><tr><th scope="col">Stage</th><th scope="col">Virtual users</th><th scope="col">Peak in flight</th><th scope="col">Requests</th><th scope="col">p95 (ms)</th><th scope="col">Errors</th></tr></thead>
+   <tbody>{% for stage in load.stages %}
+    <tr><th scope="row">{{ stage.stage }}</th><td>{{ stage.virtual_users }}</td><td>{{ stage.peak_in_flight }}</td><td>{{ stage.requests }}</td><td>{{ "%.1f"|format(stage.p95_ms) }}</td><td>{{ stage.errors }}/{{ stage.requests }} ({{ "%.1f"|format(stage.error_rate * 100) }}%)</td></tr>
+   {% endfor %}</tbody>
+  </table>
+  <p>{{ load.sampling }}</p>
+  <p>{{ load.metric_scope }}</p>
+  <p>{{ load.scope }} {{ highest.virtual_users }} was the highest tested concurrency. The saturation limit remains unknown.</p>
+  <p><a href="/docs/judging.json">Inspect per-route metrics and timing windows in JSON</a> · <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/scripts/measure_azure_read_capacity.py">Read the benchmark script</a> · <a href="https://github.com/tatuhin09/sira-karmolab/commit/{{ load.tested_commit }}">View the tested application version</a></p>
+  <h3>Non-Resident Bangladeshi (NRB) collaboration</h3>
+  <p>{{ scaling.nrb_collaboration.evidence_status }}</p>
+  <p>{{ scaling.nrb_collaboration.planned_validation }}</p>
+ </section>
  <section id="links">
   <h2>Open the supporting material</h2>
   <ul>{% for entry in digest.links %}<li><a href="{{ entry.url }}">{{ entry.label }}</a> · {{ entry.access }}</li>{% endfor %}</ul>
