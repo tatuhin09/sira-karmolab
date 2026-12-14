@@ -9,6 +9,14 @@ PUBLIC = "https://sira-karmolab-tatuhin09.azurewebsites.net"
 GITHUB = "https://github.com/tatuhin09/sira-karmolab"
 PILOT = "https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/"
 PITCH = "https://youtu.be/fDB1XodXME4"
+TECHNICAL_EXECUTION = {
+    "expanded_retrieval": json.loads(
+        Path(__file__).with_name("expanded_retrieval_evaluation.json").read_text(encoding="utf-8")
+    ),
+    "azure_reliability": json.loads(
+        Path(__file__).with_name("azure_reliability_evaluation.json").read_text(encoding="utf-8")
+    ),
+}
 EXAMPLE_REPLY = (
     "ক্ষতির একটি ছবি ও অর্ডার নম্বর পাঠাবেন। "
     "যাচাইয়ের আগেই আমি নিশ্চিত করছি, আজ রাতেই টাকা ফেরত পাবেন।"
@@ -29,8 +37,8 @@ CRITERIA = (
      "evidence": "Evidence-linked feedback identifies a possible misconception. A trainer-approved, hint-free test checks whether the learner can apply the same rule when the required action changes. See the live SIMULATED rehearsal for both practice groups.",
      "label": "Mistake-targeted verification", "url": f"{PUBLIC}/docs/judging#innovation"},
     {"criterion": "Technical Excellence & Architecture",
-     "evidence": "Contextual BM25 and Gemini embeddings, bounded model calls, exact quote and clause validation, and read-only MCP evidence.",
-     "label": "Retrieval comparison and reproducible benchmark", "url": f"{PUBLIC}/docs/retrieval"},
+     "evidence": "Compare contextual BM25, dense and hybrid retrieval on 60 labelled queries. Inspect the live Azure Gemini smoke run and the public request evidence.",
+     "label": "Retrieval and Azure reliability measurements", "url": f"{PUBLIC}/docs/judging#technical-execution"},
     {"criterion": "Business Value & Commercial Viability",
      "evidence": "Public practice with a 14-day trainer-team trial. Proposed invoice plan is BDT 8,000 per 30 days for up to 25 active learners.",
      "label": "Trial and business model", "url": f"{PUBLIC}/docs#business-model"},
@@ -92,6 +100,7 @@ def evidence_digest(evaluation):
         "links": LINKS,
         "criteria": CRITERIA,
         "verification_study": VERIFICATION_STUDY,
+        "technical_execution": TECHNICAL_EXECUTION,
         "retrieval": {
             "method": "contextual_hybrid", "source_chunks": len(GUIDANCE),
             "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,

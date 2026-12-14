@@ -20,6 +20,14 @@ The original eight model-adapter tests cover disabled AI, persisted call budgets
 
 The [retrieval evaluation](RETRIEVAL.md#reproduce-the-retrieval-benchmark) measures how often a labelled section appears in the first two for 12 fictional queries. The evaluation runs without network calls using the checked-in vector artifact. GitHub Actions checks the result and connects the official MCP client to the same service.
 
+The [expanded evaluation](RETRIEVAL.md#expanded-retrieval-benchmark) adds 60 new policy-labelled queries and reports Hit@2 and MRR separately for Bangla, English and mixed text. GitHub Actions verifies both checked-in fixtures and reports.
+
+## Public Azure reliability check
+
+The [hosted report](../azure_reliability_evaluation.json) records nine valid fictional public assessment requests and the observed Gemini success and local fallback rates. The operator matched returned HTTP 200 assessments to the persisted case, mode, model and corpus hash. Two preliminary requests used an unsupported public case ID and were rejected before the app called Gemini. The report lists those probes separately.
+
+The [measurement script](../scripts/measure_hosted_assessment.py) sends nine sequential valid requests and uses nearest-rank p95 over the full client-observed HTTP round trip. A health and policy read prepares the demo before timing begins. Rerunning the script uses the same daily model-call budget as public practice.
+
 ## Hosted Bangla case
 
 The [record from the live public assessment](../judge_bangla_example.json) preserves the fictional answer, reported Gemini model, exact quote, clause and retrieved source IDs. The [judge page](https://sira-karmolab-tatuhin09.azurewebsites.net/docs/judging#bangla-feedback) shows the same result with replay steps. One accepted result verifies the end-to-end path for this case.

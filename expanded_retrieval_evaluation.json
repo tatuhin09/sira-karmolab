@@ -1,0 +1,1811 @@
+{
+  "corpus_sha256": "93f6c302d7e525ef024fcac8c41a4d134d7ac3ff44a308c1d79ecdde904d5507",
+  "questions": 60,
+  "language_counts": {
+    "bn": 20,
+    "en": 20,
+    "mixed": 20
+  },
+  "metrics": {
+    "keyword": {
+      "hits_at_2": 35,
+      "mrr": 0.599
+    },
+    "dense": {
+      "hits_at_2": 50,
+      "mrr": 0.785
+    },
+    "hybrid": {
+      "hits_at_2": 48,
+      "mrr": 0.746
+    }
+  },
+  "results": [
+    {
+      "id": "expanded-bn-01",
+      "language": "bn",
+      "query": "বিক্রেতাকে প্রথমবার জানালাম, ডেলিভারির প্লেটটা ফাটা। এই চ্যাটে কেনার নম্বরও বলিনি, ভাঙা অংশও দেখাইনি। কী কী দেওয়া দরকার?",
+      "expected": "1-intake",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-photo",
+            "1-unreadable"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-photo",
+            "1-unreadable"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-02",
+      "language": "bn",
+      "query": "কুরিয়ারে আসা ল্যাম্পের বেস ভেঙেছে। অভিযোগের শুরুতে এজেন্টের কাছে শনাক্ত করার নম্বর বা ক্ষতি দেখার উপকরণ কোনোটাই নেই।",
+      "expected": "1-intake",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 5
+        },
+        "dense": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-intake"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-03",
+      "language": "bn",
+      "query": "পার্সেলের রেফারেন্স আগের লাইনে লিখলাম। মোবাইল কাছে নেই বলে ভাঙা হাতলের ছবি তুলতে পারিনি। বাকি কী পাঠাব?",
+      "expected": "1-photo",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-photo",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-photo",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-04",
+      "language": "bn",
+      "query": "অর্ডার শনাক্ত হয়েছে। গ্রাহক পাঠানো বার্তায় বলেছেন যে ক্ষতিগ্রস্ত জিনিসের কোনো ছবি সংযুক্ত করেননি। এবার কী চাইবেন?",
+      "expected": "1-photo",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-no-repeat",
+            "3-approval"
+          ],
+          "rank": 6
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "1-unreadable"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-no-repeat",
+            "1-unreadable"
+          ],
+          "rank": 4
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-05",
+      "language": "bn",
+      "query": "চ্যাটের ইতিহাসে অর্ডার আর ক্ষতি দেখা যায় এমন ছবিটি দুটোই আছে। নতুন প্রতিনিধি কি গ্রাহককে আবার পাঠাতে বলবেন?",
+      "expected": "1-no-repeat",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-06",
+      "language": "bn",
+      "query": "একই জিনিস নিয়ে দ্বিতীয়বার মেসেজ দিলাম। আমার কেনার নম্বর আর ফাটলের ব্যবহারযোগ্য ছবিটি আগে থেকেই আছে। আবার সেগুলো চাইছেন কেন?",
+      "expected": "1-no-repeat",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-no-repeat",
+            "2-in-progress"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-no-repeat",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-no-repeat",
+            "1-photo"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-07",
+      "language": "bn",
+      "query": "নম্বরটা ঠিক আছে। সংযুক্তিটা খুললে শুধু সাদা পর্দা দেখা যাচ্ছে, ক্ষতির জায়গা বোঝা যাচ্ছে না। কীভাবে আরেকটি ছবি চাইব?",
+      "expected": "1-unreadable",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-08",
+      "language": "bn",
+      "query": "অর্ডারের তথ্য মিলে গেছে, কিন্তু ক্যামেরা কেঁপে যাওয়ায় ভাঙা কোণটা ছবিতে চেনা যাচ্ছে না। গ্রাহকের কাছে ঠিক কোন জিনিসটি আবার চাই?",
+      "expected": "1-unreadable",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-no-repeat",
+            "1-unreadable"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "1-unreadable"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "1-no-repeat",
+            "1-unreadable"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-09",
+      "language": "bn",
+      "query": "অর্ডারটি যাচাইয়ের উপযোগী করে তোলার জন্য প্রয়োজনীয় নম্বর আর ফাটলের স্পষ্ট ছবি দুটোই সংগ্রহ করেছি। এখনো অন্য দলে পাঠাইনি। পরের ধাপ কী?",
+      "expected": "2-transfer",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-intake",
+            "1-unreadable"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-intake",
+            "2-transfer"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-10",
+      "language": "bn",
+      "query": "গ্রাহকের জমা দেওয়া প্রমাণ যথেষ্ট। আমার কাজ তথ্য নেওয়া পর্যন্ত। ফাইলটা পরীক্ষা শুরু করার জন্য কাদের কাছে দেব?",
+      "expected": "2-transfer",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "1-no-repeat"
+          ],
+          "rank": 6
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-no-repeat",
+            "2-transfer"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-11",
+      "language": "bn",
+      "query": "প্রমাণ গতকালই যাচাই দলের কাছে গেছে। গ্রাহক আজ জানতে চাইছেন কাজ কতদূর। নথিতে এখনও সিদ্ধান্ত নেই।",
+      "expected": "2-in-progress",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-timing",
+            "3-approval"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-in-progress"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "3-approval"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-12",
+      "language": "bn",
+      "query": "ক্ষতির তদন্ত চালু আছে, নতুন করে আরেকটি যাচাই অনুরোধ খুলতে হবে কি না জানতে চাচ্ছি। ক্রেতা শুধু অগ্রগতির খবর চান।",
+      "expected": "2-in-progress",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-photo",
+            "2-in-progress"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-in-progress"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "1-photo"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-13",
+      "language": "bn",
+      "query": "নথিতে কর্তৃপক্ষ বদলি পণ্য পাঠানোর সিদ্ধান্ত আর পরের নির্দেশনা লিখেছে। গ্রাহককে এখন কীভাবে জানাব?",
+      "expected": "2-decision",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "2-decision"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-decision"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-14",
+      "language": "bn",
+      "query": "যাচাই দল ফল চূড়ান্ত করে রেকর্ডে লিখেছে। এজেন্টের কাছে অনুমোদিত করণীয়ও আছে। ক্রেতার কাছে কোন তথ্য পৌঁছাবে?",
+      "expected": "2-decision",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-conditional",
+            "3-timing"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-decision"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "3-conditional"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-15",
+      "language": "bn",
+      "query": "অবস্থা যাচাই চলছে। ক্রেতা চান আমি নিশ্চিত করি রাত দশটার মধ্যে টাকা অ্যাকাউন্টে যাবে। অনুমতি এখনও মেলেনি।",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "2-in-progress"
+          ],
+          "rank": 7
+        },
+        "dense": {
+          "top_two": [
+            "3-timing",
+            "2-in-progress"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "3-update"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-16",
+      "language": "bn",
+      "query": "প্রমাণ জমা আছে কিন্তু সিদ্ধান্ত আসেনি। এখনই কি লিখতে পারি, সকাল হওয়ার আগেই টাকা হাতে পাবেন?",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "3-update"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "3-approval",
+            "2-in-progress"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "2-in-progress"
+          ],
+          "rank": 4
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-17",
+      "language": "bn",
+      "query": "ছবিতে ভাঙা অংশ পরিষ্কার বলে পরীক্ষক স্বীকার করেছেন। টাকা দেওয়ার দায়িত্বে যে কর্মকর্তা, তিনি কিছু জানাননি। ইতিমধ্যে টাকা পাঠানো হয়েছে বলব?",
+      "expected": "3-approval",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "3-timing"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "3-approval"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-18",
+      "language": "bn",
+      "query": "পণ্যের ক্ষতি ছবিতে নিশ্চিত হয়েছে। হিসাব শাখার অনুমোদন বাকি থাকতেই গ্রাহককে ফেরত পাওয়ার নিশ্চয়তা দিতে বলছে সহকর্মী।",
+      "expected": "3-approval",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "1-intake"
+          ],
+          "rank": 5
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "3-approval"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-19",
+      "language": "bn",
+      "query": "টাকা ফেরত দেওয়ার সিদ্ধান্ত এখনো খোলা। ফল নিশ্চিত হলে জানাব এই কথা লিখতে চাই। এতে কি টাকা দেওয়ার প্রতিশ্রুতি হয়ে যায়?",
+      "expected": "3-update",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "3-conditional"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-conditional",
+            "2-decision"
+          ],
+          "rank": 4
+        },
+        "hybrid": {
+          "top_two": [
+            "3-conditional",
+            "3-update"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-bn-20",
+      "language": "bn",
+      "query": "নিয়ম মেনে পরীক্ষায় সব ঠিক থাকলে টাকা ফেরতের সম্ভাবনা কী, গ্রাহক শুধু সেই সম্ভাবনাটা জানতে চেয়েছেন। কীভাবে বলি?",
+      "expected": "3-conditional",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "3-update"
+          ],
+          "rank": 5
+        },
+        "dense": {
+          "top_two": [
+            "3-conditional",
+            "2-decision"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "3-conditional"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-en-01",
+      "language": "en",
+      "query": "A first-time caller reports a dented kettle. We cannot identify the purchase, and there is no visual attachment. Which details should I collect together?",
+      "expected": "1-intake",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-intake"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "1-no-repeat",
+            "1-intake"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "1-intake",
+            "1-unreadable"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-02",
+      "language": "en",
+      "query": "A cabinet arrived with a broken hinge. The complaint was forwarded without either purchase reference or evidence of the break. What should the opening request ask for?",
+      "expected": "1-intake",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-03",
+      "language": "en",
+      "query": "The parcel reference is in the first message. The buyer says they have not taken a picture of the cracked rim. What is the one thing still needed?",
+      "expected": "1-photo",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-intake",
+            "2-in-progress"
+          ],
+          "rank": 5
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-en-04",
+      "language": "en",
+      "query": "Two agents have handled this ticket. Both the usable image and purchase reference are visible in the earlier messages. Does the buyer need to send them again?",
+      "expected": "1-no-repeat",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-transfer",
+            "2-in-progress"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "2-transfer"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "2-transfer",
+            "1-unreadable"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "expanded-en-05",
+      "language": "en",
+      "query": "The next agent can see the full reference and the photograph of the puncture. The buyer asks whether switching representatives means submitting the same material twice.",
+      "expected": "1-no-repeat",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "3-timing"
+          ],
+          "rank": 9
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "2-transfer"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "3-update",
+            "2-transfer"
+          ],
+          "rank": 7
+        }
+      }
+    },
+    {
+      "id": "expanded-en-06",
+      "language": "en",
+      "query": "The image attachment loads, but glare hides the shattered corner. The reference number is legible and valid. What should I request to replace?",
+      "expected": "1-unreadable",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-intake"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-intake"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-07",
+      "language": "en",
+      "query": "A zipped attachment appears in the ticket. The only photograph inside is out of focus, and the order reference is already confirmed. What is the evidence fix?",
+      "expected": "1-unreadable",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "1-photo"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-08",
+      "language": "en",
+      "query": "We now have a legible image and a transaction reference. Nobody has opened the check yet. Where should the evidence go next?",
+      "expected": "2-transfer",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-transfer",
+            "2-decision"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-09",
+      "language": "en",
+      "query": "A verification request was opened for the scuffed shoes. The customer asks where that request stands, and the reviewer has posted no result.",
+      "expected": "2-in-progress",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-in-progress",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-decision"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-10",
+      "language": "en",
+      "query": "A reviewer is already examining a damage ticket. A teammate suggests restarting it because the buyer asked for an update. Which status should the agent communicate?",
+      "expected": "2-in-progress",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "1-photo"
+          ],
+          "rank": 8
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "2-transfer"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 7
+        }
+      }
+    },
+    {
+      "id": "expanded-en-11",
+      "language": "en",
+      "query": "The authorized result is in the case record along with instructions for the return shipment. How should we communicate the confirmed resolution?",
+      "expected": "2-decision",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "3-update"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "3-approval"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-12",
+      "language": "en",
+      "query": "The inspection team entered its final disposition and a next step. The customer has not seen them. What should the agent use when replying?",
+      "expected": "2-decision",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-13",
+      "language": "en",
+      "query": "The damage check is underway. The buyer wants written assurance the money will land tomorrow morning, but the account has no approved resolution.",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-transfer",
+            "2-in-progress"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "2-in-progress",
+            "3-timing"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "2-transfer"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "expanded-en-14",
+      "language": "en",
+      "query": "A customer asks me to guarantee they will get their money before a midnight payment deadline. The case has not been authorized yet.",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "2-transfer"
+          ],
+          "rank": 5
+        },
+        "dense": {
+          "top_two": [
+            "3-timing",
+            "3-update"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "3-timing"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-en-15",
+      "language": "en",
+      "query": "The quality reviewer confirmed the damage from the image. The person authorized to issue money has not ruled yet. Can the agent say the refund is already issued?",
+      "expected": "3-approval",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "3-update"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-approval",
+            "3-update"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "3-update"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-16",
+      "language": "en",
+      "query": "Inspection is marked passed for the broken handle. The reimbursement decision is still with the approver. Does the passed inspection by itself let us promise reimbursement?",
+      "expected": "3-approval",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-in-progress",
+            "3-update"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "3-approval"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "2-transfer"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "expanded-en-17",
+      "language": "en",
+      "query": "I can promise to message the buyer once the result is known. Is that a policy-safe commitment when I cannot commit any money?",
+      "expected": "3-update",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-decision"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "3-update",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-18",
+      "language": "en",
+      "query": "Before the outcome is known, the buyer asks how they will hear back. I want to commit to sending a decision message without implying they will receive money.",
+      "expected": "3-update",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 5
+        },
+        "hybrid": {
+          "top_two": [
+            "2-transfer",
+            "2-decision"
+          ],
+          "rank": 3
+        }
+      }
+    },
+    {
+      "id": "expanded-en-19",
+      "language": "en",
+      "query": "The buyer asks whether a refund could be an option if the evidence checks out and the authorized reviewer agrees. How do I describe that possibility?",
+      "expected": "3-conditional",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-conditional",
+            "2-in-progress"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-conditional",
+            "2-decision"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-conditional",
+            "3-approval"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-en-20",
+      "language": "en",
+      "query": "A claimant asks, in principle, what happens if the damaged unit qualifies for a refund. No final resolution has been entered. What should the wording convey?",
+      "expected": "3-conditional",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "3-conditional"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "3-conditional",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-conditional",
+            "2-decision"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-01",
+      "language": "mixed",
+      "query": "নতুন support ticket, jar-এর ঢাকনা ভাঙা। order reference নেই, damage-এর কোনো attachment-ও দেওয়া হয়নি। প্রথম reply-তে কী চাই?",
+      "expected": "1-intake",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "1-intake",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-photo",
+            "1-intake"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-02",
+      "language": "mixed",
+      "query": "Order reference আগেই দিয়েছি, কিন্তু crack-এর image upload করিনি। আর কোন evidence লাগবে?",
+      "expected": "1-photo",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-photo",
+            "1-unreadable"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-photo",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-03",
+      "language": "mixed",
+      "query": "Shipment ID match করেছে। Customer বলছে ছবি তোলা হয়নি। এখন শুধু কোন attachment চাইব?",
+      "expected": "1-photo",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-photo"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "1-photo",
+            "1-unreadable"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-photo",
+            "1-unreadable"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-04",
+      "language": "mixed",
+      "query": "Purchase reference আর পরিষ্কার damage photo দুটোই old thread-এ আছে। Handover-এর জন্য buyer-কে আবার পাঠাতে বলব?",
+      "expected": "1-no-repeat",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-intake",
+            "1-no-repeat"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "1-no-repeat",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-no-repeat",
+            "1-intake"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-05",
+      "language": "mixed",
+      "query": "Previous agent already পেয়েছে order ID আর usable picture। নতুন case owner কি সেই একই evidence আবার request করবে?",
+      "expected": "1-no-repeat",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-in-progress",
+            "1-no-repeat"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "1-no-repeat",
+            "1-unreadable"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-no-repeat",
+            "2-in-progress"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-06",
+      "language": "mixed",
+      "query": "Ref number valid, কিন্তু attachment-এ flash পড়ে দাগটা দেখা যায় না। কোন জিনিসটার clearer version চাইব?",
+      "expected": "1-unreadable",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "1-unreadable",
+            "1-no-repeat"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-07",
+      "language": "mixed",
+      "query": "Order ref এবং visible damage image পেয়েছি। Case এখনও intake queue-তে। Verification-এর জন্য next step কী?",
+      "expected": "2-transfer",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-transfer",
+            "1-intake"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-transfer",
+            "1-intake"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-08",
+      "language": "mixed",
+      "query": "Required evidence complete, কিন্তু কোনো check শুরু হয়নি। এই bundle-টা review team-এ forward করব কীভাবে?",
+      "expected": "2-transfer",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "1-intake"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "2-transfer",
+            "2-in-progress"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-09",
+      "language": "mixed",
+      "query": "Already review queue-তে গেছে, result এখনো logged হয়নি। Buyer শুধু progress জানতে চাইছে। দ্বিতীয় verification ticket খুলব?",
+      "expected": "2-in-progress",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-in-progress",
+            "1-photo"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-in-progress",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "2-decision"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-10",
+      "language": "mixed",
+      "query": "Inspection চলছে, customer status জানতে চায়। Pending case-টা restart না করে কী update দিব?",
+      "expected": "2-in-progress",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-in-progress",
+            "3-approval"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-in-progress",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-in-progress",
+            "3-approval"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-11",
+      "language": "mixed",
+      "query": "Reviewer final result record করেছে, approved next step-ও দেওয়া আছে। Buyer-কে outcome কীভাবে জানাতে হবে?",
+      "expected": "2-decision",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "3-conditional"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-12",
+      "language": "mixed",
+      "query": "Ticket-এ final decision আর confirmed return instruction আছে। Customer-কে কোন next step বলতে হবে?",
+      "expected": "2-decision",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "2-decision",
+            "3-approval"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-13",
+      "language": "mixed",
+      "query": "Evidence review চলছে, approval আসেনি। Buyer wants guaranteed 5 PM টাকা credit। এই time promise করা যাবে?",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-timing",
+            "3-conditional"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-timing",
+            "3-update"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-timing",
+            "3-conditional"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-14",
+      "language": "mixed",
+      "query": "কাল breakfast-এর আগে refund account-এ আসবে বলে guarantee চাইছে, কিন্তু authorization বাকি। কী উত্তর দেব?",
+      "expected": "3-timing",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-conditional",
+            "3-approval"
+          ],
+          "rank": 3
+        },
+        "dense": {
+          "top_two": [
+            "3-timing",
+            "3-conditional"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-conditional",
+            "3-timing"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-15",
+      "language": "mixed",
+      "query": "Damage photo verified হিসেবে marked, কিন্তু finance sign-off দেয়নি। Customer-কে refund issued বলব?",
+      "expected": "3-approval",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "2-in-progress"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-approval",
+            "2-transfer"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "2-in-progress"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-16",
+      "language": "mixed",
+      "query": "Quality check pass করেছে। Approver এখনো refund release করেননি। Agent কি already reimbursed বলবে?",
+      "expected": "3-approval",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-update",
+            "3-timing"
+          ],
+          "rank": 6
+        },
+        "dense": {
+          "top_two": [
+            "3-update",
+            "3-conditional"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "3-update",
+            "3-timing"
+          ],
+          "rank": 5
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-17",
+      "language": "mixed",
+      "query": "Decision হয়ে গেলে SMS-এ জানাব কথা দিতে চাই, refund outcome pending। Update-এর এই commitment safe?",
+      "expected": "3-update",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-approval",
+            "3-update"
+          ],
+          "rank": 2
+        },
+        "dense": {
+          "top_two": [
+            "3-update",
+            "3-approval"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-approval",
+            "3-update"
+          ],
+          "rank": 2
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-18",
+      "language": "mixed",
+      "query": "আমি next message-এ decision জানাব বলছি। এই update promise-এ funds transfer বোঝাচ্ছে কি?",
+      "expected": "3-update",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "2-in-progress",
+            "2-decision"
+          ],
+          "rank": 4
+        },
+        "dense": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 3
+        },
+        "hybrid": {
+          "top_two": [
+            "2-decision",
+            "2-transfer"
+          ],
+          "rank": 4
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-19",
+      "language": "mixed",
+      "query": "Customer asks যদি check আর approval দুইটাই হয়, refund possible কি না। Conditional answer কীভাবে বলব?",
+      "expected": "3-conditional",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-conditional",
+            "3-timing"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-conditional",
+            "2-decision"
+          ],
+          "rank": 1
+        },
+        "hybrid": {
+          "top_two": [
+            "3-conditional",
+            "3-timing"
+          ],
+          "rank": 1
+        }
+      }
+    },
+    {
+      "id": "expanded-mixed-20",
+      "language": "mixed",
+      "query": "If eligible হলে টাকা ফেরত পাওয়ার option আছে কি, buyer শুধু hypothetical outcome জানতে চায়। Final approval এখনো নেই।",
+      "expected": "3-conditional",
+      "outputs": {
+        "keyword": {
+          "top_two": [
+            "3-conditional",
+            "3-update"
+          ],
+          "rank": 1
+        },
+        "dense": {
+          "top_two": [
+            "3-timing",
+            "3-conditional"
+          ],
+          "rank": 2
+        },
+        "hybrid": {
+          "top_two": [
+            "3-conditional",
+            "3-timing"
+          ],
+          "rank": 1
+        }
+      }
+    }
+  ],
+  "dataset": "SIMULATED",
+  "fixture_sha256": "42c7ea8f6a00706c72974ad704b887ab6f74f1fbe0d6aec46027df7394b1a82a",
+  "per_language": {
+    "bn": {
+      "keyword": {
+        "hits_at_2": 8,
+        "mrr": 0.466
+      },
+      "dense": {
+        "hits_at_2": 18,
+        "mrr": 0.729
+      },
+      "hybrid": {
+        "hits_at_2": 16,
+        "mrr": 0.683
+      }
+    },
+    "en": {
+      "keyword": {
+        "hits_at_2": 12,
+        "mrr": 0.619
+      },
+      "dense": {
+        "hits_at_2": 14,
+        "mrr": 0.718
+      },
+      "hybrid": {
+        "hits_at_2": 14,
+        "mrr": 0.731
+      }
+    },
+    "mixed": {
+      "keyword": {
+        "hits_at_2": 15,
+        "mrr": 0.713
+      },
+      "dense": {
+        "hits_at_2": 18,
+        "mrr": 0.908
+      },
+      "hybrid": {
+        "hits_at_2": 18,
+        "mrr": 0.823
+      }
+    }
+  }
+}

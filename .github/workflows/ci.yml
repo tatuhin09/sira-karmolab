@@ -27,6 +27,8 @@ jobs:
           cmp policy_context.py pilot/policy_context.py
           python scripts/build_policy_index.py --verify
           python -m evaluation.run_retrieval --check-report
+          python scripts/build_policy_index.py --expanded --verify
+          python -m evaluation.run_retrieval --expanded --check-report
       - name: Test the official MCP client against the Flask service
         run: |
           test_db="$(mktemp -d)/practice.sqlite3"

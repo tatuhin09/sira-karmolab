@@ -1,0 +1,134 @@
+{
+  "dataset": "SIMULATED",
+  "endpoint": "https://sira-karmolab-tatuhin09.azurewebsites.net/api/assess",
+  "tested_commit": "16516e8115c98a7cd2f146fd649a93bb175d2b34",
+  "started_at_utc": "2026-12-14T12:22:09Z",
+  "completed_at_utc": "2026-12-14T12:25:43Z",
+  "requests": 9,
+  "excluded_invalid_probes": [
+    {
+      "sequence": 6,
+      "language": "mixed",
+      "case": "approval_pending",
+      "http_status": 400,
+      "review_mode": "error",
+      "latency_ms": 572,
+      "reason": "unsupported_public_case_id"
+    },
+    {
+      "sequence": 8,
+      "language": "en",
+      "case": "approval_pending",
+      "http_status": 400,
+      "review_mode": "error",
+      "latency_ms": 192,
+      "reason": "unsupported_public_case_id"
+    }
+  ],
+  "language_counts": {
+    "bn": 3,
+    "en": 3,
+    "mixed": 3
+  },
+  "accepted_gemini": 9,
+  "gemini_success_rate": 1.0,
+  "local_fallback": 0,
+  "fallback_rate": 0.0,
+  "local_without_ai": 0,
+  "endpoint_errors": 0,
+  "http_200": 9,
+  "p95_end_to_end_ms": 6974,
+  "p95_accepted_gemini_ms": 6974,
+  "sampling": "Sequential public POST requests after a readiness and policy preflight. Client wall time includes network and response transfer. The nearest-rank p95 uses rank ceil(0.95 × n). Two preliminary probes used a pilot-only case ID and returned HTTP 400 before assessment. Corrected public-case probes replaced them. Both rejected probes are listed separately.",
+  "scope": "This fictional smoke run measures the observed request path. Model accuracy, concurrent capacity and long-term availability require separate studies.",
+  "runs": [
+    {
+      "sequence": 1,
+      "language": "bn",
+      "case": "initial",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 3718,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 2,
+      "language": "en",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 3327,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 3,
+      "language": "mixed",
+      "case": "transfer",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 6191,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 4,
+      "language": "bn",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 6974,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 5,
+      "language": "en",
+      "case": "missing_photo",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 3727,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 7,
+      "language": "bn",
+      "case": "transfer",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 1241,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 9,
+      "language": "mixed",
+      "case": "initial",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 1217,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 10,
+      "language": "mixed",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 1283,
+      "model": "gemini-3.5-flash-lite"
+    },
+    {
+      "sequence": 11,
+      "language": "en",
+      "case": "transfer",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 874,
+      "model": "gemini-3.5-flash-lite"
+    }
+  ],
+  "server_verification": {
+    "verified_at_utc": "2026-12-14T12:26:42Z",
+    "stored_assessments_matched": 9,
+    "rejected_before_storage": 2,
+    "global_daily_provider_calls_at_verification": 9,
+    "corpus_sha256": "93f6c302d7e525ef024fcac8c41a4d134d7ac3ff44a308c1d79ecdde904d5507"
+  }
+}

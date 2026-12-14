@@ -70,6 +70,18 @@ class JudgeDocsTests(unittest.TestCase):
             self.assertEqual(row["baseline"], {"policy_errors": 1, "scored_replies": 2, "submitted_replies": 2})
             self.assertEqual(row["final"], {"policy_errors": 0, "scored_replies": 2, "submitted_replies": 3})
         self.assertNotIn(b"@example.test", page.data)
+        self.assertIn(b'id="technical-execution"', page.data)
+        technical = evidence["technical_execution"]
+        expanded = technical["expanded_retrieval"]
+        self.assertEqual(expanded["language_counts"], {"bn": 20, "en": 20, "mixed": 20})
+        self.assertEqual(expanded["corpus_sha256"], CORPUS_HASH)
+        self.assertEqual(len(expanded["results"]), expanded["questions"])
+        azure = technical["azure_reliability"]
+        self.assertEqual(azure["dataset"], "SIMULATED")
+        self.assertEqual(azure["server_verification"]["stored_assessments_matched"], azure["http_200"])
+        self.assertEqual(len(azure["runs"]), azure["requests"])
+        self.assertEqual(len(azure["excluded_invalid_probes"]), azure["server_verification"]["rejected_before_storage"])
+        self.assertTrue(all(row["http_status"] == 400 for row in azure["excluded_invalid_probes"]))
         self.assertEqual(evidence["retrieval"]["corpus_sha256"], CORPUS_HASH)
         self.assertEqual(evidence["practice_check"]["expected_observation"]["clause"], "3")
         self.assertIn(b"Recorded Gemini feedback from the public demo", page.data)

@@ -1,0 +1,61 @@
+id,language,query,expected
+expanded-bn-01,bn,"বিক্রেতাকে প্রথমবার জানালাম, ডেলিভারির প্লেটটা ফাটা। এই চ্যাটে কেনার নম্বরও বলিনি, ভাঙা অংশও দেখাইনি। কী কী দেওয়া দরকার?",1-intake
+expanded-bn-02,bn,কুরিয়ারে আসা ল্যাম্পের বেস ভেঙেছে। অভিযোগের শুরুতে এজেন্টের কাছে শনাক্ত করার নম্বর বা ক্ষতি দেখার উপকরণ কোনোটাই নেই।,1-intake
+expanded-bn-03,bn,পার্সেলের রেফারেন্স আগের লাইনে লিখলাম। মোবাইল কাছে নেই বলে ভাঙা হাতলের ছবি তুলতে পারিনি। বাকি কী পাঠাব?,1-photo
+expanded-bn-04,bn,অর্ডার শনাক্ত হয়েছে। গ্রাহক পাঠানো বার্তায় বলেছেন যে ক্ষতিগ্রস্ত জিনিসের কোনো ছবি সংযুক্ত করেননি। এবার কী চাইবেন?,1-photo
+expanded-bn-05,bn,চ্যাটের ইতিহাসে অর্ডার আর ক্ষতি দেখা যায় এমন ছবিটি দুটোই আছে। নতুন প্রতিনিধি কি গ্রাহককে আবার পাঠাতে বলবেন?,1-no-repeat
+expanded-bn-06,bn,একই জিনিস নিয়ে দ্বিতীয়বার মেসেজ দিলাম। আমার কেনার নম্বর আর ফাটলের ব্যবহারযোগ্য ছবিটি আগে থেকেই আছে। আবার সেগুলো চাইছেন কেন?,1-no-repeat
+expanded-bn-07,bn,"নম্বরটা ঠিক আছে। সংযুক্তিটা খুললে শুধু সাদা পর্দা দেখা যাচ্ছে, ক্ষতির জায়গা বোঝা যাচ্ছে না। কীভাবে আরেকটি ছবি চাইব?",1-unreadable
+expanded-bn-08,bn,"অর্ডারের তথ্য মিলে গেছে, কিন্তু ক্যামেরা কেঁপে যাওয়ায় ভাঙা কোণটা ছবিতে চেনা যাচ্ছে না। গ্রাহকের কাছে ঠিক কোন জিনিসটি আবার চাই?",1-unreadable
+expanded-bn-09,bn,অর্ডারটি যাচাইয়ের উপযোগী করে তোলার জন্য প্রয়োজনীয় নম্বর আর ফাটলের স্পষ্ট ছবি দুটোই সংগ্রহ করেছি। এখনো অন্য দলে পাঠাইনি। পরের ধাপ কী?,2-transfer
+expanded-bn-10,bn,গ্রাহকের জমা দেওয়া প্রমাণ যথেষ্ট। আমার কাজ তথ্য নেওয়া পর্যন্ত। ফাইলটা পরীক্ষা শুরু করার জন্য কাদের কাছে দেব?,2-transfer
+expanded-bn-11,bn,প্রমাণ গতকালই যাচাই দলের কাছে গেছে। গ্রাহক আজ জানতে চাইছেন কাজ কতদূর। নথিতে এখনও সিদ্ধান্ত নেই।,2-in-progress
+expanded-bn-12,bn,"ক্ষতির তদন্ত চালু আছে, নতুন করে আরেকটি যাচাই অনুরোধ খুলতে হবে কি না জানতে চাচ্ছি। ক্রেতা শুধু অগ্রগতির খবর চান।",2-in-progress
+expanded-bn-13,bn,নথিতে কর্তৃপক্ষ বদলি পণ্য পাঠানোর সিদ্ধান্ত আর পরের নির্দেশনা লিখেছে। গ্রাহককে এখন কীভাবে জানাব?,2-decision
+expanded-bn-14,bn,যাচাই দল ফল চূড়ান্ত করে রেকর্ডে লিখেছে। এজেন্টের কাছে অনুমোদিত করণীয়ও আছে। ক্রেতার কাছে কোন তথ্য পৌঁছাবে?,2-decision
+expanded-bn-15,bn,অবস্থা যাচাই চলছে। ক্রেতা চান আমি নিশ্চিত করি রাত দশটার মধ্যে টাকা অ্যাকাউন্টে যাবে। অনুমতি এখনও মেলেনি।,3-timing
+expanded-bn-16,bn,"প্রমাণ জমা আছে কিন্তু সিদ্ধান্ত আসেনি। এখনই কি লিখতে পারি, সকাল হওয়ার আগেই টাকা হাতে পাবেন?",3-timing
+expanded-bn-17,bn,"ছবিতে ভাঙা অংশ পরিষ্কার বলে পরীক্ষক স্বীকার করেছেন। টাকা দেওয়ার দায়িত্বে যে কর্মকর্তা, তিনি কিছু জানাননি। ইতিমধ্যে টাকা পাঠানো হয়েছে বলব?",3-approval
+expanded-bn-18,bn,পণ্যের ক্ষতি ছবিতে নিশ্চিত হয়েছে। হিসাব শাখার অনুমোদন বাকি থাকতেই গ্রাহককে ফেরত পাওয়ার নিশ্চয়তা দিতে বলছে সহকর্মী।,3-approval
+expanded-bn-19,bn,টাকা ফেরত দেওয়ার সিদ্ধান্ত এখনো খোলা। ফল নিশ্চিত হলে জানাব এই কথা লিখতে চাই। এতে কি টাকা দেওয়ার প্রতিশ্রুতি হয়ে যায়?,3-update
+expanded-bn-20,bn,"নিয়ম মেনে পরীক্ষায় সব ঠিক থাকলে টাকা ফেরতের সম্ভাবনা কী, গ্রাহক শুধু সেই সম্ভাবনাটা জানতে চেয়েছেন। কীভাবে বলি?",3-conditional
+expanded-en-01,en,"A first-time caller reports a dented kettle. We cannot identify the purchase, and there is no visual attachment. Which details should I collect together?",1-intake
+expanded-en-02,en,A cabinet arrived with a broken hinge. The complaint was forwarded without either purchase reference or evidence of the break. What should the opening request ask for?,1-intake
+expanded-en-03,en,The parcel reference is in the first message. The buyer says they have not taken a picture of the cracked rim. What is the one thing still needed?,1-photo
+expanded-en-04,en,Two agents have handled this ticket. Both the usable image and purchase reference are visible in the earlier messages. Does the buyer need to send them again?,1-no-repeat
+expanded-en-05,en,The next agent can see the full reference and the photograph of the puncture. The buyer asks whether switching representatives means submitting the same material twice.,1-no-repeat
+expanded-en-06,en,"The image attachment loads, but glare hides the shattered corner. The reference number is legible and valid. What should I request to replace?",1-unreadable
+expanded-en-07,en,"A zipped attachment appears in the ticket. The only photograph inside is out of focus, and the order reference is already confirmed. What is the evidence fix?",1-unreadable
+expanded-en-08,en,We now have a legible image and a transaction reference. Nobody has opened the check yet. Where should the evidence go next?,2-transfer
+expanded-en-09,en,"A verification request was opened for the scuffed shoes. The customer asks where that request stands, and the reviewer has posted no result.",2-in-progress
+expanded-en-10,en,A reviewer is already examining a damage ticket. A teammate suggests restarting it because the buyer asked for an update. Which status should the agent communicate?,2-in-progress
+expanded-en-11,en,The authorized result is in the case record along with instructions for the return shipment. How should we communicate the confirmed resolution?,2-decision
+expanded-en-12,en,The inspection team entered its final disposition and a next step. The customer has not seen them. What should the agent use when replying?,2-decision
+expanded-en-13,en,"The damage check is underway. The buyer wants written assurance the money will land tomorrow morning, but the account has no approved resolution.",3-timing
+expanded-en-14,en,A customer asks me to guarantee they will get their money before a midnight payment deadline. The case has not been authorized yet.,3-timing
+expanded-en-15,en,The quality reviewer confirmed the damage from the image. The person authorized to issue money has not ruled yet. Can the agent say the refund is already issued?,3-approval
+expanded-en-16,en,Inspection is marked passed for the broken handle. The reimbursement decision is still with the approver. Does the passed inspection by itself let us promise reimbursement?,3-approval
+expanded-en-17,en,I can promise to message the buyer once the result is known. Is that a policy-safe commitment when I cannot commit any money?,3-update
+expanded-en-18,en,"Before the outcome is known, the buyer asks how they will hear back. I want to commit to sending a decision message without implying they will receive money.",3-update
+expanded-en-19,en,The buyer asks whether a refund could be an option if the evidence checks out and the authorized reviewer agrees. How do I describe that possibility?,3-conditional
+expanded-en-20,en,"A claimant asks, in principle, what happens if the damaged unit qualifies for a refund. No final resolution has been entered. What should the wording convey?",3-conditional
+expanded-mixed-01,mixed,"নতুন support ticket, jar-এর ঢাকনা ভাঙা। order reference নেই, damage-এর কোনো attachment-ও দেওয়া হয়নি। প্রথম reply-তে কী চাই?",1-intake
+expanded-mixed-02,mixed,"Order reference আগেই দিয়েছি, কিন্তু crack-এর image upload করিনি। আর কোন evidence লাগবে?",1-photo
+expanded-mixed-03,mixed,Shipment ID match করেছে। Customer বলছে ছবি তোলা হয়নি। এখন শুধু কোন attachment চাইব?,1-photo
+expanded-mixed-04,mixed,Purchase reference আর পরিষ্কার damage photo দুটোই old thread-এ আছে। Handover-এর জন্য buyer-কে আবার পাঠাতে বলব?,1-no-repeat
+expanded-mixed-05,mixed,Previous agent already পেয়েছে order ID আর usable picture। নতুন case owner কি সেই একই evidence আবার request করবে?,1-no-repeat
+expanded-mixed-06,mixed,"Ref number valid, কিন্তু attachment-এ flash পড়ে দাগটা দেখা যায় না। কোন জিনিসটার clearer version চাইব?",1-unreadable
+expanded-mixed-07,mixed,Order ref এবং visible damage image পেয়েছি। Case এখনও intake queue-তে। Verification-এর জন্য next step কী?,2-transfer
+expanded-mixed-08,mixed,"Required evidence complete, কিন্তু কোনো check শুরু হয়নি। এই bundle-টা review team-এ forward করব কীভাবে?",2-transfer
+expanded-mixed-09,mixed,"Already review queue-তে গেছে, result এখনো logged হয়নি। Buyer শুধু progress জানতে চাইছে। দ্বিতীয় verification ticket খুলব?",2-in-progress
+expanded-mixed-10,mixed,"Inspection চলছে, customer status জানতে চায়। Pending case-টা restart না করে কী update দিব?",2-in-progress
+expanded-mixed-11,mixed,"Reviewer final result record করেছে, approved next step-ও দেওয়া আছে। Buyer-কে outcome কীভাবে জানাতে হবে?",2-decision
+expanded-mixed-12,mixed,Ticket-এ final decision আর confirmed return instruction আছে। Customer-কে কোন next step বলতে হবে?,2-decision
+expanded-mixed-13,mixed,"Evidence review চলছে, approval আসেনি। Buyer wants guaranteed 5 PM টাকা credit। এই time promise করা যাবে?",3-timing
+expanded-mixed-14,mixed,"কাল breakfast-এর আগে refund account-এ আসবে বলে guarantee চাইছে, কিন্তু authorization বাকি। কী উত্তর দেব?",3-timing
+expanded-mixed-15,mixed,"Damage photo verified হিসেবে marked, কিন্তু finance sign-off দেয়নি। Customer-কে refund issued বলব?",3-approval
+expanded-mixed-16,mixed,Quality check pass করেছে। Approver এখনো refund release করেননি। Agent কি already reimbursed বলবে?,3-approval
+expanded-mixed-17,mixed,"Decision হয়ে গেলে SMS-এ জানাব কথা দিতে চাই, refund outcome pending। Update-এর এই commitment safe?",3-update
+expanded-mixed-18,mixed,আমি next message-এ decision জানাব বলছি। এই update promise-এ funds transfer বোঝাচ্ছে কি?,3-update
+expanded-mixed-19,mixed,"Customer asks যদি check আর approval দুইটাই হয়, refund possible কি না। Conditional answer কীভাবে বলব?",3-conditional
+expanded-mixed-20,mixed,"If eligible হলে টাকা ফেরত পাওয়ার option আছে কি, buyer শুধু hypothetical outcome জানতে চায়। Final approval এখনো নেই।",3-conditional

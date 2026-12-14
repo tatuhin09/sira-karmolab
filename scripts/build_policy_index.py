@@ -82,6 +82,26 @@ def case_text(case):
     return "\n".join(case["message"][lang] for lang in ("en", "bn"))
 
 
+def query_batch(fixture, vectors, *, verify):
+    with fixture.open(encoding="utf-8", newline="") as file:
+        rows = list(csv.DictReader(file))
+    queries = {row["id"]: row["query"] for row in rows}
+    if not queries or len(queries) != len(rows):
+        raise ValueError("Missing or duplicate query IDs")
+    hashes = {name: hashlib.sha256(query.encode()).hexdigest() for name, query in queries.items()}
+    if verify:
+        existing = json.loads(vectors.read_text())
+        if existing["query_sha256"] != hashes or set(existing["vectors"]) != set(queries):
+            raise ValueError("Expanded vectors do not match the frozen query fixture")
+    else:
+        key = os.environ.get("GEMINI_API_KEY")
+        if not key:
+            raise ValueError("Load GEMINI_API_KEY into the process environment")
+        packed = embed(queries, "RETRIEVAL_QUERY", key)
+        vectors.write_text(json.dumps({"query_sha256": hashes, "vectors": packed}, indent=2) + "\n")
+    print(f"{len(queries)} expanded evaluation queries")
+
+
 def manifest(chunks, documents, cases):
     return {"version": VERSION, "embedding_model": MODEL, "dimensions": DIMENSIONS,
             "chunks": chunks, "document_vectors": documents, "case_vectors": cases,
@@ -92,7 +112,15 @@ def manifest(chunks, documents, cases):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true", help="Verify checked-in artifacts without calling Gemini")
+    parser.add_argument("--expanded", action="store_true", help="Build or verify the expanded evaluation query vectors only")
     args = parser.parse_args()
+    if args.expanded:
+        try:
+            query_batch(ROOT / "evaluation" / "expanded_retrieval_cases.csv",
+                        ROOT / "evaluation" / "expanded_retrieval_vectors.json", verify=args.verify)
+        except HTTPError as error:
+            parser.exit(1, f"Gemini embeddings HTTP {error.code}\n")
+        return
     chunks = read_playbooks()
     with (ROOT / "evaluation" / "retrieval_cases.csv").open(newline="") as file:
         evaluation = {row["id"]: row["query"] for row in csv.DictReader(file)}

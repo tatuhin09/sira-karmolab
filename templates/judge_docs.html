@@ -62,6 +62,44 @@
   <p>{{ study.measurement }}</p>
   <p><a href="{{ study.protocol_url }}">Read the trainer protocol</a> · <a href="/#practice">Try policy-linked practice</a></p>
  </section>
+ <section id="technical-execution">
+  {% set technical = digest.technical_execution %}
+  {% set expanded = technical.expanded_retrieval %}
+  {% set azure = technical.azure_reliability %}
+  {% set methods = [('keyword', 'BM25'), ('dense', 'Dense'), ('hybrid', 'Hybrid')] %}
+  <h2>Technical Execution</h2>
+  <h3>Expanded retrieval benchmark · {{ expanded.dataset }}</h3>
+  <p>{{ expanded.questions }} new policy-labelled fictional queries cover all {{ digest.retrieval.source_chunks }} policy sections. The test compares query-only ranking on the same frozen index. The deployed practice app also prioritizes guidance for the selected case and can use words from the trainee reply.</p>
+  <table class="benchmark">
+   <caption>Retrieval results for all {{ expanded.questions }} queries</caption>
+   <thead><tr><th scope="col">Method</th><th scope="col">Hit@2</th><th scope="col">MRR</th></tr></thead>
+   <tbody>{% for method, label in methods %}{% set row = expanded.metrics[method] %}
+    <tr><th scope="row">{{ label }}</th><td>{{ row.hits_at_2 }}/{{ expanded.questions }}</td><td>{{ "%.3f"|format(row.mrr) }}</td></tr>
+   {% endfor %}</tbody>
+  </table>
+  <table class="benchmark">
+   <caption>Hit@2 and MRR by language</caption>
+   <thead><tr><th scope="col">Language</th>{% for _, label in methods %}<th scope="col">{{ label }}</th>{% endfor %}</tr></thead>
+   <tbody>{% for key, lang in [('bn', 'Bangla'), ('en', 'English'), ('mixed', 'Mixed')] %}
+    <tr><th scope="row">{{ lang }}</th>{% for method, _ in methods %}{% set row = expanded.per_language[key][method] %}
+     <td>{{ row.hits_at_2 }}/{{ expanded.language_counts[key] }} · {{ "%.3f"|format(row.mrr) }}</td>
+    {% endfor %}</tr>
+   {% endfor %}</tbody>
+  </table>
+  <p>Hit@2 is the count of queries that found the labelled section in the first two results. MRR is mean reciprocal rank. Labels were frozen before embedding and scoring.</p>
+  <p><a href="/docs/retrieval">Open the Retrieval Explorer</a> · <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/RETRIEVAL.md#expanded-retrieval-benchmark">Reproduce the expanded benchmark</a></p>
+  <h3>Live Azure reliability check · {{ azure.dataset }}</h3>
+  <p><time datetime="{{ azure.completed_at_utc }}">{{ azure.completed_at_utc[:10] }}</time> · {{ azure.requests }} valid public assessment requests, with {{ azure.language_counts.bn }} Bangla, {{ azure.language_counts.en }} English and {{ azure.language_counts.mixed }} mixed replies.</p>
+  <div class="cards">
+   <article class="card"><h4>Gemini success rate</h4><p><strong>{{ "%.1f"|format(azure.gemini_success_rate * 100) }}%</strong> · {{ azure.accepted_gemini }}/{{ azure.requests }} accepted model-backed responses</p></article>
+   <article class="card"><h4>p95 end-to-end latency</h4><p><strong>{{ "%.3f"|format(azure.p95_end_to_end_ms / 1000) }} seconds</strong> · nearest rank over all valid requests</p></article>
+   <article class="card"><h4>Local fallback rate</h4><p><strong>{{ "%.1f"|format(azure.fallback_rate * 100) }}%</strong> · {{ azure.local_fallback }}/{{ azure.requests }} rule-based fallback responses</p></article>
+  </div>
+  <p>{{ azure.http_200 }}/{{ azure.requests }} valid requests returned HTTP 200. Verified {{ azure.server_verification.stored_assessments_matched }} responses against the assessments persisted on Azure. Success requires an accepted Gemini result. Fallback means the app served local rules after attempting the model path.</p>
+  <p>{{ azure.sampling }}</p>
+  <p>{{ azure.scope }}</p>
+  <p><a href="/docs/judging.json">Inspect query rankings and per-request results in JSON</a> · <a href="https://github.com/tatuhin09/sira-karmolab/commit/{{ azure.tested_commit }}">View the tested public app source</a></p>
+ </section>
  <section id="links">
   <h2>Open the supporting material</h2>
   <ul>{% for entry in digest.links %}<li><a href="{{ entry.url }}">{{ entry.label }}</a> · {{ entry.access }}</li>{% endfor %}</ul>

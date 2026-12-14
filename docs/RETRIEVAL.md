@@ -22,6 +22,17 @@ Hit@2 was 7/12 for BM25, 9/12 for dense search and 8/12 for hybrid search. MRR w
 
 To update the corpus or fixtures, set `GEMINI_API_KEY` privately in the process environment and run `python3 scripts/build_policy_index.py` followed by `python3 -m evaluation.run_retrieval --write-report`. The builder writes the public and pilot index copies together. Any edit to the fixed bilingual case text needs a rebuilt index. A GitHub Actions gate checks that both copies and the report match the source.
 
+## Expanded retrieval benchmark
+
+The [expanded fixture](../evaluation/expanded_retrieval_cases.csv) contains 60 policy-labelled fictional queries, with 20 Bangla, 20 English and 20 mixed-language queries. The labels were frozen before embedding. The new [report](../expanded_retrieval_evaluation.json) preserves every expected source and rank, the fixture digest and results per language. Ranking uses the same contextual index and scores queries without case priority or learner-reply terms. The original 12-query fixture is still reproducible.
+
+```sh
+python3 scripts/build_policy_index.py --expanded --verify
+python3 -m evaluation.run_retrieval --expanded --check-report
+```
+
+To regenerate only the expanded query vectors, set `GEMINI_API_KEY` privately and run `python3 scripts/build_policy_index.py --expanded` followed by `python3 -m evaluation.run_retrieval --expanded --write-report`. This leaves the deployed index and its case vectors in place. The [public judging page](https://sira-karmolab-tatuhin09.azurewebsites.net/docs/judging#technical-execution) publishes the comparison alongside the Azure reliability check.
+
 ## MCP
 
 The [Streamable HTTP endpoint](https://sira-karmolab-tatuhin09.azurewebsites.net/mcp) supports read-only JSON-RPC tool calls. It follows the public dossier publishing window and serves 405 to requests for a separate event stream. The tools are `list_cases`, `retrieve_policy` and `retrieval_evaluation`. Their scope is fictional public case and retrieval material. The endpoint has no access to trainer records, session history, writes or model generation.
