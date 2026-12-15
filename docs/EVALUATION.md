@@ -4,7 +4,7 @@ This document records the original public-demo checks. The final-round pilot res
 
 ## Final-round retrieval release
 
-The public suite contains 20 tests and the pilot suite contains 21 tests. They check that each case prioritizes its designated guidance across Bangla, English and mixed inputs, rank a bounded subset, and inspect the payload built for Gemini. They also cover publication authentication, scheduling, draft isolation, live counters and concurrent edit conflicts. Browser syntax checks include both public scripts and the pilot guide.
+On 15 December 2026, 33 public tests and 33 pilot tests passed against the release build. They check that each case prioritizes its designated guidance across Bangla, English and mixed inputs, rank a bounded subset, and inspect the payload built for Gemini. They also cover publication authentication, scheduling, draft isolation, live counters and concurrent edit conflicts. Browser syntax checks include both public scripts and the pilot guide.
 
 After adding evening commitments to the existing negation-aware rule, the same [36 fictional replies](../pilot/evaluation/refund_cases.tsv) matched all expected issue sets. This is a regression check on examples used to diagnose the misses. It does not estimate accuracy on unseen learner submissions.
 
@@ -62,12 +62,39 @@ There is no independently labelled Bangla test set, real learner pilot, measured
 
 Recruit consenting learners and trainers, agree on an actual organization's policy, and prepare independently labelled cases. Measure policy-compliant response rate, repeated errors on changed cases, and trainer review time. Include negation, already-provided evidence, missing information, ambiguous approval, and attempted instruction injection. Report denominators, failures and fallback frequency alongside any gains. Keep planned results separate from measured results.
 
-After adding the hosted entry point, all 14 offline tests passed locally with ResourceWarning checks enabled. No additional live Gemini experiments are part of this offline suite.
+All routine CI tests use fixtures or local services. They do not consume the public Gemini quota.
 
 ## Paired language check on 15 December 2026
 
 [Recorded Azure requests](../judge_language_pairs.json) cover three fictional pairs. Each pair changed only the salutation. Each reply promised a refund tomorrow before approval. Five requests produced accepted Gemini responses with a grounded clause 3 quote. The old fallback missed the promise when the last request timed out. Only the English and Bangla pairs have two model outputs. Do not count the mixed pair as model disagreement or successful parity.
 
-The updated local rules cover additional time words, explicit guarantees and negations. Run python -m evaluation.check_fallback from the repository root. This separate fixture has six positive or negative examples per language with two salutations each, covering 36 local classifications. It is a regression test on authored inputs. The earlier 36-case pilot issue-set fixture uses different labels and examples. Neither measures trainee progress or population fairness. Review false positives, dialects, transliteration and new trainer-labelled cases before broader use.
+The updated local rules cover additional time words, explicit guarantees and negations. Run `python -m evaluation.check_fallback` from the repository root. This separate fixture has six positive or negative examples per language with two salutations each, covering 36 local classifications. It is a regression test on authored inputs. The earlier 36-case pilot issue-set fixture uses different labels and examples. Neither measures trainee progress or population fairness. Review false positives, dialects, transliteration and new trainer-labelled cases before broader use.
 
-An optional live run with the module scripts.check_language_pairs requires --live, --output NEW_FILE and --deployed-commit SHA. It uses the public deployment's existing quota. CI never runs this command.
+An optional live run with the module `scripts.check_language_pairs` requires `--live`, `--output NEW_FILE` and `--deployed-commit SHA`. It uses the public deployment's existing quota. CI never runs this command.
+
+## Release verification on 15 December 2026
+
+The [deployed source](https://github.com/tatuhin09/sira-karmolab/commit/05201132b9e2b5ed64db65e8c848d1164a3007ff) passed [GitHub Actions](https://github.com/tatuhin09/sira-karmolab/actions/runs/49564350417). The comparisons below are team-run engineering checks with fictional inputs.
+
+### Retest of the missed promise
+
+We repeated the single mixed-language case after updating the fallback. The public Azure endpoint returned HTTP 200 after 15,659 ms. Gemini timed out again. The local fallback now identified the quoted promise. This result is separate from the six earlier requests and does not raise the Gemini success rate.
+
+| Field | Observed value |
+| --- | --- |
+| Input | `Madam, আগামীকাল refund পাবেন।` |
+| Review mode and reason | `fallback` · `provider_timeout` |
+| Finding | `promise` · clause `3` |
+| Exact quote | `Madam, আগামীকাল refund পাবেন` |
+
+### Practice privacy and session controls
+
+Three fictional inputs containing an email address, a labelled numeric PIN or a Bangla phone-like number each returned HTTP 422 (`personal_data`). History stayed empty. The server rejected a clear request without confirmation. After the single mixed-language test, confirmed deletion removed the one reply in that test session. Reading history again returned no attempts. This checks specific patterns and session storage only. Provider logs and backups have separate lifecycles.
+
+### Serving and access checks
+
+The Azure package comparison matched the expected hashes for 30 public application files, two showcase assets and 28 pilot application files. The hosted MCP client check exercised all three read-only tools. The public prompt, schema and judging JSON matched the release. The local pilot package ran under Gunicorn with the deployment command, temporary fictional accounts and a fresh database. The trainer opened Verification study and the learner opened My tests. The learner received HTTP 403 when requesting the trainer study.
+
+During this release the pilot initially failed to start. Repeated worker stops temporarily exhausted its free App Service quota. The [deployment guide](../pilot/deployment/README.md) records the startup command for the current archive layout. A successful ZIP upload alone does not prove readiness. Verify the health endpoint and workspace landing page. The public demo is a separate App Service.
+
+After the pilot quota reset, the workspace health check, sign-in page, stylesheet and guide returned HTTP 200. The page showed the 14-day trial and the fictional-data notice. An anonymous request to `/verification` returned HTTP 401 as expected. The post-release role checks above used local accounts. The earlier dated Azure rehearsals remain separate.

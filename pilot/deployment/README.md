@@ -14,8 +14,12 @@ private persistent storage. Use the following startup command with this
 archive layout.
 
 ```sh
-sh -c 'PYTHONPATH="deployment${PYTHONPATH:+:$PYTHONPATH}" sh deployment/start-azure-preview.sh'
+env PYTHONPATH=deployment:$PYTHONPATH sh deployment/start-azure-preview.sh
 ```
+
+Paste the command as a single line into App Service. If using Azure CLI, pass the whole line in single quotes to `--startup-file` so the remote shell expands `$PYTHONPATH`. The archive keeps the startup script and preview module in `deployment/`. A root-level script path will fail, and a nested quoted `sh -c` can be parsed incorrectly by Oryx.
+
+After deployment, require both an HTTP 200 with `{"status":"ok"}` from `/healthz` and a working workspace page at `/`. If the app fails to start, check Startup Logs, the command and the App Service plan limits before restarting. Repeated worker exits can temporarily disable the free workspace. A successful package upload does not guarantee a running app.
 
 The workspace keeps fictional demo state in `/home/karmolab-pilot` by
 default. This deployment runs one worker and uses a rollback journal on

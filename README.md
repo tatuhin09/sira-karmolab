@@ -20,6 +20,7 @@ All support cases are fictional. The following checks measure software behavior.
 | 14 December, nine valid Azure requests | Gemini returned nine accepted responses. The client p95 was 6.974 s. | [Run and exclusions](azure_reliability_evaluation.json) |
 | 15 December, six honorific variants | Five grounded Gemini responses. The old fallback missed a promise during one provider timeout. The mixed-language pair is inconclusive. | [Per-request evidence](judge_language_pairs.json) |
 | Corrected local fallback | All 36 prepared promise labels matched across 18 pairs. This is a regression check on authored examples. | [Reproduce](evaluation/check_fallback.py) |
+| 15 December, separate Azure retest | The mixed reply timed out again. The corrected local fallback quoted the promise under clause 3. Three fictional privacy probes returned HTTP 422. | [Release checks](docs/EVALUATION.md#release-verification-on-15-december-2026) |
 | Public read load | Two 20-virtual-user runs had zero errors across 320 requests. Concurrent Gemini capacity is unknown. | [Stage data](judge_scalability_nrb.json) |
 
 ## Try it
