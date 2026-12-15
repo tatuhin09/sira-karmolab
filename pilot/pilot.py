@@ -5,6 +5,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from threading import Lock
 import click
+from review_rules import private_text
 from flask import Flask, abort, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 from assessment import CASES, POLICY, assess
@@ -172,6 +173,8 @@ def create_pilot(db_path, secret_key, *, secure=True, enable_ai=False, enable_bi
         v = request.form.get(key, "").strip()
         if not v or len(v) > limit:
             abort(400)
+        if key in {"body", "feedback", "name"} and private_text(v):
+            abort(422, "Remove contact details, long numbers or codes. Use fictional data. ব্যক্তিগত তথ্য বা গোপন কোড সরিয়ে আবার চেষ্টা করুন।")
         return v
 
     def trainer_cohort(cid, uid):

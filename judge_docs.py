@@ -12,7 +12,7 @@ from flask import Response, abort, jsonify, render_template, request
 
 from ai_review import RESPONSE_SCHEMA, SYSTEM_PROMPT
 from assessment import CASES, POLICY
-from judge_evidence import evidence_digest
+from judge_evidence import TEAM, TECHNICAL_EXECUTION, evidence_digest
 from policy_context import CORPUS_HASH, CORPUS_VERSION, DIMENSIONS, EMBEDDING_MODEL, GUIDANCE, METHODS, retrieve
 from policy_mcp import attach_mcp
 
@@ -20,6 +20,7 @@ EVALUATION = json.loads(Path(__file__).with_name("retrieval_evaluation.json").re
 if EVALUATION["corpus_sha256"] != CORPUS_HASH:
     raise ValueError("Rebuild evaluation report for the current policy index")
 
+DEFAULT_FLOW = ["Browser", "Flask API", "Policy retrieval and Gemini", "SQLite"]
 DEFAULT_SECTIONS = {
     "Problem": "New support agents need to practise policy decisions before handling real complaints. Generic roleplay rarely shows which sentence broke the store policy, and individual feedback takes trainer time.",
     "Solution": "Bangla and English damaged-delivery practice turns a trainee reply into provisional clause-linked observations, a revision and a related case. Trainers review exact versions and record the final decision.",
@@ -37,8 +38,10 @@ DEFAULT_SECTIONS = {
     "Performance and scalability": "The hosted demos use single-instance SQLite. Each review bounds input, retrieval, output, timeout and attempted calls per UTC day. Benchmark p95 latency and model cost per accepted review before moving cohorts to managed relational storage and background jobs.",
     "Security and data": "The pilot uses authenticated roles, cohort and assignment checks, CSRF controls and secure cookies. Gemini receives the fictional case, policy context and current text. Credentials and billing records stay on the server. Live business data requires policy-owner approval, retention rules and provider review.",
     "Analytics": "The public counters below come from the demo database and may include tests, synthetic replies and retries through separate attempts. They measure demo activity only. A partner pilot should track exact issue matches, time to review, completion and improvement on unseen cases.",
-    "Changelog": "Final round: added hybrid policy retrieval, a public MCP evidence server, visible context, live documentation, and an editable publication schedule. The previous round added bilingual onboarding, versioned trainer review and the invoice-based trial.",
+    "Changelog": "15 December 2026. Added a language and form-of-address check, stronger refund cues, contact screening and browser-session deletion. The earlier release added hybrid retrieval, a public MCP evidence server and trainer verification.",
 }
+
+LEGACY_CHANGELOGS = ('Final round: added lexical policy retrieval, visible context, live documentation, and an editable publication schedule. The previous round added bilingual onboarding, versioned trainer review and the invoice-based trial.', 'Final round: added hybrid policy retrieval, a public MCP evidence server, visible context, live documentation, and an editable publication schedule. The previous round added bilingual onboarding, versioned trainer review and the invoice-based trial.')
 
 APIS = (
     ("GET", "/healthz", "Readiness, without making a model call"),
@@ -46,17 +49,13 @@ APIS = (
     ("POST", "/api/assess", "Review a fictional reply under a browser session"),
     ("POST", "/api/revision", "Save a revision in the same session"),
     ("POST", "/api/review", "Save a public-demo review in the same session"),
+    ("POST", "/api/history/clear", "Delete only this browser session’s practice after confirmation"),
     ("GET", "/api/history", "Read attempts for the current browser session"),
     ("GET", "/docs/judging.json", "Machine-readable rubric evidence and recorded live output"),
     ("GET", "/docs/prompts", "Active Gemini prompt and structured output"),
     ("GET", "/docs/retrieval", "Inspect rankings, sources and the benchmark"),
     ("POST", "/mcp", "Read-only Model Context Protocol over Streamable HTTP"),
     ("GET", "/docs/status.json", "Public demo aggregate counters, policy version and runtime capabilities"),
-)
-TEAM = (
-    ("TA", "Toufik Aziz Tuhin", "Team Leader"),
-    ("SA", "Sadia Afrin", "Developer"),
-    ("EE", "Eyamin Emon", "Developer"),
 )
 STACK = "HTML, CSS and JavaScript · Flask and Jinja · SQLite · Google Gemini API · Azure App Service"
 
@@ -70,7 +69,14 @@ def attach_docs(app, store):
         db.execute("INSERT OR IGNORE INTO docs VALUES (1, ?)", (json.dumps(default),))
 
     def load(db):
-        return json.loads(db.execute("SELECT state FROM docs WHERE id=1").fetchone()[0])
+        settings = json.loads(db.execute("SELECT state FROM docs WHERE id=1").fetchone()[0])
+        # Refresh only unchanged release defaults from earlier deployments.
+        for section in ("published", "draft"):
+            if settings[section].get("Changelog") in LEGACY_CHANGELOGS:
+                settings[section]["Changelog"] = DEFAULT_SECTIONS["Changelog"]
+        settings.setdefault("flow", DEFAULT_FLOW)
+        settings.setdefault("draft_flow", settings["flow"])
+        return settings
 
     def time_value(value):
         return datetime.strptime(value, "%Y-%m-%dT%H:%M").replace(tzinfo=timezone.utc) if value else None
@@ -97,6 +103,7 @@ def attach_docs(app, store):
             "corpus_version": CORPUS_VERSION, "corpus_sha256": CORPUS_HASH,
             "embedding_model": EMBEDDING_MODEL, "embedding_dimensions": DIMENSIONS,
             "retrieval_evaluated_queries": EVALUATION["questions"],
+            "expanded_retrieval_queries": TECHNICAL_EXECUTION["expanded_retrieval"]["questions"],
             "gemini_configured": os.getenv("KARMOLAB_AI_ENABLED") == "1",
             "public_demo_attempts": counts[0], "public_demo_revisions": counts[1], "public_demo_reviews": counts[2],
         }
@@ -112,7 +119,7 @@ def attach_docs(app, store):
     def judge_docs():
         settings = state()
         require_public(settings)
-        return render_template("judge_docs.html", sections=settings["published"], team=TEAM,
+        return render_template("judge_docs.html", sections=settings["published"], flow=settings["flow"], team=TEAM,
                                apis=APIS, live=live_status(), stack=STACK, version=settings["version"])
 
     @app.get("/docs/status.json")
@@ -196,6 +203,11 @@ def attach_docs(app, store):
                 if first and last and first >= last:
                     raise ValueError
             else:
+                flow = payload.get("flow")
+                if flow is not None and (not isinstance(flow, list) or len(flow) != 4 or any(
+                    not isinstance(label, str) or not 1 <= len(label.strip()) <= 42 for label in flow
+                )):
+                    raise ValueError
                 draft = payload["sections"]
                 if not isinstance(draft, dict) or draft.keys() != DEFAULT_SECTIONS.keys():
                     raise ValueError
@@ -212,8 +224,11 @@ def attach_docs(app, store):
             if action == "visibility":
                 settings.update(enabled=enabled, start=start, end=end)
             else:
+                if flow is not None:
+                    settings["draft_flow"] = [label.strip() for label in flow]
                 settings["draft"] = draft
                 if action == "publish":
+                    settings["flow"] = settings["draft_flow"]
                     settings["published"] = draft
             settings["version"] += 1
             db.execute("UPDATE docs SET state=? WHERE id=1", (json.dumps(settings),))

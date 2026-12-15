@@ -1,5 +1,6 @@
 """WSGI entry point for a single-instance HTTPS training demo."""
 import json
+from review_rules import private_text
 import os
 import secrets
 import threading
@@ -74,6 +75,7 @@ def create_app(data_path=None, public_host=None):
     def history():
         return jsonify(attempts=store.history(session_id()))
 
+    @app.post('/api/history/clear')
     @app.post('/api/assess')
     @app.post('/api/revision')
     @app.post('/api/review')
@@ -82,6 +84,16 @@ def create_app(data_path=None, public_host=None):
             payload = request.get_json()
             if not isinstance(payload, dict):
                 raise ValueError('invalid_body')
+            if request.path == "/api/history/clear":
+                if payload.get("confirm") is not True:
+                    raise ValueError("confirmation_required")
+                with lock:
+                    count = store.clear(session_id())
+                return jsonify(cleared=count)
+            for key in ("answer", "revision", "note"):
+                value = payload.get(key)
+                if isinstance(value, str) and len(value.strip()) <= 1500 and private_text(value.strip()):
+                    return jsonify(error='personal_data'), 422
             identifier = str(UUID(payload.get('id', '')))
             session = session_id()
             if request.path == '/api/assess':

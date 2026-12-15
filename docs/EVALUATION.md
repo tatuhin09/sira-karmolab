@@ -63,3 +63,11 @@ There is no independently labelled Bangla test set, real learner pilot, measured
 Recruit consenting learners and trainers, agree on an actual organization's policy, and prepare independently labelled cases. Measure policy-compliant response rate, repeated errors on changed cases, and trainer review time. Include negation, already-provided evidence, missing information, ambiguous approval, and attempted instruction injection. Report denominators, failures and fallback frequency alongside any gains. Keep planned results separate from measured results.
 
 After adding the hosted entry point, all 14 offline tests passed locally with ResourceWarning checks enabled. No additional live Gemini experiments are part of this offline suite.
+
+## Paired language check on 15 December 2026
+
+[Recorded Azure requests](../judge_language_pairs.json) cover three fictional pairs. Each pair changed only the salutation. Each reply promised a refund tomorrow before approval. Five requests produced accepted Gemini responses with a grounded clause 3 quote. The old fallback missed the promise when the last request timed out. Only the English and Bangla pairs have two model outputs. Do not count the mixed pair as model disagreement or successful parity.
+
+The updated local rules cover additional time words, explicit guarantees and negations. Run python -m evaluation.check_fallback from the repository root. This separate fixture has six positive or negative examples per language with two salutations each, covering 36 local classifications. It is a regression test on authored inputs. The earlier 36-case pilot issue-set fixture uses different labels and examples. Neither measures trainee progress or population fairness. Review false positives, dialects, transliteration and new trainer-labelled cases before broader use.
+
+An optional live run with the module scripts.check_language_pairs requires --live, --output NEW_FILE and --deployed-commit SHA. It uses the public deployment's existing quota. CI never runs this command.

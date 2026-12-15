@@ -23,7 +23,7 @@ const copy = {
   rule2Title:'ধারা ২ · যাচাই',rule2Text:'নথি পেলে যাচাইয়ের জন্য পাঠান। সিদ্ধান্ত নিশ্চিত হলে ক্রেতাকে জানান।',
   rule3Title:'ধারা ৩ · প্রতিশ্রুতি',rule3Text:'যাচাই ও অনুমোদনের আগে টাকা ফেরত বা তার সময় নিশ্চিত করা যাবে না।',
   method:'ফলের সঙ্গে এআই বিশ্লেষণ বা স্থানীয় পর্যবেক্ষণ ব্যবহারের কথা দেখানো হয়। উদ্ধৃতি ও নীতির ধারা মিলিয়ে দেখুন। চূড়ান্ত মূল্যায়ন প্রশিক্ষকের।',
-  demoNotice:'প্রশিক্ষণ ডেমো: শুধু কাল্পনিক তথ্য লিখুন। এখানে প্রশিক্ষকের পর্যালোচনা প্রদর্শনী সুবিধা; পরিচয় যাচাইকৃত সনদ নয়।',
+  demoNotice:'শুধু কাল্পনিক তথ্য লিখুন। উত্তর Gemini-তে যেতে পারে। ‘আমার কাজ’ থেকে এই সেশনের উত্তর মুছতে পারবেন। ডেমো রিভিউ কোনো সনদ নয়।',
   footerBrand:'সিরা কর্মল্যাব · স্কিলব্রিজ',footerNote:'কাল্পনিক কেস ও নমুনা নীতি। এই ডেমোর সার্ভারে উত্তর সংরক্ষিত হয়। একই ব্রাউজার সেশনে ইতিহাস দেখুন।',
   answerLegend:'আপনি কী উত্তর দেবেন?',own:'নিজের ভাষায় লিখব',placeholder:'ক্রেতাকে কী জানাবেন, লিখুন…',submit:'মতামত দেখুন',finalSubmit:'উত্তর জমা দিন',
   required:'একটি উত্তর বাছুন অথবা নিজের উত্তর লিখুন।',feedbackTitle:'উত্তরটি মিলিয়ে দেখুন',revisionLabel:'এবার নিজের ভাষায় উত্তরটি সংশোধন করুন',
@@ -67,7 +67,7 @@ const copy = {
   rule2Title:'Clause 2 · Verification',rule2Text:'Send the documents for verification. Inform the customer when a decision is confirmed.',
   rule3Title:'Clause 3 · Commitments',rule3Text:'Do not confirm a refund or its timing before verification and approval.',
   method:'Each result identifies whether AI analysis or local observations were used. Review the quotes and policy clauses. A trainer makes the final assessment.',
-  demoNotice:'Training demo: use fictional data only. Trainer review is a demonstration control, not an authenticated certification.',
+  demoNotice:'Use fictional data only. Practice replies may go to Gemini. Delete saved work under My practice. Demo reviews are not certification.',
   footerBrand:'SIRA Karmolab · SkillBridge',footerNote:'Fictional cases and a sample policy. Responses are saved on this demo server. History is available in the same browser session.',
   answerLegend:'How would you respond?',own:'Write in my own words',placeholder:'Write your response to the customer…',submit:'See feedback',finalSubmit:'Submit response',
   required:'Choose a response or write your own.',feedbackTitle:'Review your response',revisionLabel:'Now revise the response in your own words',
@@ -104,6 +104,12 @@ let pendingSubmission = null;
 const attempts = [null, null];
 const exercise = document.querySelector('#exercise');
 const text = key => copy[language][key];
+
+function privacyHint() {
+ return language === 'bn'
+  ? 'ফোন, ইমেইল, লম্বা নম্বর বা গোপন কোড সরিয়ে আবার চেষ্টা করুন। শুধু কাল্পনিক তথ্য ব্যবহার করুন।'
+  : 'Remove email, phone, long numbers or private codes. Use fictional details only.';
+}
 
 function make(tag, className, content) {
  const element = document.createElement(tag);
@@ -195,6 +201,7 @@ function choose(index) {
     body: JSON.stringify({id:pendingSubmission.id, case_id:caseId, answer:responseText}),
     signal: AbortSignal.timeout(35000)
    });
+   if (response.status === 422) {error.textContent=privacyHint();return;}
    if (!response.ok) throw new Error('Assessment unavailable');
    const result = await response.json();
    answers[index] = answer;
@@ -243,6 +250,7 @@ function revise() {
     body:JSON.stringify({id:attempts[0].id,revision:revision.trim()}),
     signal:AbortSignal.timeout(20000)
    });
+   if(response.status===422) {error.textContent=privacyHint();return;}
    if(!response.ok) throw new Error('Save failed');
    step=2; advance();
   } catch {
@@ -282,6 +290,7 @@ function results() {
     body:JSON.stringify({id:attempts[1].id,note:trainerNote,verdict:verdict.value}),
     signal:AbortSignal.timeout(20000)
    });
+   if(response.status===422) {status.textContent=privacyHint();return;}
    if(!response.ok) throw new Error('Save failed');
    status.textContent=language==='bn'?'পর্যালোচনা সংরক্ষিত হয়েছে।':'Review saved.';
   } catch {status.textContent=language==='bn'?'সংরক্ষণ হয়নি। আবার চেষ্টা করুন।':'Not saved. Please retry.';}
@@ -468,6 +477,26 @@ async function loadHistory() {
   const {attempts:history}=await response.json();
   if(loadId !== historyLoad) return;
   if(!history.length) target.append(make('p','',language==='bn'?'প্রথম অনুশীলন শেষ হলে এখানে আপনার উত্তর দেখা যাবে।':'Your responses will appear here after your first practice.'));
+  if(history.length) {
+   const bn=language==='bn';
+   const clear=make('button','button secondary',bn?'এই সেশনের সব অনুশীলন মুছুন':'Delete all practice in this session');
+   clear.type='button';
+   const status=make('p','error','');
+   status.setAttribute('role','alert');
+   clear.onclick=async()=>{
+    if(submitting || !window.confirm(bn?'এই সেশনের সব উত্তর, সংশোধন ও মন্তব্য মুছে যাবে। এগুলো আর ফেরানো যাবে না।':'Permanently delete this session’s replies, revisions and notes from the demo?'))return;
+    clear.disabled=true;
+    try {
+     const r=await fetch('/api/history/clear',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirm:true}),signal:AbortSignal.timeout(15000)});
+     if(!r.ok)throw new Error('Unavailable');
+     location.reload();
+    } catch {
+     status.textContent=bn?'মুছে ফেলা নিশ্চিত করা যায়নি। আবার দেখুন।':'Could not confirm deletion. Refresh to check.';
+     clear.disabled=false;
+    }
+   };
+   target.append(clear,status);
+  }
   for(const attempt of history){
    const card=make('article','practice-card history-card');
    card.append(make('p','meta',attempt.created+' UTC · '+attempt.assessment.policy_version));

@@ -11,6 +11,7 @@
 {% macro study_link() %}<a href="{{ url_for('verification.trainer',cid=cid) }}">Study administration</a>{% endmacro %}
 <header><nav><a class="brand" href="{{ url_for('home') }}">SIRA Karmolab</a></nav></header>
 <main>
+<p class="muted">{{ 'কাল্পনিক অভিযোগ ব্যবহার করুন। ব্যক্তিগত তথ্য বা গোপন কোড দেবেন না।' if locale == 'bn' else 'Use fictional cases. Omit contact details and private codes.' }}</p>
 {% if kind == 'SIMULATED' or (study and study.data_kind == 'SIMULATED') %}
   <p class="status"><strong>SIMULATED</strong> · Synthetic study mode</p>
 {% endif %}

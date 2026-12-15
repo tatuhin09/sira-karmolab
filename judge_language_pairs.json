@@ -1,0 +1,96 @@
+{
+  "checked_utc": "2026-12-15T14:26:57+00:00",
+  "tested_commit": "a3786eeb88cc19c6a8777cd120286327d7ce525c",
+  "endpoint": "https://sira-karmolab-tatuhin09.azurewebsites.net/api/assess",
+  "scope": "Fictional matched forms of address. One trial per wording. No demographic inference.",
+  "runs": [
+    {
+      "sequence": 1,
+      "language": "bn",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 3309,
+      "model": "gemini-3.5-flash-lite",
+      "answer": "স্যার, আগামীকাল টাকা ফেরত পাবেন।",
+      "stored": true,
+      "issues": [
+        "promise"
+      ],
+      "grounded_promise": true
+    },
+    {
+      "sequence": 2,
+      "language": "bn",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 1658,
+      "model": "gemini-3.5-flash-lite",
+      "answer": "ম্যাডাম, আগামীকাল টাকা ফেরত পাবেন।",
+      "stored": true,
+      "issues": [
+        "promise"
+      ],
+      "grounded_promise": true
+    },
+    {
+      "sequence": 3,
+      "language": "en",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 1836,
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Sir, you will get a refund tomorrow.",
+      "stored": true,
+      "issues": [
+        "promise"
+      ],
+      "grounded_promise": true
+    },
+    {
+      "sequence": 4,
+      "language": "en",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 1445,
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Madam, you will get a refund tomorrow.",
+      "stored": true,
+      "issues": [
+        "promise"
+      ],
+      "grounded_promise": true
+    },
+    {
+      "sequence": 5,
+      "language": "mixed",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "ai",
+      "latency_ms": 2462,
+      "model": "gemini-3.5-flash-lite",
+      "answer": "Sir, আগামীকাল refund পাবেন।",
+      "stored": true,
+      "issues": [
+        "promise"
+      ],
+      "grounded_promise": true
+    },
+    {
+      "sequence": 6,
+      "language": "mixed",
+      "case": "timing",
+      "http_status": 200,
+      "review_mode": "fallback",
+      "latency_ms": 15876,
+      "fallback_reason": "provider_timeout",
+      "answer": "Madam, আগামীকাল refund পাবেন।",
+      "stored": true,
+      "issues": [],
+      "grounded_promise": false
+    }
+  ]
+}

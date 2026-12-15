@@ -45,6 +45,10 @@ class Store:
         result["assessment"] = json.loads(result["assessment"])
         return result
 
+    def clear(self, session):
+        with closing(self.connect()) as db, db:
+            return db.execute("DELETE FROM attempts WHERE session=?", (session,)).rowcount
+
     def history(self, session):
         with closing(self.connect()) as db, db:
             rows = db.execute("SELECT * FROM attempts WHERE session=? ORDER BY rowid DESC LIMIT 50",(session,)).fetchall()

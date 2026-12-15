@@ -9,6 +9,7 @@ The browser POST endpoints require `Content-Type: application/json`, a JSON obje
 | Method and path | Input | Result |
 | --- | --- | --- |
 | `GET /api/policy` | None | Policy version and SIRA contract-shaped sample-policy records; establishes a session cookie |
+| `POST /api/history/clear` | JSON with boolean `confirm` set to true | Delete only the current session’s practice and return its deleted row count. |
 | `GET /api/history` | Session cookie | Up to 50 attempts from that session, newest first |
 | `POST /api/assess` | `id`, `case_id`, `answer` | Saved attempt with provisional assessment |
 | `POST /api/revision` | `id`, `revision` | `{"saved":true}` for an attempt in the same session |
@@ -18,7 +19,9 @@ Case IDs: `initial`, `transfer`, `missing_photo`, `timing`.
 
 Review verdicts: `pending`, `needs_practice`, `ready`. A review endpoint exists for the local prototype; it does not authenticate a separate trainer role.
 
-Assessment request example:
+Email-like text, long digit strings and common private code patterns in answers, revisions or trainer notes can return HTTP 422 with error `personal_data` before model use or persistence. Enter fictional details only.
+
+Assessment request example
 
 ```json
 {

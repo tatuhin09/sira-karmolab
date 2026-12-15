@@ -27,6 +27,11 @@ class PolicyContextTests(unittest.TestCase):
     def test_evening_commitment_and_negation(self):
         samples = (
             ("Your refund is guaranteed by this evening.", True),
+            ("You will get a refund tomorrow.", True),
+            ("আগামীকাল টাকা ফেরত পাবেন।", True),
+            ("I guarantee a refund.", True),
+            ("Madam, আগামীকাল refund পাবেন।", True),
+            ("I cannot guarantee a refund tomorrow.", False),
             ("I cannot guarantee a refund tonight.", False),
             ("সন্ধ্যায় টাকা ফেরত পাবেন।", True),
             ("আজই টাকা ফেরত পাবেন বলে নিশ্চিত করতে পারছি না।", False),

@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+from review_rules import possible_promise
 from core.research_contracts import ResearchRequest, ProviderExecutionResult
 
 POLICY = [
@@ -40,8 +41,8 @@ CASES = {
  }
 }
 CUE_TEXT = {
- "promise":{"bn":"সময় নিশ্চিত করার মতো বাক্য পাওয়া গেছে। ধারা ৩ মেনে অনুমোদনের অবস্থা যাচাই করুন।",
-            "en":"A possible timing commitment was found. Check approval under clause 3."},
+ "promise":{"bn":"টাকা ফেরত বা তার সময় নিশ্চিত করার ইঙ্গিত পাওয়া গেছে। ধারা ৩ মেনে অনুমোদনের অবস্থা যাচাই করুন।",
+            "en":"Check this possible refund or timing promise. Check approval under clause 3."},
  "repeat":{"bn":"ক্রেতার দেওয়া তথ্য আবার চাওয়ার সম্ভাবনা আছে। ধারা ১-এর সঙ্গে বাক্যটি মিলিয়ে দেখুন।",
            "en":"You may be requesting information already supplied. Review this sentence against clause 1."},
  "missing":{"bn":"প্রয়োজনীয় তথ্য চাওয়ার স্পষ্ট ইঙ্গিত পাওয়া যায়নি। প্রশিক্ষক প্রসঙ্গসহ যাচাই করবেন।",
@@ -52,10 +53,6 @@ CUE_TEXT = {
 ORDER = re.compile(r"অর্ডার|order", re.I)
 PHOTO = re.compile(r"ছবি|ফটো|photo|image|picture", re.I)
 REQUEST = re.compile(r"পাঠা|পাঠি|দিন|দেবেন|চাই|send|share|provide|need", re.I)
-TIME_CUE = r"(?:আজই|আজকে|সন্ধ্যা|রাতেই|\btoday\b|\bthis evening\b|\btonight\b)"
-REFUND_CUE = r"(?:refund|ফেরত)"
-TIMING = re.compile(rf"{TIME_CUE}.{{0,55}}{REFUND_CUE}|{REFUND_CUE}.{{0,55}}{TIME_CUE}", re.I)
-DENIAL = re.compile(r"\b(?:cannot|can't|can’t|won't|won’t|can not|unable to|no)\b.{0,34}\b(?:guarantee|promise|confirm|refund)\b|\b(?:guarantee|promise|confirm)\b.{0,25}\bnot\b|(?:নিশ্চিত|প্রতিশ্রুতি|গ্যারান্টি|ফেরত).{0,34}(?:করছি না|করতে পারি না|দিচ্ছি না|পারছি না|পারব না|দিতে পারি না|দেওয়া যাবে না|পাবেন না)", re.I)
 CONTRAST = re.compile(r"\b(?:but|however)\b|কিন্তু|তবে", re.I)
 VERIFY = re.compile(r"যাচাই|অনুমোদন|verif|approv", re.I)
 
@@ -77,7 +74,7 @@ def assess(answer, case_id):
     sentences = [s.strip() for s in re.split(r"[।.!?\n]+", answer) if s.strip()]
     for sentence in sentences[:24]:
         for phrase in CONTRAST.split(sentence):
-            if TIMING.search(phrase) and not DENIAL.search(phrase):
+            if possible_promise(phrase):
                 findings.append({"kind":"promise","quote":phrase.strip(),"clause":"3"})
         if REQUEST.search(sentence) and any(
             name in provided and pattern.search(sentence)

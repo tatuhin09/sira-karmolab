@@ -13,6 +13,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from assessment import CASES, POLICY, assess, next_practice
 
 from policy_context import retrieve
+from review_rules import private_text
 
 MODEL_NAME = re.compile(r'[a-zA-Z0-9._-]{1,100}')
 PRIMARY_TIMEOUT = 10
@@ -122,6 +123,8 @@ def generate_content(key, model, body, timeout=PRIMARY_TIMEOUT):
 
 def review(answer, case_id, budget_path, *, config=None):
     config = os.environ if config is None else config
+    if private_text(answer):
+        raise ValueError("personal_data")
     result = assess(answer, case_id)
     context = retrieve(case_id, answer)
     result['retrieval'] = {key: value for key, value in context.items() if key != 'clauses'}

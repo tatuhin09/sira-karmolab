@@ -58,3 +58,17 @@ footer{padding:1rem 0;border-top:1px solid var(--line);font-size:.85rem;color:va
 .wire-columns {display:grid;grid-template-columns:2fr 1fr;gap:7px}
 .wire-mobile {max-width:220px}
 @media(max-width:480px){.retrieval-controls button {width:100%}.design-wires {grid-template-columns:1fr}}
+
+.evidence-nav{display:flex;gap:.65rem 1.2rem;flex-wrap:wrap;margin:1.25rem 0 1.5rem}
+.scope-note{border-inline-start:4px solid var(--teal);background:#e3f3ee;color:#174843;padding:1rem 1.2rem;border-radius:0 .6rem .6rem 0}
+.evidence-page section{scroll-margin-block:1rem}
+#language-check,#privacy{border-top:1px solid var(--line);margin:1.5rem 0;padding:1.25rem 0 0}
+#language-check table{font-size:.93rem}
+#language-check td{overflow-wrap:anywhere}
+.drag-handle{cursor:grab;float:right}
+.editor-row.drop-target{border-top:3px solid var(--teal)}
+.editor-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:.85rem;background:var(--paper)}
+@media(max-width:650px){.people{grid-template-columns:1fr}.benchmark{display:block;overflow-x:auto}.benchmark td,.benchmark th{min-width:5rem}#language-check td:nth-child(2){min-width:10rem}}
+.flow li{overflow-wrap:anywhere}.flow svg{display:block;margin-top:.6rem;color:var(--teal)}
+input[data-flow]{display:block;width:100%;padding:.55rem;border:1px solid #91a49f;border-radius:.5rem}
+@media(max-width:730px){.flow[aria-label="Service architecture"]{grid-template-columns:1fr}.flow svg{transform:rotate(90deg)}}

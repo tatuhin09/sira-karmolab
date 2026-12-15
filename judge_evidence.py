@@ -5,6 +5,11 @@ from pathlib import Path
 from assessment import CASES
 from policy_context import CORPUS_HASH, CORPUS_VERSION, DIMENSIONS, EMBEDDING_MODEL, GUIDANCE
 
+TEAM = (
+    ("TA", "MD Toufik Aziz Tuhin", "Team Leader, AI Engineer, Backend & Data Engineering"),
+    ("SA", "Sadia Afrin", "Presenter, Business Analyst & Communication Lead"),
+    ("EE", "Md. Eyamin Hasan Emon", "Frontend Developer & UI/UX"),
+)
 PUBLIC = "https://sira-karmolab-tatuhin09.azurewebsites.net"
 GITHUB = "https://github.com/tatuhin09/sira-karmolab"
 PILOT = "https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/"
@@ -36,7 +41,9 @@ LINKS = (
     {"label": "Compare retrieval and inspect source passages",
      "url": f"{PUBLIC}/docs/retrieval?case=initial&method=hybrid", "access": "public"},
     {"label": "Inspect the runtime prompt and response schema", "url": f"{PUBLIC}/docs/prompts", "access": "public"},
-    {"label": "Watch the final pitch", "url": PITCH, "access": "unlisted, available by link"},
+    {"label": "Watch the final pitch", "url": PITCH, "access": "public"},
+    {"label": "Watch the supplementary walkthrough", "url": f"{PUBLIC}/showcase/final-demo.mp4", "access": "public"},
+    {"label": "Read the one-page brief", "url": f"{PUBLIC}/showcase/final-brief.pdf", "access": "public"},
     {"label": "Read the application source and tests", "url": GITHUB, "access": "public"},
     {"label": "Open the trainer workspace", "url": PILOT, "access": "invite-only"},
 )
@@ -55,7 +62,7 @@ CRITERIA = (
      "evidence": "Inspect the concurrent public Azure read tests, the load limits and the current evidence for Non-Resident Bangladeshi collaboration.",
      "label": "Scalability & NRB Collaboration", "url": f"{PUBLIC}/docs/judging#scalability-nrb"},
     {"criterion": "Responsible AI, Data Sovereignty & Presentation",
-     "evidence": "See the measured rehearsal results and the live audit of Bangla feedback, trainer-only scoring, and access controls.",
+     "evidence": "Inspect the recorded language checks, privacy controls and trainer-only scoring. Human outcomes remain unmeasured.",
      "label": "Impact & Ethical AI", "url": f"{PUBLIC}/docs/judging#impact-ethical-ai"},
 )
 
@@ -107,6 +114,8 @@ def evidence_digest(evaluation):
                     "domain": "LearnSphere AI / SkillBridge"},
         "summary": "Policy-linked Bangla and English training for e-commerce support teams.",
         "links": LINKS,
+        "team_roles": [{"name":name, "role":role} for _,name,role in TEAM],
+        "language_check": json.loads(Path(__file__).with_name("judge_language_pairs.json").read_text(encoding="utf-8")),
         "criteria": CRITERIA,
         "verification_study": VERIFICATION_STUDY,
         "technical_execution": TECHNICAL_EXECUTION,

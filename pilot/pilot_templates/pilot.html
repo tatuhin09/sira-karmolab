@@ -47,6 +47,7 @@
   </nav>
 </header>
 <main>
+  <p class="muted">{{ 'শুধু কাল্পনিক তথ্য লিখুন। অনুশীলনের উত্তর Gemini-তে যেতে পারে। ফোন, ইমেইল বা গোপন কোড লিখবেন না।' if locale == 'bn' else 'Use fictional cases only. Practice responses may go to Gemini. Keep contact details and private codes out of replies.' }}</p>
   {% if viewer %}<p class="muted">{{ tr(viewer.role|title) }}</p>{% endif %}
   {% if access and (viewer.role == 'trainer' or not access.can_write) %}
     <p class="status {{ access.status }}">

@@ -10,7 +10,6 @@
       1,
       2
     ],
-    "trainer_score": 3,
     "score_visible_to_learner": true,
     "unauthorized_learner_write_http": 403,
     "unrelated_trainer_read_http": 404,
@@ -58,31 +57,13 @@
     },
     "SIMULATED": {
       "studies": 2,
-      "baseline_participants": 3,
-      "paired_scores": [
-        {
-          "practice_group": "standard",
-          "paired_learners": 2,
-          "baseline_scored": 4,
-          "baseline_errors": 2,
-          "final_scored": 4,
-          "final_errors": 0
-        },
-        {
-          "practice_group": "targeted",
-          "paired_learners": 1,
-          "baseline_scored": 2,
-          "baseline_errors": 1,
-          "final_scored": 2,
-          "final_errors": 0
-        }
-      ]
+      "baseline_participants": 3
     },
     "as_of_utc": "2026-12-14T12:48:50Z"
   },
   "date_label": "14 December 2026",
   "pilot_commit": "14912ec804853cb41ef23791e2d4ccdce0a4dbcd",
-  "study_method": "Aggregate snapshot of both live Azure rehearsals. Counts use paired learners with two scored A/B replies at both stages; control replies are excluded. Real counts exclude fictional demo accounts. No learner identities are included.",
+  "study_method": "Only the real study count and rehearsal coverage are reported. Scripted answers cannot measure learning.",
   "real_learner_effect": {
     "learners_with_paired_scores": 0,
     "change_in_policy_error_rate": null
@@ -92,13 +73,6 @@
     "timed_assisted_reviews": 0,
     "seconds_saved_per_reply": null,
     "scope": "No matched timed human reviews found in the pilot or project records. The live Azure timings were scripted HTTP requests."
-  },
-  "simulated_totals": {
-    "paired_learners": 3,
-    "baseline_scored": 6,
-    "baseline_errors": 3,
-    "final_scored": 6,
-    "final_errors": 0
   },
   "pilot_protocol_url": "https://github.com/tatuhin09/sira-karmolab/blob/main/pilot/evaluation/LEARNER-PILOT-PACKET.md#measure-trainer-review-time"
 }

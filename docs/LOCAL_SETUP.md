@@ -45,7 +45,7 @@ The model ID above was used in limited real tests. Availability and limits depen
 
 The app counts attempted calls, including failed calls, against a persisted **UTC-day** budget. The launcher accepts a limit from 1 to 20. Repeated submissions with the same ID return the saved result without another model request. No automatic retries are made. A socket timeout is configured for provider requests; it is not a hard end-to-end SLA. The browser allows 20 seconds for assessment requests.
 
-When a limit is reached, practice continues with explicitly labelled local observations. Do not delete or reset the budget database to conceal usage. Use fictional practice text: automatic personal-data redaction is not implemented.
+When a limit is reached, practice continues with explicitly labelled local observations. Do not delete or reset the budget database to conceal usage. Use fictional practice text: the pattern filter rejects some identifiers and cannot guarantee anonymity.
 
 ## Offline tests
 

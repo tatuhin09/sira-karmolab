@@ -13,12 +13,10 @@
       "learners": 1,
       "practice_completed": 1,
       "baseline": {
-        "policy_errors": 1,
         "scored_replies": 2,
         "submitted_replies": 2
       },
       "final": {
-        "policy_errors": 0,
         "scored_replies": 2,
         "submitted_replies": 3
       }
@@ -29,12 +27,10 @@
       "learners": 1,
       "practice_completed": 1,
       "baseline": {
-        "policy_errors": 1,
         "scored_replies": 2,
         "submitted_replies": 2
       },
       "final": {
-        "policy_errors": 0,
         "scored_replies": 2,
         "submitted_replies": 3
       }

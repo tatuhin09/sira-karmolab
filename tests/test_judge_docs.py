@@ -67,8 +67,10 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertEqual({row["name"] for row in rehearsal["groups"]}, {"targeted", "standard"})
         for row in rehearsal["groups"]:
             self.assertEqual((row["learners"], row["practice_completed"]), (1, 1))
-            self.assertEqual(row["baseline"], {"policy_errors": 1, "scored_replies": 2, "submitted_replies": 2})
-            self.assertEqual(row["final"], {"policy_errors": 0, "scored_replies": 2, "submitted_replies": 3})
+            self.assertEqual(row["baseline"]["submitted_replies"], 2)
+            self.assertEqual(row["final"]["submitted_replies"], 3)
+            self.assertNotIn("policy_errors", row["baseline"])
+            self.assertNotIn("policy_errors", row["final"])
         self.assertNotIn(b"@example.test", page.data)
         self.assertIn(b'id="technical-execution"', page.data)
         technical = evidence["technical_execution"]
@@ -101,7 +103,18 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertEqual(impact["live_feedback_review"]["unrelated_trainer_write_http"], 404)
         self.assertIn(impact["live_feedback_review"]["exact_clause_3_quote"],
                       impact["live_feedback_review"]["submitted_reply_bn"])
-        self.assertIn(b"3/6 errors before practice and 0/6", page.data)
+        self.assertNotIn(b"3/6 errors before practice", page.data)
+        self.assertNotIn("simulated_totals", impact)
+        self.assertNotIn("paired_scores", impact["study_snapshot"]["SIMULATED"])
+        self.assertIn(b'id="language-check"', page.data)
+        self.assertIn(b'id="privacy"', page.data)
+        self.assertIn(b"/showcase/final-demo.mp4", page.data)
+        self.assertEqual(len(evidence["team_roles"]), 3)
+        self.assertIn("Presenter", evidence["team_roles"][1]["role"])
+        checks = evidence["language_check"]["runs"]
+        self.assertEqual(len(checks), 6)
+        self.assertEqual(sum(r["review_mode"]=="ai" and r["grounded_promise"] for r in checks), 5)
+        self.assertEqual(checks[-1]["fallback_reason"], "provider_timeout")
         self.assertIsNone(impact["real_trainer_review"]["seconds_saved_per_reply"])
         self.assertIn(b'id="scalability-nrb"', page.data)
         self.assertIn(b"Saturation limit".lower(), page.data.lower())
@@ -121,6 +134,14 @@ class JudgeDocsTests(unittest.TestCase):
         self.assertTrue(any(row["quote"] in sample["answer"] and row["clause"] == "3"
                             and row["kind"] == "promise" for row in sample["findings"]))
         self.assertTrue(any(entry["access"] == "invite-only" for entry in evidence["links"]))
+
+    def test_architecture_draft_and_publish(self):
+        flow = ["Browser", "Flask", "Policy & review", "Storage <private>"]
+        self.assertEqual(self.publish(action="draft", sections=DEFAULT_SECTIONS, version=0, flow=[]).status_code, 400)
+        self.assertEqual(self.publish(action="draft", sections=DEFAULT_SECTIONS, version=0, flow=flow).status_code, 200)
+        self.assertNotIn(b"Storage &lt;private&gt;", self.client.get("/docs").data)
+        self.assertEqual(self.publish(action="publish", sections=DEFAULT_SECTIONS, version=1, flow=flow).status_code, 200)
+        self.assertIn(b"Storage &lt;private&gt;", self.client.get("/docs").data)
 
     def test_draft_is_private_publish_is_escaped_and_stale_edit_conflicts(self):
         edited = {**DEFAULT_SECTIONS, "Problem": "<script>Example</script>"}

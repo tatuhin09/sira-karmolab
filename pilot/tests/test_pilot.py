@@ -36,6 +36,14 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(self.post(trainer,f"/cohorts/{cid}/enroll",email=learner+"@example.test").status_code,303)
         self.assertEqual(self.post(trainer,f"/cohorts/{cid}/assign",case="timing",lang="en").status_code,303)
 
+    def test_privacy_screen_before_storage(self):
+        self.batch(self.t1, "l1", "Demo", 1)
+        with patch("pilot.review") as provider:
+            self.assertEqual(self.post(self.l1, "/assignments/1", body="Email me at demo@example.test").status_code,422)
+            provider.assert_not_called()
+        with closing(connect(self.path)) as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM submissions").fetchone()[0], 0)
+
     def test_full_flow_isolation_and_fallback(self):
         self.batch(self.t1,"l1","Private Alpha",1)
         self.batch(self.t2,"l2","Private Beta",2)

@@ -20,6 +20,13 @@
  <h1>Review SIRA Karmolab</h1>
  <p>{{ digest.summary }} Follow a fictional learner reply from source retrieval to the quoted observation and trainer review.</p>
  <p><a class="button" href="/#practice">Open the public demo</a> · <a href="/docs/judging.json">Machine-readable evidence</a></p>
+ <nav class="evidence-nav" aria-label="Judge resources">
+  <a href="https://youtu.be/fDB1XodXME4">Final pitch · 2:45</a>
+  <a href="/showcase/final-demo.mp4">Supplementary walkthrough · 2:36</a>
+  <a href="/showcase/final-brief.pdf">One-page brief</a>
+  <a href="#language-check">Language check</a><a href="#privacy">Data handling</a><a href="/docs#team">Team roles</a>
+ </nav>
+ <p class="scope-note"><strong>What we tested</strong><br>All support cases are fictional. Azure requests and code checks measure software behavior. We have no verified learning gains, time savings or paying customers.</p>
  <section id="bangla-feedback">
   <h2>Try a Bangla case</h2>
   <ol><li>Open the damaged-mug exercise in Bangla.</li><li>Choose to write your own reply and paste the fictional response below.</li><li>Open the feedback and check the quoted wording, clause 3 and the policy guidance panel.</li></ol>
@@ -48,13 +55,12 @@
    <h3>{{ rehearsal.title }} · {{ rehearsal.dataset }}</h3>
    <p>Completed on {{ rehearsal.date_label }} in the Azure trainer pilot. Each group had one fictional learner, {{ rehearsal.practice_exercises_per_learner }} practice exercises and the same {{ rehearsal.practice_minutes }}-minute practice window.</p>
    <table class="benchmark">
-    <caption>Policy errors / scored A/B replies</caption>
-    <thead><tr><th scope="col">Group</th><th scope="col">Practice completed</th><th scope="col">Baseline</th><th scope="col">Final</th></tr></thead>
+    <caption>Workflow coverage with fictional accounts</caption>
+    <thead><tr><th scope="col">Group</th><th scope="col">Practice</th><th scope="col">Baseline submissions</th><th scope="col">Final submissions</th></tr></thead>
     <tbody>{% for group in rehearsal.groups %}
-     <tr><th scope="row">{{ group.name | capitalize }}</th><td>{{ group.practice_completed }}/{{ group.learners }}<br>{{ group.practice }}</td><td>{{ group.baseline.policy_errors }}/{{ group.baseline.scored_replies }}</td><td>{{ group.final.policy_errors }}/{{ group.final.scored_replies }}</td></tr>
+     <tr><th scope="row">{{ group.name | capitalize }}</th><td>{{ group.practice }}</td><td>{{ group.baseline.submitted_replies }}</td><td>{{ group.final.submitted_replies }} including control</td></tr>
     {% endfor %}</tbody>
    </table>
-   <p>Each final test also included a third control case. The table counts the scored A/B pair.</p>
    <ul>{% for check in rehearsal.checks %}<li>{{ check }}</li>{% endfor %}</ul>
    <p><strong>{{ rehearsal.dataset }}.</strong> {{ rehearsal.scope }}</p>
    <p><a href="/docs/judging.json">Review the aggregate JSON</a> · <a href="https://github.com/tatuhin09/sira-karmolab/commit/{{ rehearsal.pilot_commit }}">View the tested pilot source</a></p>
@@ -125,19 +131,31 @@
   <h2>Impact &amp; Ethical AI</h2>
   <h3>Real learner and trainer outcomes</h3>
   <p>On {{ impact.date_label }}, the Azure pilot contained {{ real.studies }} real learner studies and {{ real.baseline_participants }} real baseline participants. The change in learner errors and the minutes saved per trainer review remain unmeasured.</p>
-  <h3>Learner error check · SIMULATED</h3>
-  <table class="benchmark">
-   <caption>Policy errors across the two scored replies per learner at each stage</caption>
-   <thead><tr><th scope="col">Group</th><th scope="col">Paired learners</th><th scope="col">Baseline</th><th scope="col">Final</th></tr></thead>
-   <tbody>{% for arm in simulated.paired_scores %}
-    <tr><th scope="row">{{ arm.practice_group | capitalize }}</th><td>{{ arm.paired_learners }}</td><td>{{ arm.baseline_errors }}/{{ arm.baseline_scored }}</td><td>{{ arm.final_errors }}/{{ arm.final_scored }}</td></tr>
-   {% endfor %}</tbody>
-  </table>
-  <p>Across {{ simulated.studies }} Azure rehearsals, the scripted replies had {{ impact.simulated_totals.baseline_errors }}/{{ impact.simulated_totals.baseline_scored }} errors before practice and {{ impact.simulated_totals.final_errors }}/{{ impact.simulated_totals.final_scored }} after practice. Both groups ended with zero errors. Each learner and trainer score was fictional.</p>
+  <p>{{ simulated.studies }} scripted rehearsals tested the process only. A partner study would require consent, unseen cases, blinded scoring and timed human reviews of comparable work.</p>
+  <section id="language-check">
+   <p class="eyebrow">15 December 2026 · Engineering check</p>
+   <h3>Does the refund flag change with the greeting?</h3>
+   <p>We changed only the form of address in each pair of fictional replies. The rule under test was the same in all three languages. A promise to refund tomorrow before approval should trigger clause 3.</p>
+   <table class="benchmark"><caption>Six public Azure requests before the rule update</caption>
+    <thead><tr><th>Language</th><th>Reply</th><th>Response</th><th>Clause 3 quote</th></tr></thead>
+    <tbody>{% for row in digest.language_check.runs %}
+     <tr><td>{{ row.language }}</td><td>{{ row.answer }}</td><td>{{ row.model if row.review_mode == 'ai' else 'Local fallback (timeout)' }}</td><td>{{ 'Found' if row.grounded_promise else 'Missed' }}</td></tr>
+    {% endfor %}</tbody>
+   </table>
+   <p><strong>5 of 6</strong> requests returned Gemini feedback with an exact quote. The Bangla and English pairs agreed. One mixed-language request timed out and the old fallback missed the promise. We cannot compare the two mixed-language Gemini responses because only one arrived.</p>
+   <p>We extended the local rules to cover tomorrow and explicit guarantees, and checked negations. Both apps now flag the missed phrase in offline tests. On 36 prepared replies, the local promise flag matched 36 expected labels across 18 pairs. These small checks cannot establish demographic fairness or general accuracy. A trainer makes the decision.</p>
+   <p><a href="https://github.com/tatuhin09/sira-karmolab/blob/main/judge_language_pairs.json">View the six records</a> · <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/evaluation/check_fallback.py">Inspect the paired test</a></p>
+  </section>
+  <section id="privacy">
+   <h3>Who can see a reply?</h3>
+   <p>Both demos use fictional cases and separate SQLite stores on Azure in Malaysia West. When enabled, Gemini receives the practice reply and policy context. Login secrets, billing details and trainer scores stay out of that request. The Azure region does not establish where Google processes the request.</p>
+   <p>Common email, long number and PIN patterns are rejected in practice text before storage or model use. This filter cannot catch every identifier. Never enter real customer information. Public users can delete this session’s replies, revisions and notes under <a href="/#history">My practice</a>. This does not erase provider logs or backups.</p>
+   <p>Trainer records stay inside the assigned cohort. Before partner use, agree who owns the policy and data, obtain consent, approve provider terms and define retention, deletion and backup limits. <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/SECURITY.md">Review safeguards and limits</a>.</p>
+  </section>
   <h3>Bangla feedback and trainer oversight · {{ audit.dataset }}</h3>
   <p>The first reply received {{ "Gemini feedback" if audit.checks[0].engine == "gemini" else "rule-based feedback" }} on Azure. The app displayed this exact excerpt under clause 3, which prohibits refund promises before verification and approval.</p>
   <blockquote lang="bn">{{ audit.exact_clause_3_quote }}</blockquote>
-  <p>The promise flag cleared after revision and both versions stayed visible. A scripted trainer action saved a separate {{ audit.trainer_score }}/3 rubric score, which the learner could read. The app restricted scoring to the cohort trainer. The learner’s scoring request returned HTTP 403. A trainer outside the cohort received HTTP 404 when attempting to open the review or save a score.</p>
+  <p>The promise flag cleared after revision and both versions stayed visible. A scripted trainer action saved a separate test review, which the learner could read. The app restricted scoring to the cohort trainer. The learner’s scoring request returned HTTP 403. A trainer outside the cohort received HTTP 404 when attempting to open the review or save a score.</p>
   <p>One scripted run measured {{ "%.3f"|format(audit.scripted_http_seconds.open_review) }} s to load the review page and {{ "%.3f"|format(audit.scripted_http_seconds.save_review) }} s to submit the score. These timings measure HTTP requests. Estimating time saved requires human review against a timed manual baseline.</p>
   <p><a href="/docs/judging.json">Read the observed results and scope in JSON</a> · <a href="/docs/prompts">Inspect the feedback constraints</a> · <a href="{{ impact.pilot_protocol_url }}">Read the study and timing protocol</a></p>
  </section>
@@ -188,7 +206,7 @@
  </ol>
  <p>The hybrid practice path prioritizes the guidance tied to the chosen case, then ranks additional context. Entered replies can contribute a bounded keyword signal in practice. This inspector uses the selected case alone.</p>
  <section id="benchmark">
-  <h2>Retrieval benchmark</h2><p>{{ evaluation.questions }} team-labelled fictional queries, with {{ evaluation.language_counts.bn }} Bangla, {{ evaluation.language_counts.en }} English and {{ evaluation.language_counts.mixed }} mixed-language examples. Rankings use the query alone. Hit@2 measures whether the labelled section is among the first two. MRR is mean reciprocal rank.</p>
+  <h2>Retrieval benchmark</h2><p><a href="/docs/judging#technical-execution">See the expanded 60-query comparison</a>. The original fixture used by the MCP check follows.</p><p>{{ evaluation.questions }} team-labelled fictional queries, with {{ evaluation.language_counts.bn }} Bangla, {{ evaluation.language_counts.en }} English and {{ evaluation.language_counts.mixed }} mixed-language examples. Rankings use the query alone. Hit@2 measures whether the labelled section is among the first two. MRR is mean reciprocal rank.</p>
   <table class="benchmark"><thead><tr><th scope="col">Method</th><th scope="col">Hit@2</th><th scope="col">MRR</th></tr></thead>
    <tbody>{% for key in methods %}{% set row = evaluation.metrics[key] %}<tr><th scope="row">{{ key|capitalize }}</th><td>{{ row.hits_at_2 }}/{{ evaluation.questions }}</td><td>{{ "%.3f"|format(row.mrr) }}</td></tr>{% endfor %}</tbody>
   </table>
@@ -240,9 +258,13 @@
    <p>Leave a field empty for no limit.</p>
    <button type="submit" name="action" value="visibility">Save availability</button>
   </fieldset>
+  <fieldset><legend>Service architecture</legend>
+   <p>These labels appear in the diagram when you publish the draft.</p>
+   {% for label in admin.draft_flow %}<label>Step {{ loop.index }}<input data-flow maxlength="42" required value="{{ label }}"></label>{% endfor %}
+  </fieldset>
   <fieldset><legend>Section editor</legend>
    {% for title, text in admin.draft.items() %}
-   <div class="editor-row"><label>{{ title }}<textarea data-section="{{ title }}" maxlength="500" rows="3" required>{{ text }}</textarea></label><button type="button" data-move="up" aria-label="Move {{ title }} up">Move up</button><button type="button" data-move="down" aria-label="Move {{ title }} down">Move down</button></div>
+   <div class="editor-row"><button type="button" draggable="true" class="drag-handle" aria-label="Drag {{ title }} to reorder">Drag section</button><label>{{ title }}<textarea data-section="{{ title }}" maxlength="500" rows="3" required>{{ text }}</textarea></label><button type="button" data-move="up" aria-label="Move {{ title }} up">Move up</button><button type="button" data-move="down" aria-label="Move {{ title }} down">Move down</button></div>
    {% endfor %}
    <button type="submit" name="action" value="draft">Save draft</button>
    <button type="submit" name="action" value="publish">Publish content</button>
@@ -255,7 +277,7 @@
  <section class="hero">
   <div><p class="eyebrow">Idea to Unicorn · LearnSphere AI / SkillBridge</p><h1>Practise the decision.<br><em>Show the evidence.</em></h1>
    <p>SIRA Karmolab prepares support agents to handle damaged deliveries in Bangla and English. Each reply can be reviewed against the store policy, revised and checked by a trainer.</p>
-   <div class="actions"><a class="button" href="/#practice">Try a practice case</a><a href="/docs/judging">Judging checklist and evidence</a><a href="https://youtu.be/fDB1XodXME4">Watch the 2:45 pitch</a><a href="https://github.com/tatuhin09/sira-karmolab">View source</a></div>
+   <div class="actions"><a class="button" href="/#practice">Try a practice case</a><a href="/docs/judging">Judging checklist and evidence</a><a href="https://youtu.be/fDB1XodXME4">Watch the 2:45 pitch</a><a href="/showcase/final-demo.mp4">Supplementary walkthrough</a><a href="/showcase/final-brief.pdf">One-page brief</a><a href="https://github.com/tatuhin09/sira-karmolab">View source</a></div>
   </div>
   <aside class="metrics" aria-label="Live product inventory">
    <span class="eyebrow">Live product inventory</span>
@@ -273,7 +295,7 @@
    <section id="architecture" data-search>
     <p class="eyebrow">Technical documentation</p><h2>Architecture and data flow</h2>
     <p>{{ stack }}</p>
-    <ol class="flow" aria-label="Service architecture"><li>Browser</li><li>Flask API</li><li>Policy retrieval and Gemini</li><li>SQLite</li></ol>
+    <ol class="flow" aria-label="Service architecture">{% for label in flow %}<li>{{ label }}{% if not loop.last %}<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M2 12h18m-7-7 7 7-7 7"/></svg>{% endif %}</li>{% endfor %}</ol>
     <ol class="flow" aria-label="Training data flow"><li>Fictional case and reply</li><li>Policy and guidance</li><li>Verified evidence or local cues</li><li>Revision and human review</li></ol>
     <p>The public demo uses browser-scoped sessions. The separate invite-only workspace authenticates trainers and learners. Both reuse SIRA request and result contracts, documented in <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/core/provenance.json">the source provenance</a>.</p>
     <h3>Feature status</h3>
@@ -284,6 +306,7 @@
    </section>
    <section id="evaluation" data-search>
     <p class="eyebrow">Evaluation</p><h2>What the tests measure</h2>
+    <p><a href="/docs/judging#technical-execution">60-query benchmark and Azure measurements</a> · <a href="/docs/judging#language-check">Paired language checks</a> · <a href="/docs/judging#privacy">Privacy and data location</a></p>
     <p>The earlier fallback benchmark matched all expected issue labels on <strong>34 of 36</strong> fictional replies. Two evening promises were missed. An earlier four-case Gemini spot check accepted <strong>three</strong> outputs, including both missed promises, with one timeout using fallback. The updated rule fallback matched <strong>36 of 36</strong> on the same fixture after both evening misses were fixed. Offline tests cover per-case guidance, bilingual inputs, the model-request structure and publication controls. <a href="/docs/retrieval#benchmark">The retrieval benchmark</a> compares keyword, dense and hybrid search on a separate set of labelled fictional queries.</p>
     <p>These results measure engineered cases. Use a blinded trainer and unseen replies in a real pilot to establish learning gains and time savings.</p>
     <a href="https://github.com/tatuhin09/sira-karmolab/blob/main/docs/EVALUATION.md">Reproduce the checks</a>
@@ -292,7 +315,7 @@
     <dl class="features"><div><dt>Saved attempts</dt><dd>{{ live.public_demo_attempts }}</dd></div><div><dt>Attempts with a revision</dt><dd>{{ live.public_demo_revisions }}</dd></div><div><dt>Public demo reviews</dt><dd>{{ live.public_demo_reviews }}</dd></div><div><dt>Gemini review configured</dt><dd>{{ "Yes, subject to the daily limit" if live.gemini_configured else "Local feedback only" }}</dd></div><div><dt>Policy corpus</dt><dd><code>{{ live.corpus_version }}</code></dd></div></dl>
     <p>Snapshot on page load. Activity includes fictional test and demo use. Private workspace records are outside this dashboard.</p><a href="/docs/status.json">Open the live JSON snapshot</a>
    </section>
-   <section id="team" data-search><p class="eyebrow">SIRA Labs</p><h2>Team</h2><div class="cards people">{% for initials, name, role in team %}<article class="card person"><span class="avatar" aria-hidden="true">{{ initials }}</span><h3>{{ name }}</h3><p>{{ role }}</p></article>{% endfor %}</div></section>
+   <section id="team" data-search><p class="eyebrow">SIRA Labs</p><h2>Team responsibilities</h2><p>Sadia Afrin presents the three-minute pitch. The team shares the roles below for the competition.</p><div class="cards people">{% for initials, name, role in team %}<article class="card person"><span class="avatar" aria-hidden="true">{{ initials }}</span><h3>{{ name }}</h3><p>{{ role }}</p></article>{% endfor %}</div></section>
    <section id="resources" data-search><p class="eyebrow">Share and export</p><h2>Take the dossier with you</h2><p><a href="/docs/markdown">Download Markdown</a> · <button class="link-button" type="button" id="print">Print or save as PDF</button> · <a href="/docs">Link to this dossier</a></p></section>
   </div>
  </div>

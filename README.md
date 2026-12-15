@@ -6,9 +6,21 @@
 
 A customer asks for a refund before their damaged order has been verified. What should a new support agent say? Karmolab lets learners practise that decision and gives trainers a record of the first reply, revision, follow-up, and final review.
 
-[Watch the final pitch](https://youtu.be/fDB1XodXME4) · [Try the public demo](https://sira-karmolab-tatuhin09.azurewebsites.net/#practice) · [Read the live judging dossier](https://sira-karmolab-tatuhin09.azurewebsites.net/docs) · [Open the trainer workspace](https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/) · [Read the one-page brief](https://sira-karmolab-tatuhin09.azurewebsites.net/showcase/final-brief.pdf)
+[Watch the public final pitch](https://youtu.be/fDB1XodXME4) · [Supplementary walkthrough](https://sira-karmolab-tatuhin09.azurewebsites.net/showcase/final-demo.mp4) · [Try the public demo](https://sira-karmolab-tatuhin09.azurewebsites.net/#practice) · [Read the live judging dossier](https://sira-karmolab-tatuhin09.azurewebsites.net/docs) · [Open the trainer workspace](https://sira-karmolab-pilot-tatuhin26.azurewebsites.net/) · [Read the one-page brief](https://sira-karmolab-tatuhin09.azurewebsites.net/showcase/final-brief.pdf)
 
 **International AI Builders Congress 2026 · Idea to Unicorn · LearnSphere AI / SkillBridge**
+
+## Evidence at a glance
+
+All support cases are fictional. The following checks measure software behavior. We have no verified buyer commitment, paid adoption, improvement by real learners or time saved by trainers.
+
+| Check | Observation | Inspect |
+| --- | --- | --- |
+| 60 labelled queries, 20 per language group | Top-two hits were 35 for BM25, 50 for dense and 48 for hybrid. Practice also prioritizes the current case. | [Retrieval methods](docs/RETRIEVAL.md) |
+| 14 December, nine valid Azure requests | Gemini returned nine accepted responses. The client p95 was 6.974 s. | [Run and exclusions](azure_reliability_evaluation.json) |
+| 15 December, six honorific variants | Five grounded Gemini responses. The old fallback missed a promise during one provider timeout. The mixed-language pair is inconclusive. | [Per-request evidence](judge_language_pairs.json) |
+| Corrected local fallback | All 36 prepared promise labels matched across 18 pairs. This is a regression check on authored examples. | [Reproduce](evaluation/check_fallback.py) |
+| Public read load | Two 20-virtual-user runs had zero errors across 320 requests. Concurrent Gemini capacity is unknown. | [Stage data](judge_scalability_nrb.json) |
 
 ## Try it
 
@@ -53,6 +65,7 @@ The offline suite checks the public demo and pilot separately, including session
 ```bash
 python -m unittest discover -s tests -v
 (cd pilot && python -m unittest discover -s tests -v)
+python -m evaluation.check_fallback
 node --check dist/app.js
 node --check dist/judge-docs.js
 node --check pilot/static/guide.js
@@ -72,6 +85,14 @@ The local fallback matched the expected issue set on **36 of 36 team-authored fi
 
 ## Team
 
-**SIRA Labs** · Toufik Aziz Tuhin (Team Leader), Sadia Afrin and Eyamin Emon (Developers).
+**SIRA Labs**
+
+| Member | Responsibilities |
+| --- | --- |
+| MD Toufik Aziz Tuhin | Team Leader, AI Engineer, Backend & Data Engineering |
+| Sadia Afrin | Presenter, Business Analyst & Communication Lead |
+| Md. Eyamin Hasan Emon | Frontend Developer & UI/UX |
+
+Sadia Afrin gives the three-minute presentation. [Team and technical dossier](https://sira-karmolab-tatuhin09.azurewebsites.net/docs#team).
 
 ChatGPT and Codex assisted development. Gemini supplies provisional runtime feedback. ElevenLabs generated the English narration for the final pitch. Original-project and third-party rights remain with their respective owners.

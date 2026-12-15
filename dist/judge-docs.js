@@ -37,6 +37,7 @@ if (publisher) {
       payload.start = publisher.elements.start.value;
       payload.end = publisher.elements.end.value;
     } else {
+      payload.flow = [...publisher.querySelectorAll('[data-flow]')].map(el => el.value);
       payload.sections = Object.fromEntries([...publisher.querySelectorAll('[data-section]')]
         .map(field => [field.dataset.section, field.value]));
     }
@@ -56,4 +57,45 @@ if (publisher) {
       status.focus();
     }
   });
+}
+
+if (publisher) {
+  let moving;
+  for (const row of publisher.querySelectorAll('.editor-row')) {
+    const editor = row.querySelector('textarea');
+    const preview = document.createElement('details');
+    const summary = document.createElement('summary');
+    summary.textContent = 'Preview';
+    const para = document.createElement('p');
+    para.className = 'editor-preview';
+    const update = () => {para.textContent = editor.value;};
+    update();
+    editor.addEventListener('input', update);
+    preview.append(summary, para);
+    row.append(preview);
+    const handle = row.querySelector('.drag-handle');
+    handle.addEventListener('dragstart', event => {
+      moving = row;
+      event.dataTransfer.setData('text/plain', editor.dataset.section);
+      event.dataTransfer.effectAllowed = 'move';
+    });
+    row.addEventListener('dragover', event => {
+      if (!moving || row === moving) return;
+      event.preventDefault();
+      row.classList.add('drop-target');
+    });
+    row.addEventListener('dragleave', () => row.classList.remove('drop-target'));
+    row.addEventListener('drop', event => {
+      if (!moving || row === moving) return;
+      event.preventDefault();
+      const bounds = row.getBoundingClientRect();
+      if (event.clientY < bounds.top + bounds.height / 2) row.before(moving);
+      else row.after(moving);
+      row.classList.remove('drop-target');
+    });
+    handle.addEventListener('dragend', () => {
+      moving = null;
+      publisher.querySelectorAll('.drop-target').forEach(el => el.classList.remove('drop-target'));
+    });
+  }
 }

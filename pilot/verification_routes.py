@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+from review_rules import private_text
 import secrets
 import sqlite3
 import time
@@ -26,6 +27,8 @@ def register(app, *, db, require, csrf_token, check_access, trainer_cohort):
         value = request.form.get(name, "").strip()
         if not value or len(value) > limit:
             abort(400)
+        if (name in {"body", "notes"} or name.startswith("prompt_")) and private_text(value):
+            abort(422, "Remove contact details or codes. ব্যক্তিগত তথ্য বা গোপন কোড সরিয়ে আবার চেষ্টা করুন।")
         return value
 
     def owned_study(cid, trainer):
@@ -173,6 +176,8 @@ def register(app, *, db, require, csrf_token, check_access, trainer_cohort):
             return blocked
         trainee, present = field("trainee", 12), field("present", 1)
         evidence = request.form.get("evidence", "").strip()
+        if private_text(evidence):
+            abort(422, "Use a fictional reference.")
         if not trainee.isdecimal() or present not in {"0", "1"} or (evidence and not evidence.isdecimal()):
             abort(400)
         if db().execute("SELECT 1 FROM enrollments WHERE cohort_id=? AND learner_id=?", (cid, trainee)).fetchone() is None:

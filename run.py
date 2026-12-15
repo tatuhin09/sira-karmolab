@@ -1,6 +1,7 @@
 """Run the local Karmolab prototype with SIRA contracts and private session history."""
 import argparse
 import json
+from review_rules import private_text
 import secrets
 import threading
 from functools import partial
@@ -84,6 +85,16 @@ class Handler(SimpleHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data,dict):
                 raise ValueError("invalid_body")
+            if self.path == "/api/history/clear":
+                if data.get("confirm") is not True:
+                    raise ValueError("confirmation_required")
+                with ASSESS_LOCK:
+                    count = self.store.clear(self.session())
+                return self.respond({"cleared":count})
+            for key in ("answer", "revision", "note"):
+                value = data.get(key)
+                if isinstance(value, str) and len(value.strip()) <= 1500 and private_text(value.strip()):
+                    return self.respond({"error":"personal_data"},422)
             identifier = str(UUID(data.get("id","")))
             session = self.session()
             if self.path == "/api/assess":
